@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createCatalog,dataVersion,meanSD,scopeFor,validatePlan,buildFacts,writerEvidence,validateNarrative,modelRequest} from '../server/assistente-core.js';
+import {createCatalog,dataVersion,meanSD,scopeFor,overviewPlan,validatePlan,buildFacts,writerEvidence,validateNarrative,recoverOverviewNarrative,modelRequest,fallbackNarrative} from '../server/assistente-core.js';
 import {createHandler} from '../api/assistente.js';
 const cities={'1505536':'Parauapebas','1504208':'Marabá'},codes=Object.keys(cities);
 function fixture(){
@@ -35,3 +35,73 @@ test('API sem chave informa configuração necessária, sem simular IA',async()=
 test('API bloqueia versão divergente e origem de outra página',async()=>{const c=fixture(),handler=createHandler({getCatalog:async()=>c,env:{GEMINI_API_KEY:'teste'}}),res=response();await handler(request(c,{versao:'0'.repeat(64)}),res);assert.equal(res.statusCode,409);const q=request(c);q.headers.origin='https://outro.example';const r=response();await handler(q,r);assert.equal(r.statusCode,403);});
 test('API mantém texto da fonte se a redação introduzir números não comprovados',async()=>{const c=fixture();let n=0;const handler=createHandler({getCatalog:async()=>c,env:{GEMINI_API_KEY:'teste'},fetchImpl:async()=>Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(++n===1?plan('populacao_2022_pessoas'):{paragrafos:[{texto:'Inventado 9999.',fatos:['variavel.populacao_2022_pessoas.ambos.0 a 4 anos']}]})}]}}]})}),res=response();await handler(request(c),res);assert.equal(res.statusCode,200);assert.equal(res.payload.modo,'dados_validados');assert.match(res.payload.resposta,/267\.184,5 ± 921,36/);assert.doesNotMatch(res.payload.resposta,/9999/);});
 test('assinatura muda ao atualizar dados, exclusões ou índice dos rasters',()=>{const c=fixture();assert.notEqual(c.versao,dataVersion(c.catalogo,c.censo,{...c.configuracao,camadas_excluidas:[]},{}));});
+function spatialFixture(){const c=fixture();for(const code of codes)c.byId.get('bio_01').territorios[code].estatisticas.media=code==='1504208'?28:26;c.extras.rasters.bio_01=Object.fromEntries(codes.map(code=>[code,{n_pixels:10,dp_pixels:code==='1504208'?4:2}]));return c;}
+test('raster de um município sempre mostra média ± DP espacial, mesmo sem pedir detalhamento',()=>{
+ const f=buildFacts(plan('bio_01'),'Temperatura de Marabá',[],spatialFixture())[0];
+ assert.match(f.texto,/28 ± 4 °C/);assert.equal(f.estatistica.dp_pixels,4);assert.equal(f.estatistica.metodo,'media_e_dp_amostral_entre_pixels');assert.doesNotMatch(f.texto,/Parauapebas/);
+});
+test('ambos preservam o DP entre municípios e os dois DPs espaciais separadamente',()=>{
+ const f=buildFacts(plan('bio_01'),'Temperatura nos dois municípios',[],spatialFixture())[0];
+ assert.match(f.texto,/27 ± 1,41/);assert.match(f.texto,/Parauapebas: 26 ± 2 °C/);assert.match(f.texto,/Marabá: 28 ± 4 °C/);assert.equal(f.estatistica.valores[1].dp_pixels,4);
+});
+test('DP espacial zero é válido; DP ausente, com contagem divergente ou índice inválido não é inventado',()=>{
+ const c=spatialFixture();c.extras.rasters.bio_01['1504208'].dp_pixels=0;
+ assert.match(buildFacts(plan('bio_01'),'Marabá',[],c)[0].texto,/28 ± 0 °C/);
+ c.extras.rasters.bio_01['1504208'].n_pixels=99;
+ const f=buildFacts(plan('bio_01'),'Marabá',[],c)[0];assert.match(f.texto,/DP espacial não disponível/);assert.doesNotMatch(f.texto,/\d[\d.,]*\s*±/);
+ const stale=createCatalog(c.catalogo,c.censo,c.configuracao,c.extras,false);assert.match(buildFacts(plan('bio_01'),'Marabá',[],stale)[0].texto,/DP espacial não disponível/);
+});
+test('perguntas gerais acionam panorama e perguntas temáticas ou territórios desconhecidos não são capturados',()=>{
+ for(const q of ['Fale de Marabá','Como é Marabá?','Me conte sobre Parauapebas','Faça um resumo completo dos dois municípios','Panorama de Marabá','Compare os dois municípios'])assert.equal(overviewPlan(q)?.acao,'panorama',q);
+ for(const q of ['Fale da temperatura de Marabá','Resuma a variável selecionada','Fale de Belém','Panorama do saneamento','Liste as variáveis'])assert.equal(overviewPlan(q),null,q);
+});
+test('panorama cobre dimensões e temas independentemente da camada selecionada e não injeta o outro município',()=>{
+ const c=spatialFixture(),facts=buildFacts(overviewPlan('Fale de Marabá'),'Fale de Marabá',[],c,{camada:'bio_01',municipio:'1505536'}),text=fallbackNarrative(facts);
+ assert.match(text,/Dimensão socioeconômica/);assert.match(text,/Dimensão climática/);assert.match(text,/Dimensão ambiental/);assert.match(text,/266\.533 pessoas/);assert.match(text,/28 ± 4 °C/);assert.match(text,/Floresta/);assert.doesNotMatch(text,/Parauapebas/);
+});
+test('panorama não tem o limite de oito indicadores das consultas pontuais',()=>{
+ const c=spatialFixture(),template=c.catalogo.camadas[0];
+ for(let i=0;i<20;i++){const l={...template,id:`indicador_${i}`,nome:`Indicador ${i}`};c.layers.push(l);c.byId.set(l.id,l);}
+ const facts=buildFacts(overviewPlan('Panorama de Marabá'),'Panorama de Marabá',[],c);assert(facts.length>20);assert(facts.some(f=>f.id.includes('indicador_19.')));
+});
+test('redação não pode citar uma fonte e omitir seu par espacial ou seu valor municipal',()=>{
+ const facts=buildFacts(plan('bio_01'),'Marabá',[],spatialFixture()),e=writerEvidence(facts);
+ assert.throws(()=>validateNarrative({paragrafos:[{texto:'A temperatura varia espacialmente.',fatos:[facts[0].id]}]},facts,e));
+ assert.match(validateNarrative({paragrafos:e.fatos.map(f=>({texto:f.texto,fatos:[f.id]}))},facts,e),/28 ± 4 °C/);
+});
+test('redação de panorama preserva seções e rejeita mistura entre dimensões no mesmo parágrafo',()=>{
+ const facts=buildFacts(overviewPlan('Marabá: panorama'),'Marabá: panorama',[],spatialFixture()),e=writerEvidence(facts);
+ assert.match(validateNarrative({paragrafos:e.fatos.map(f=>({texto:f.texto,fatos:[f.id]}))},facts,e),/\*\*Dimensão ambiental\*\*/);
+ assert.throws(()=>validateNarrative({paragrafos:[{texto:e.fatos.map(f=>f.texto).join(' '),fatos:e.fatos.map(f=>f.id)}]},facts,e),/Mixed overview sections/);
+});
+test('API ignora a camada aberta em Fale de Marabá e usa apenas uma consulta de redação',async()=>{
+ const c=spatialFixture();let calls=0;
+ const handler=createHandler({getCatalog:async()=>c,env:{GEMINI_API_KEY:'somente-teste'},fetchImpl:async(url,options)=>{
+  calls++;const request=JSON.parse(options.body);assert(!request.generationConfig.responseJsonSchema.properties.variaveis);
+  const data=JSON.parse(request.contents[0].parts[0].text);return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify({paragrafos:data.fatos.map(f=>({texto:f.texto,fatos:[f.id]}))})}]}}]});
+ }}),res=response();await handler(request(c,{pergunta:'Fale de Marabá',contexto:{camada:'bio_01',municipio:'1505536'}}),res);
+ assert.equal(res.statusCode,200);assert.equal(calls,1);assert.equal(res.payload.modo,'narrativo_validado');assert.match(res.payload.resposta,/Dimensão socioeconômica/);assert.match(res.payload.resposta,/28 ± 4 °C/);assert.doesNotMatch(res.payload.resposta,/Parauapebas/);
+});
+test('panorama resume a pirâmide completa em grupos etários sem usar a faixa selecionada como população total',()=>{
+ const c=spatialFixture(),layer={id:'idade_feminina',nome:'População feminina por idade',tipo:'faixa_etaria',familia:'socioeconomica',tema:'demografia',sexo:'feminina',periodo:'2022',fonte:'Censo',unidade:'pessoas'};
+ c.layers.push(layer);c.byId.set(layer.id,layer);
+ for(const code of codes)c.censo.piramides[code]=[{grupo_idade:'0 a 14 anos',feminina:10,masculina:20},{grupo_idade:'15 a 64 anos',feminina:30,masculina:40},{grupo_idade:'65 anos ou mais',feminina:5,masculina:5}];
+ const f=buildFacts(overviewPlan('Fale de Marabá'),'Fale de Marabá',[],c,{faixa_etaria:'0 a 14 anos'}).find(f=>f.id.startsWith('estrutura_etaria'));
+ assert(f);assert.match(f.texto,/Até 14 anos: 30 pessoas/);assert.match(f.texto,/15 a 64 anos: 70 pessoas/);assert.match(f.texto,/65 anos ou mais: 10 pessoas/);assert.match(f.texto,/27,27 %/);
+ c.censo.piramides['1504208'].splice(1,1);assert(!buildFacts(overviewPlan('Fale de Marabá'),'Fale de Marabá',[],c).some(f=>f.id.startsWith('estrutura_etaria')));
+});
+test('panorama pode omitir a contagem redundante, mas mantém o indicador em percentual e não reinclui variáveis ocultas',()=>{
+ const c=spatialFixture(),base=c.layers[0];
+ for(const [id,unit] of [['teste_pessoas','pessoas'],['teste_pct','%']]){const l={...base,id,nome:'Indicador',unidade:unit};c.layers.push(l);c.byId.set(id,l);}
+ const facts=buildFacts(overviewPlan('Panorama'),'Panorama',[],c);assert(facts.some(f=>f.id.includes('teste_pct.')));assert(!facts.some(f=>f.id.includes('teste_pessoas.')));assert(!facts.some(f=>f.id.includes('populacao_1970_pessoas')));
+});
+test('redação pode ajustar espaços na notação média ± DP sem perder os valores validados',()=>{
+ const facts=buildFacts(plan('bio_01'),'Marabá',[],spatialFixture()),e=writerEvidence(facts),text=e.fatos[0].texto.replace(/ ± /g,'±').replace(/ °C/g,'°C');
+ assert.match(validateNarrative({paragrafos:[{texto:text,fatos:[facts[0].id]}]},facts,e),/28±4°C/);
+});
+test('um erro de redação em um tema não apaga os demais nem permite dados inventados',()=>{
+ const facts=buildFacts(overviewPlan('Fale de Marabá'),'Fale de Marabá',[],spatialFixture()),e=writerEvidence(facts),draft={paragrafos:e.fatos.map(f=>({texto:f.texto,fatos:[f.id]}))};
+ const paragraph=draft.paragrafos.find(p=>p.fatos.some(id=>id.includes('bio_01')));paragraph.texto='A temperatura foi {{v999999}} °C.';
+ assert.throws(()=>validateNarrative(draft,facts,e));const recovered=recoverOverviewNarrative(draft,facts,e);
+ assert.equal(recovered.temas_diretos,1);assert(recovered.temas_redigidos>=2);assert.match(recovered.texto,/28 ± 4 °C/);assert.match(recovered.texto,/266\.533 pessoas/);assert.doesNotMatch(recovered.texto,/999999/);assert.match(recovered.texto,/Dimensão ambiental/);
+});

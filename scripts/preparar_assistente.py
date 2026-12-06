@@ -87,7 +87,7 @@ def medir(arquivo,geometria,layer,code,fator):
         elif not math.isclose(media,published.get('media',float('nan')),rel_tol=1e-7,abs_tol=1e-7):raise ValueError('A média do raster diverge da publicada no app. Confira os fatores de escala e prepare os mapas novamente.')
         result={'arquivo':arquivo.name,'n_pixels':n,'crs':str(src.crs),'resolucao':list(src.res),'escala_metadado':escala,'offset_metadado':offset,'fator_adicional':fator,'area_ha_disponivel':area_ok,'area_valida_ha':area_total if area_ok else None,'metodo_area':'área geodésica dos pixels por linha, grade geográfica sem rotação' if area_ok else 'área não calculada para este CRS/grade'}
         if cat:result['classes']=[{'codigo':k,'rotulo':layer['legenda'][str(k)]['rotulo'],'n_pixels':v,'percentual':100*v/n,'area_ha':areas[k] if area_ok else None} for k,v in sorted(contagem.items())]
-        else:result.update(media=media,minimo=minimo,maximo=maximo,dp_pixels=math.sqrt(max(0,m2)/(n-1)) if n>1 else None)
+        else:result.update(media=media,minimo=minimo,maximo=maximo,dp_pixels=math.sqrt(max(0,m2)/(n-1)) if n>1 else None,metodo_dp='desvio padrão amostral dos pixels válidos, ddof=1',metodo_media='média aritmética dos pixels válidos dentro do limite municipal')
         return result
 
 def planilha_info(app,censo,camadas,arquivo=None):
@@ -140,6 +140,9 @@ def preparar(app=None,ler_rasters=True,planilha=None):
     with (pasta/'pendencias_assistente.csv').open('w',newline='',encoding='utf-8-sig') as f:
         w=csv.DictWriter(f,fieldnames=['variavel','municipio','problema'],delimiter=';');w.writeheader();w.writerows(result['pendencias'])
     print(f"Índice atualizado: {len(result['planilhas'])} planilha(s), {sum(len(v) for v in result['rasters'].values())} recortes de rasters, {len(result['pendencias'])} pendências.")
+    continuas=[(c,code) for c in rast if c['tipo']=='raster_continuo' for code,info in c.get('territorios',{}).items() if info.get('status')=='disponivel']
+    com_dp=sum(isinstance(result['rasters'].get(c['id'],{}).get(code,{}).get('dp_pixels'),(int,float)) for c,code in continuas)
+    print(f'DP espacial disponível em {com_dp}/{len(continuas)} recortes contínuos. Os demais serão identificados no assistente como DP indisponível, sem inventar valores.')
     print('Os resumos municipais existentes continuam sendo lidos diretamente do catálogo do app. Nenhum original foi alterado.')
     return result
 

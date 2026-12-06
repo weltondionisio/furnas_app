@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {createCatalog,modelRequest,validatePlan,buildFacts,writerEvidence,writerRequest,validateNarrative,fallbackNarrative} from '../server/assistente-core.js';
+import {createCatalog,overviewPlan,modelRequest,validatePlan,buildFacts,writerEvidence,writerRequest,validateNarrative,recoverOverviewNarrative,fallbackNarrative} from '../server/assistente-core.js';
 
 const root=existsSync(resolve(process.cwd(),'site/data/catalogo.json'))?process.cwd():resolve(import.meta.dirname,'..');
 // Mesmo modelo declarado em api/assistente.js e .env.example do Regenera (branch main).
@@ -53,7 +53,7 @@ export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch
    if(requests.size>10000)for(const [k,v] of requests)if(v.until<now)requests.delete(k);
    async function generate(request){
     const remaining=deadline-Date.now();if(remaining<500)throw new RequestError(504,'A consulta demorou mais que o esperado. Tente novamente.');
-    const response=await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(request),signal:AbortSignal.timeout(Math.min(25000,remaining))});
+    const response=await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(request),signal:AbortSignal.timeout(Math.min(request.generationConfig?.maxOutputTokens>7000?45000:25000,remaining))});
     let payload;
     try{payload=await response.json();}catch{throw new RequestError(502,`O Gemini retornou uma resposta inválida (HTTP ${response.status}).`);}
     if(!response.ok){
@@ -77,14 +77,21 @@ export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch
     const text=candidate.content?.parts?.filter(p=>typeof p.text==='string'&&!p.thought).map(p=>p.text).join('')||'';
     return JSON.parse(text);
    }
-   const plan=validatePlan(await generate(modelRequest(question,history,catalog,context)),catalog);
+   const plan=validatePlan(overviewPlan(question)||await generate(modelRequest(question,history,catalog,context)),catalog);
    const facts=buildFacts(plan,question,history,catalog,context);
    let answer=fallbackNarrative(facts),mode=facts.length?'dados_validados':'sem_dados';
    if(facts.length&&answer.length<40000){
-    try{const evidence=writerEvidence(facts);answer=validateNarrative(await generate(writerRequest(question,history,facts,evidence)),facts,evidence);mode='narrativo_validado';}
+    try{
+     const evidence=writerEvidence(facts),draft=await generate(writerRequest(question,history,facts,evidence));
+     try{answer=validateNarrative(draft,facts,evidence);mode='narrativo_validado';}
+     catch(error){
+      if(!facts.some(f=>f.panorama))throw error;
+      const recovered=recoverOverviewNarrative(draft,facts,evidence);answer=recovered.texto;mode=recovered.temas_redigidos?'narrativo_com_dados_validados':'dados_validados';
+     }
+    }
     catch(error){console.warn('Assistente Furnas: texto dos dados utilizado;',error.name);}
    }
-   return send(200,{resposta:answer,fatos:facts,versao:catalog.versao,modo:mode,escopo:facts[0]?.estatistica?.escopo||null,pesquisa_web:false});
+   return send(200,{resposta:answer,fatos:facts,versao:catalog.versao,modo:mode,escopo:facts[0]?.estatistica?.escopo||facts[0]?.escopo||null,pesquisa_web:false});
   }catch(error){
    if(error instanceof RequestError)return send(error.status,{erro:error.message});
    if(['TimeoutError','AbortError'].includes(error.name))return send(504,{erro:'A consulta demorou mais que o esperado. Tente novamente.'});

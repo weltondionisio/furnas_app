@@ -1,0 +1,41 @@
+﻿ATUALIZAÇÃO DO ASSISTENTE FURNAS — PANORAMAS E DESVIO PADRÃO
+
+1. Pare o servidor no terminal com Ctrl+C.
+2. Extraia todo o ZIP dentro desta pasta, aceitando substituir os arquivos:
+C:\Users\Welton Dionisio\Desktop\Base de Dados\Projeto Furnas\furnas_app
+
+3. Abra Atualizar_Estatisticas_Assistente.ipynb no seu Jupyter ou VS Code.
+Execute a única célula de código. Ela lê seus rasters originais e calcula o
+DP amostral dos pixels válidos de cada variável contínua em cada município,
+respeitando a máscara municipal, NoData e fatores de escala. Dados compatíveis
+já calculados são reutilizados. O relatório final indica os DPs disponíveis.
+Se houver problemas de origem ou consistência, consulte:
+dados_brutos\diagnostico\pendencias_assistente.csv
+
+4. No terminal que já está dentro da pasta furnas_app, execute:
+npm run dev
+Depois recarregue a página com Ctrl+F5.
+
+COMPORTAMENTO
+- “Fale de Marabá” ou “Panorama de Parauapebas”: panorama organizado primeiro
+por dimensões socioeconômica, climática e ambiental e depois pelos temas
+que possuem dados disponíveis. A pergunta geral não fica presa à camada
+aberta no mapa. Períodos e unidades são preservados.
+- Variável contínua de um município: média ± DP espacial dos pixels válidos.
+- Ambos os municípios: média ± DP entre os valores municipais e, nos rasters
+contínuos, também os pares municipais média ± DP espacial.
+- Indicador agregado da planilha para um município: valor municipal; não se
+inventa dispersão espacial para um dado que não possui essa resolução.
+- Variáveis categóricas: nomes e proporções de classes; os códigos não são
+tratados como medidas numéricas.
+- Se um DP não puder ser calculado, a ausência é informada explicitamente.
+- O assistente usa os dados integrados ao app, sem pesquisa na internet.
+
+Os títulos também são mantidos quando a redação da IA precisa ser substituída
+pelos dados conferidos de algum tema. O modelo Gemini e a autenticação seguem
+a configuração anterior. Este pacote contém código e o notebook de preparação.
+
+Validação: 31 testes automatizados; verificações em rasters de teste com máscara,
+NoData, escala/offset, múltiplos blocos e cache; consulta real ao Gemini com dados
+municipais integrados. Os rasters completos do seu computador serão processados
+pela célula do notebook.
