@@ -1,0 +1,5957 @@
+{
+  "versao": 1,
+  "titulo": "Furnas · Observatório territorial",
+  "temas": {
+    "demografia": {
+      "nome": "População e território",
+      "familia": "socioeconomica"
+    },
+    "educacao": {
+      "nome": "Educação",
+      "familia": "socioeconomica"
+    },
+    "saneamento": {
+      "nome": "Domicílios e saneamento",
+      "familia": "socioeconomica"
+    },
+    "mobilidade": {
+      "nome": "Infraestrutura e mobilidade",
+      "familia": "socioeconomica"
+    },
+    "inclusao": {
+      "nome": "Diversidade e inclusão",
+      "familia": "socioeconomica"
+    },
+    "clima": {
+      "nome": "Clima e bioclimáticas",
+      "familia": "climatica"
+    },
+    "cobertura": {
+      "nome": "Cobertura e uso da terra",
+      "familia": "ambiental"
+    },
+    "fogo": {
+      "nome": "Fogo e queimadas",
+      "familia": "ambiental"
+    },
+    "agua": {
+      "nome": "Água e corpos hídricos",
+      "familia": "ambiental"
+    },
+    "degradacao": {
+      "nome": "Vegetação e degradação",
+      "familia": "ambiental"
+    },
+    "suscetibilidade": {
+      "nome": "Suscetibilidade e segurança hídrica",
+      "familia": "ambiental"
+    }
+  },
+  "municipios": {
+    "1505536": "Parauapebas",
+    "1504208": "Marabá"
+  },
+  "camadas": [
+    {
+      "id": "area_territorial_km2",
+      "nome": "Área territorial do município",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "km²",
+      "descricao": "Área territorial do município.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 6885.79,
+        "1504208": 15128.06
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "area_territorial_km2",
+        "descricao": "Área territorial do município.",
+        "unidade": "km²",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Território - Marabá (PA).xlsx (Sheet1!B2)",
+        "fonte_parauapebas": "Censo 2022 - Território - Parauapebas (PA).xlsx (Sheet1!B2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "densidade_demografica_hab_km2",
+      "nome": "Densidade demográfica do município",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "hab/km²",
+      "descricao": "Densidade demográfica do município.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 38.9,
+        "1504208": 17.62
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "densidade_demografica_hab_km2",
+        "descricao": "Densidade demográfica do município.",
+        "unidade": "hab/km²",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Território - Marabá (PA).xlsx (Sheet1!C2)",
+        "fonte_parauapebas": "Censo 2022 - Território - Parauapebas (PA).xlsx (Sheet1!C2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_1970_pessoas",
+      "nome": "População municipal no ano de 1970",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "1970",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População municipal no ano de 1970.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": null,
+        "1504208": 24474
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_1970_pessoas",
+        "descricao": "População municipal no ano de 1970.",
+        "unidade": "pessoas",
+        "ano_referencia": 1970,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Crescimento Populacional - Marabá (PA).xlsx (Sheet1!B2)",
+        "fonte_parauapebas": "Censo 2022 - Crescimento Populacional - Parauapebas (PA).xlsx (Sheet1!B2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_1980_pessoas",
+      "nome": "População municipal no ano de 1980",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "1980",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População municipal no ano de 1980.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": null,
+        "1504208": 59881
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_1980_pessoas",
+        "descricao": "População municipal no ano de 1980.",
+        "unidade": "pessoas",
+        "ano_referencia": 1980,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Crescimento Populacional - Marabá (PA).xlsx (Sheet1!B3)",
+        "fonte_parauapebas": "Censo 2022 - Crescimento Populacional - Parauapebas (PA).xlsx (Sheet1!B3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_1991_pessoas",
+      "nome": "População municipal no ano de 1991",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "1991",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População municipal no ano de 1991.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 53335,
+        "1504208": 123668
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_1991_pessoas",
+        "descricao": "População municipal no ano de 1991.",
+        "unidade": "pessoas",
+        "ano_referencia": 1991,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Crescimento Populacional - Marabá (PA).xlsx (Sheet1!B4)",
+        "fonte_parauapebas": "Censo 2022 - Crescimento Populacional - Parauapebas (PA).xlsx (Sheet1!B4)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_2000_pessoas",
+      "nome": "População municipal no ano de 2000",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "2000",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População municipal no ano de 2000.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 71568,
+        "1504208": 168020
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_2000_pessoas",
+        "descricao": "População municipal no ano de 2000.",
+        "unidade": "pessoas",
+        "ano_referencia": 2000,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Crescimento Populacional - Marabá (PA).xlsx (Sheet1!B5)",
+        "fonte_parauapebas": "Censo 2022 - Crescimento Populacional - Parauapebas (PA).xlsx (Sheet1!B5)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_2010_pessoas",
+      "nome": "População municipal no ano de 2010",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "2010",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População municipal no ano de 2010.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 153908,
+        "1504208": 233669
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_2010_pessoas",
+        "descricao": "População municipal no ano de 2010.",
+        "unidade": "pessoas",
+        "ano_referencia": 2010,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Crescimento Populacional - Marabá (PA).xlsx (Sheet1!B6)",
+        "fonte_parauapebas": "Censo 2022 - Crescimento Populacional - Parauapebas (PA).xlsx (Sheet1!B6)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_2022_pessoas",
+      "nome": "População municipal no ano de 2022",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População municipal no ano de 2022.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 267836,
+        "1504208": 266533
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_2022_pessoas",
+        "descricao": "População municipal no ano de 2022.",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Crescimento Populacional - Marabá (PA).xlsx (Sheet1!B7)",
+        "fonte_parauapebas": "Censo 2022 - Crescimento Populacional - Parauapebas (PA).xlsx (Sheet1!B7)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_sexo_homens_pessoas",
+      "nome": "População por sexo: Homens",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População por sexo: Homens. Medida original: População(pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 133922,
+        "1504208": 132772
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_sexo_homens_pessoas",
+        "descricao": "População por sexo: Homens. Medida original: População(pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por sexo - Marabá (PA).xlsx (Sheet1!B2)",
+        "fonte_parauapebas": "Censo 2022 - População por sexo - Parauapebas (PA).xlsx (Sheet1!B2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_sexo_mulheres_pessoas",
+      "nome": "População por sexo: Mulheres",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População por sexo: Mulheres. Medida original: População(pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 133914,
+        "1504208": 133761
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_sexo_mulheres_pessoas",
+        "descricao": "População por sexo: Mulheres. Medida original: População(pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por sexo - Marabá (PA).xlsx (Sheet1!B3)",
+        "fonte_parauapebas": "Censo 2022 - População por sexo - Parauapebas (PA).xlsx (Sheet1!B3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_cor_raca_branca_pessoas",
+      "nome": "População por cor ou raça: Branca",
+      "familia": "socioeconomica",
+      "tema": "inclusao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População por cor ou raça: Branca. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 56707,
+        "1504208": 48548
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_cor_raca_branca_pessoas",
+        "descricao": "População por cor ou raça: Branca. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por cor ou raça - Marabá (PA).xlsx (Sheet1!B2)",
+        "fonte_parauapebas": "Censo 2022 - População por cor ou raça - Parauapebas (PA).xlsx (Sheet1!B2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_cor_raca_preta_pessoas",
+      "nome": "População por cor ou raça: Preta",
+      "familia": "socioeconomica",
+      "tema": "inclusao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População por cor ou raça: Preta. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 26734,
+        "1504208": 26407
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_cor_raca_preta_pessoas",
+        "descricao": "População por cor ou raça: Preta. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por cor ou raça - Marabá (PA).xlsx (Sheet1!B3)",
+        "fonte_parauapebas": "Censo 2022 - População por cor ou raça - Parauapebas (PA).xlsx (Sheet1!B3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_cor_raca_amarela_pessoas",
+      "nome": "População por cor ou raça: Amarela",
+      "familia": "socioeconomica",
+      "tema": "inclusao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População por cor ou raça: Amarela. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 351,
+        "1504208": 266
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_cor_raca_amarela_pessoas",
+        "descricao": "População por cor ou raça: Amarela. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por cor ou raça - Marabá (PA).xlsx (Sheet1!B4)",
+        "fonte_parauapebas": "Censo 2022 - População por cor ou raça - Parauapebas (PA).xlsx (Sheet1!B4)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_cor_raca_parda_pessoas",
+      "nome": "População por cor ou raça: Parda",
+      "familia": "socioeconomica",
+      "tema": "inclusao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População por cor ou raça: Parda. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 182069,
+        "1504208": 190750
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_cor_raca_parda_pessoas",
+        "descricao": "População por cor ou raça: Parda. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por cor ou raça - Marabá (PA).xlsx (Sheet1!B5)",
+        "fonte_parauapebas": "Censo 2022 - População por cor ou raça - Parauapebas (PA).xlsx (Sheet1!B5)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_cor_raca_indigena_pessoas",
+      "nome": "População por cor ou raça: Indígena",
+      "familia": "socioeconomica",
+      "tema": "inclusao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População por cor ou raça: Indígena. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 1965,
+        "1504208": 552
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_cor_raca_indigena_pessoas",
+        "descricao": "População por cor ou raça: Indígena. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por cor ou raça - Marabá (PA).xlsx (Sheet1!B6)",
+        "fonte_parauapebas": "Censo 2022 - População por cor ou raça - Parauapebas (PA).xlsx (Sheet1!B6)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_religiao_catolica_apostolica_romana_pessoas",
+      "nome": "População por religião: Católica apostólica romana",
+      "familia": "socioeconomica",
+      "tema": "inclusao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População por religião: Católica apostólica romana. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 85424,
+        "1504208": 103384
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_religiao_catolica_apostolica_romana_pessoas",
+        "descricao": "População por religião: Católica apostólica romana. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por religião - Marabá (PA).xlsx (Sheet1!B2)",
+        "fonte_parauapebas": "Censo 2022 - População por religião - Parauapebas (PA).xlsx (Sheet1!B2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_religiao_evangelicas_pessoas",
+      "nome": "População por religião: Evangélicas",
+      "familia": "socioeconomica",
+      "tema": "inclusao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População por religião: Evangélicas. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 95907,
+        "1504208": 81830
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_religiao_evangelicas_pessoas",
+        "descricao": "População por religião: Evangélicas. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por religião - Marabá (PA).xlsx (Sheet1!B3)",
+        "fonte_parauapebas": "Censo 2022 - População por religião - Parauapebas (PA).xlsx (Sheet1!B3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_religiao_demais_religiosidades_pessoas",
+      "nome": "População por religião: Demais religiosidades",
+      "familia": "socioeconomica",
+      "tema": "inclusao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População por religião: Demais religiosidades. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 11302,
+        "1504208": 8386
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_religiao_demais_religiosidades_pessoas",
+        "descricao": "População por religião: Demais religiosidades. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por religião - Marabá (PA).xlsx (Sheet1!B4)",
+        "fonte_parauapebas": "Censo 2022 - População por religião - Parauapebas (PA).xlsx (Sheet1!B4)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_religiao_sem_religiao_pessoas",
+      "nome": "População por religião: Sem religião",
+      "familia": "socioeconomica",
+      "tema": "inclusao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População por religião: Sem religião. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 27572,
+        "1504208": 28256
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_religiao_sem_religiao_pessoas",
+        "descricao": "População por religião: Sem religião. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por religião - Marabá (PA).xlsx (Sheet1!B5)",
+        "fonte_parauapebas": "Censo 2022 - População por religião - Parauapebas (PA).xlsx (Sheet1!B5)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_religiao_nao_sabe_ou_sem_declaracao_pessoas",
+      "nome": "População por religião: Não sabe ou sem declaração",
+      "familia": "socioeconomica",
+      "tema": "inclusao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População por religião: Não sabe ou sem declaração. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 319,
+        "1504208": 585
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "populacao_religiao_nao_sabe_ou_sem_declaracao_pessoas",
+        "descricao": "População por religião: Não sabe ou sem declaração. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por religião - Marabá (PA).xlsx (Sheet1!B6)",
+        "fonte_parauapebas": "Censo 2022 - População por religião - Parauapebas (PA).xlsx (Sheet1!B6)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "alfabetizacao_alfabetizados_pessoas",
+      "nome": "Alfabetização: Alfabetizados",
+      "familia": "socioeconomica",
+      "tema": "educacao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "Alfabetização: Alfabetizados. Medida original: População(pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 186428,
+        "1504208": 183888
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "alfabetizacao_alfabetizados_pessoas",
+        "descricao": "Alfabetização: Alfabetizados. Medida original: População(pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Alfabetização - Marabá (PA).xlsx (Sheet1!B2)",
+        "fonte_parauapebas": "Censo 2022 - Alfabetização - Parauapebas (PA).xlsx (Sheet1!B2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "alfabetizacao_alfabetizados_pct",
+      "nome": "Alfabetização: Alfabetizados",
+      "familia": "socioeconomica",
+      "tema": "educacao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Alfabetização: Alfabetizados. Medida original: Percentual.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 94.56,
+        "1504208": 92.2
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "alfabetizacao_alfabetizados_pct",
+        "descricao": "Alfabetização: Alfabetizados. Medida original: Percentual.",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Alfabetização - Marabá (PA).xlsx (Sheet1!C2)",
+        "fonte_parauapebas": "Censo 2022 - Alfabetização - Parauapebas (PA).xlsx (Sheet1!C2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "alfabetizacao_nao_alfabetizados_pessoas",
+      "nome": "Alfabetização: Não alfabetizados",
+      "familia": "socioeconomica",
+      "tema": "educacao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "Alfabetização: Não alfabetizados. Medida original: População(pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 10734,
+        "1504208": 15553
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "alfabetizacao_nao_alfabetizados_pessoas",
+        "descricao": "Alfabetização: Não alfabetizados. Medida original: População(pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Alfabetização - Marabá (PA).xlsx (Sheet1!B3)",
+        "fonte_parauapebas": "Censo 2022 - Alfabetização - Parauapebas (PA).xlsx (Sheet1!B3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "alfabetizacao_nao_alfabetizados_pct",
+      "nome": "Alfabetização: Não alfabetizados",
+      "familia": "socioeconomica",
+      "tema": "educacao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Alfabetização: Não alfabetizados. Medida original: Percentual.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 5.44,
+        "1504208": 7.8
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "alfabetizacao_nao_alfabetizados_pct",
+        "descricao": "Alfabetização: Não alfabetizados. Medida original: Percentual.",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Alfabetização - Marabá (PA).xlsx (Sheet1!C3)",
+        "fonte_parauapebas": "Censo 2022 - Alfabetização - Parauapebas (PA).xlsx (Sheet1!C3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "domicilios_conectados_a_rede_de_esgoto_nao_possui_pct",
+      "nome": "Domicílios: Conectados à rede de esgoto — sem acesso",
+      "familia": "socioeconomica",
+      "tema": "saneamento",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características dos domicílios: Conectados à rede de esgoto. Medida original: Não possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 71.66,
+        "1504208": 77.8
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "domicilios_conectados_a_rede_de_esgoto_nao_possui_pct",
+        "descricao": "Características dos domicílios: Conectados à rede de esgoto. Medida original: Não possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características dos domicílios - Marabá (PA).xlsx (Sheet1!B2)",
+        "fonte_parauapebas": "Censo 2022 - Características dos domicílios - Parauapebas (PA).xlsx (Sheet1!B2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "domicilios_conectados_a_rede_de_esgoto_possui_pct",
+      "nome": "Domicílios: Conectados à rede de esgoto — com acesso",
+      "familia": "socioeconomica",
+      "tema": "saneamento",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características dos domicílios: Conectados à rede de esgoto. Medida original: Possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 28.34,
+        "1504208": 22.2
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "domicilios_conectados_a_rede_de_esgoto_possui_pct",
+        "descricao": "Características dos domicílios: Conectados à rede de esgoto. Medida original: Possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características dos domicílios - Marabá (PA).xlsx (Sheet1!C2)",
+        "fonte_parauapebas": "Censo 2022 - Características dos domicílios - Parauapebas (PA).xlsx (Sheet1!C2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "domicilios_abastecidos_pela_rede_geral_de_agua_nao_possui_pct",
+      "nome": "Domicílios: Abastecidos pela rede geral de água — sem acesso",
+      "familia": "socioeconomica",
+      "tema": "saneamento",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características dos domicílios: Abastecidos pela rede geral de água. Medida original: Não possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 29.17,
+        "1504208": 60.05
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "domicilios_abastecidos_pela_rede_geral_de_agua_nao_possui_pct",
+        "descricao": "Características dos domicílios: Abastecidos pela rede geral de água. Medida original: Não possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características dos domicílios - Marabá (PA).xlsx (Sheet1!B3)",
+        "fonte_parauapebas": "Censo 2022 - Características dos domicílios - Parauapebas (PA).xlsx (Sheet1!B3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "domicilios_abastecidos_pela_rede_geral_de_agua_possui_pct",
+      "nome": "Domicílios: Abastecidos pela rede geral de água — com acesso",
+      "familia": "socioeconomica",
+      "tema": "saneamento",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características dos domicílios: Abastecidos pela rede geral de água. Medida original: Possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 70.83,
+        "1504208": 39.95
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "domicilios_abastecidos_pela_rede_geral_de_agua_possui_pct",
+        "descricao": "Características dos domicílios: Abastecidos pela rede geral de água. Medida original: Possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características dos domicílios - Marabá (PA).xlsx (Sheet1!C3)",
+        "fonte_parauapebas": "Censo 2022 - Características dos domicílios - Parauapebas (PA).xlsx (Sheet1!C3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "domicilios_tem_banheiro_de_uso_exclusivo_nao_possui_pct",
+      "nome": "Domicílios: Têm banheiro de uso exclusivo — sem acesso",
+      "familia": "socioeconomica",
+      "tema": "saneamento",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características dos domicílios: Têm banheiro de uso exclusivo. Medida original: Não possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 1.06,
+        "1504208": 3.58
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "domicilios_tem_banheiro_de_uso_exclusivo_nao_possui_pct",
+        "descricao": "Características dos domicílios: Têm banheiro de uso exclusivo. Medida original: Não possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características dos domicílios - Marabá (PA).xlsx (Sheet1!B4)",
+        "fonte_parauapebas": "Censo 2022 - Características dos domicílios - Parauapebas (PA).xlsx (Sheet1!B4)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "domicilios_tem_banheiro_de_uso_exclusivo_possui_pct",
+      "nome": "Domicílios: Têm banheiro de uso exclusivo — com acesso",
+      "familia": "socioeconomica",
+      "tema": "saneamento",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características dos domicílios: Têm banheiro de uso exclusivo. Medida original: Possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 98.94,
+        "1504208": 96.42
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "domicilios_tem_banheiro_de_uso_exclusivo_possui_pct",
+        "descricao": "Características dos domicílios: Têm banheiro de uso exclusivo. Medida original: Possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características dos domicílios - Marabá (PA).xlsx (Sheet1!C4)",
+        "fonte_parauapebas": "Censo 2022 - Características dos domicílios - Parauapebas (PA).xlsx (Sheet1!C4)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "domicilios_tem_coleta_de_lixo_nao_possui_pct",
+      "nome": "Domicílios: Têm coleta de lixo — sem acesso",
+      "familia": "socioeconomica",
+      "tema": "saneamento",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características dos domicílios: Têm coleta de lixo. Medida original: Não possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 4.63,
+        "1504208": 10.46
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "domicilios_tem_coleta_de_lixo_nao_possui_pct",
+        "descricao": "Características dos domicílios: Têm coleta de lixo. Medida original: Não possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características dos domicílios - Marabá (PA).xlsx (Sheet1!B5)",
+        "fonte_parauapebas": "Censo 2022 - Características dos domicílios - Parauapebas (PA).xlsx (Sheet1!B5)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "domicilios_tem_coleta_de_lixo_possui_pct",
+      "nome": "Domicílios: Têm coleta de lixo — com acesso",
+      "familia": "socioeconomica",
+      "tema": "saneamento",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características dos domicílios: Têm coleta de lixo. Medida original: Possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 95.37,
+        "1504208": 89.54
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "domicilios_tem_coleta_de_lixo_possui_pct",
+        "descricao": "Características dos domicílios: Têm coleta de lixo. Medida original: Possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características dos domicílios - Marabá (PA).xlsx (Sheet1!C5)",
+        "fonte_parauapebas": "Censo 2022 - Características dos domicílios - Parauapebas (PA).xlsx (Sheet1!C5)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "entorno_arborizacao_nao_possui_pct",
+      "nome": "Entorno: Arborização — sem acesso",
+      "familia": "socioeconomica",
+      "tema": "mobilidade",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características do entorno: Arborização. Medida original: Não possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 45.07,
+        "1504208": 34.2
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "entorno_arborizacao_nao_possui_pct",
+        "descricao": "Características do entorno: Arborização. Medida original: Não possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características do entorno - Marabá (PA).xlsx (Sheet1!B2)",
+        "fonte_parauapebas": "Censo 2022 - Características do entorno - Parauapebas (PA).xlsx (Sheet1!B2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "entorno_arborizacao_possui_pct",
+      "nome": "Entorno: Arborização — com acesso",
+      "familia": "socioeconomica",
+      "tema": "mobilidade",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características do entorno: Arborização. Medida original: Possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 54.93,
+        "1504208": 65.8
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "entorno_arborizacao_possui_pct",
+        "descricao": "Características do entorno: Arborização. Medida original: Possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características do entorno - Marabá (PA).xlsx (Sheet1!C2)",
+        "fonte_parauapebas": "Censo 2022 - Características do entorno - Parauapebas (PA).xlsx (Sheet1!C2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "entorno_via_pavimentada_nao_possui_pct",
+      "nome": "Entorno: Via pavimentada — sem acesso",
+      "familia": "socioeconomica",
+      "tema": "mobilidade",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características do entorno: Via pavimentada. Medida original: Não possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 6.9,
+        "1504208": 43.27
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "entorno_via_pavimentada_nao_possui_pct",
+        "descricao": "Características do entorno: Via pavimentada. Medida original: Não possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características do entorno - Marabá (PA).xlsx (Sheet1!B3)",
+        "fonte_parauapebas": "Censo 2022 - Características do entorno - Parauapebas (PA).xlsx (Sheet1!B3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "entorno_via_pavimentada_possui_pct",
+      "nome": "Entorno: Via pavimentada — com acesso",
+      "familia": "socioeconomica",
+      "tema": "mobilidade",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características do entorno: Via pavimentada. Medida original: Possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 93.1,
+        "1504208": 56.73
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "entorno_via_pavimentada_possui_pct",
+        "descricao": "Características do entorno: Via pavimentada. Medida original: Possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características do entorno - Marabá (PA).xlsx (Sheet1!C3)",
+        "fonte_parauapebas": "Censo 2022 - Características do entorno - Parauapebas (PA).xlsx (Sheet1!C3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "entorno_via_sinalizada_para_bicicletas_nao_possui_pct",
+      "nome": "Entorno: Via sinalizada para bicicletas — sem acesso",
+      "familia": "socioeconomica",
+      "tema": "mobilidade",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características do entorno: Via sinalizada para bicicletas. Medida original: Não possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 99.26,
+        "1504208": 99.23
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "entorno_via_sinalizada_para_bicicletas_nao_possui_pct",
+        "descricao": "Características do entorno: Via sinalizada para bicicletas. Medida original: Não possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características do entorno - Marabá (PA).xlsx (Sheet1!B4)",
+        "fonte_parauapebas": "Censo 2022 - Características do entorno - Parauapebas (PA).xlsx (Sheet1!B4)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "entorno_via_sinalizada_para_bicicletas_possui_pct",
+      "nome": "Entorno: Via sinalizada para bicicletas — com acesso",
+      "familia": "socioeconomica",
+      "tema": "mobilidade",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características do entorno: Via sinalizada para bicicletas. Medida original: Possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 0.74,
+        "1504208": 0.77
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "entorno_via_sinalizada_para_bicicletas_possui_pct",
+        "descricao": "Características do entorno: Via sinalizada para bicicletas. Medida original: Possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características do entorno - Marabá (PA).xlsx (Sheet1!C4)",
+        "fonte_parauapebas": "Censo 2022 - Características do entorno - Parauapebas (PA).xlsx (Sheet1!C4)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "entorno_iluminacao_publica_nao_possui_pct",
+      "nome": "Entorno: Iluminação pública — sem acesso",
+      "familia": "socioeconomica",
+      "tema": "mobilidade",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características do entorno: Iluminação pública. Medida original: Não possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 1.57,
+        "1504208": 3.78
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "entorno_iluminacao_publica_nao_possui_pct",
+        "descricao": "Características do entorno: Iluminação pública. Medida original: Não possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características do entorno - Marabá (PA).xlsx (Sheet1!B5)",
+        "fonte_parauapebas": "Censo 2022 - Características do entorno - Parauapebas (PA).xlsx (Sheet1!B5)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "entorno_iluminacao_publica_possui_pct",
+      "nome": "Entorno: Iluminação pública — com acesso",
+      "familia": "socioeconomica",
+      "tema": "mobilidade",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Características do entorno: Iluminação pública. Medida original: Possui(%).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 98.43,
+        "1504208": 96.22
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "entorno_iluminacao_publica_possui_pct",
+        "descricao": "Características do entorno: Iluminação pública. Medida original: Possui(%).",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Características do entorno - Marabá (PA).xlsx (Sheet1!C5)",
+        "fonte_parauapebas": "Censo 2022 - Características do entorno - Parauapebas (PA).xlsx (Sheet1!C5)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "composicao_domiciliar_domicilios_com_1_morador_pct",
+      "nome": "Composição domiciliar: domicílios com 1 morador",
+      "familia": "socioeconomica",
+      "tema": "saneamento",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Composição domiciliar: domicílios com 1 morador. Medida original: Porcentagem de domicílios.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 15.87,
+        "1504208": 15.59
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "composicao_domiciliar_domicilios_com_1_morador_pct",
+        "descricao": "Composição domiciliar: domicílios com 1 morador. Medida original: Porcentagem de domicílios.",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Composição domiciliar - Marabá (PA).xlsx (Sheet1!B2)",
+        "fonte_parauapebas": "Censo 2022 - Composição domiciliar - Parauapebas (PA).xlsx (Sheet1!B2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "composicao_domiciliar_domicilios_com_conjuges_do_mesmo_sexo_pct",
+      "nome": "Composição domiciliar: domicílios com cônjuges do mesmo sexo",
+      "familia": "socioeconomica",
+      "tema": "saneamento",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Composição domiciliar: domicílios com cônjuges do mesmo sexo. Medida original: Porcentagem de domicílios.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 0.55,
+        "1504208": 0.45
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "composicao_domiciliar_domicilios_com_conjuges_do_mesmo_sexo_pct",
+        "descricao": "Composição domiciliar: domicílios com cônjuges do mesmo sexo. Medida original: Porcentagem de domicílios.",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Composição domiciliar - Marabá (PA).xlsx (Sheet1!B3)",
+        "fonte_parauapebas": "Censo 2022 - Composição domiciliar - Parauapebas (PA).xlsx (Sheet1!B3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "composicao_domiciliar_domicilios_com_conjuges_sem_filhos_pct",
+      "nome": "Composição domiciliar: domicílios com cônjuges sem filhos",
+      "familia": "socioeconomica",
+      "tema": "saneamento",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Composição domiciliar: domicílios com cônjuges sem filhos. Medida original: Porcentagem de domicílios.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 18.27,
+        "1504208": 18.33
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "composicao_domiciliar_domicilios_com_conjuges_sem_filhos_pct",
+        "descricao": "Composição domiciliar: domicílios com cônjuges sem filhos. Medida original: Porcentagem de domicílios.",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Composição domiciliar - Marabá (PA).xlsx (Sheet1!B4)",
+        "fonte_parauapebas": "Censo 2022 - Composição domiciliar - Parauapebas (PA).xlsx (Sheet1!B4)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "deficiencia_autismo_pessoas_com_deficiencia_pct",
+      "nome": "Deficiência e autismo: Pessoas com deficiência",
+      "familia": "socioeconomica",
+      "tema": "inclusao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Deficiência e autismo: Pessoas com deficiência. Medida original: Porcentagem de pessoas.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 4.9,
+        "1504208": 6.5
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "deficiencia_autismo_pessoas_com_deficiencia_pct",
+        "descricao": "Deficiência e autismo: Pessoas com deficiência. Medida original: Porcentagem de pessoas.",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Deficiência e autismo - Marabá (PA).xlsx (Sheet1!B2)",
+        "fonte_parauapebas": "Censo 2022 - Deficiência e autismo - Parauapebas (PA).xlsx (Sheet1!B2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "deficiencia_autismo_diagnosticados_com_autismo_pct",
+      "nome": "Deficiência e autismo: Diagnosticados com autismo",
+      "familia": "socioeconomica",
+      "tema": "inclusao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "Deficiência e autismo: Diagnosticados com autismo. Medida original: Porcentagem de pessoas.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 1.1,
+        "1504208": 1.2
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "deficiencia_autismo_diagnosticados_com_autismo_pct",
+        "descricao": "Deficiência e autismo: Diagnosticados com autismo. Medida original: Porcentagem de pessoas.",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Deficiência e autismo - Marabá (PA).xlsx (Sheet1!B3)",
+        "fonte_parauapebas": "Censo 2022 - Deficiência e autismo - Parauapebas (PA).xlsx (Sheet1!B3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "transporte_a_pe_pessoas",
+      "nome": "Meios de transporte mais usados: A pé",
+      "familia": "socioeconomica",
+      "tema": "mobilidade",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "Meios de transporte mais usados: A pé. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 12212,
+        "1504208": 13079
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "transporte_a_pe_pessoas",
+        "descricao": "Meios de transporte mais usados: A pé. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Meios de transporte mais usados - Marabá (PA).xlsx (Sheet1!B2)",
+        "fonte_parauapebas": "Censo 2022 - Meios de transporte mais usados - Parauapebas (PA).xlsx (Sheet1!B2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "transporte_bicicleta_pessoas",
+      "nome": "Meios de transporte mais usados: Bicicleta",
+      "familia": "socioeconomica",
+      "tema": "mobilidade",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "Meios de transporte mais usados: Bicicleta. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 4223,
+        "1504208": 8685
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "transporte_bicicleta_pessoas",
+        "descricao": "Meios de transporte mais usados: Bicicleta. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Meios de transporte mais usados - Marabá (PA).xlsx (Sheet1!B3)",
+        "fonte_parauapebas": "Censo 2022 - Meios de transporte mais usados - Parauapebas (PA).xlsx (Sheet1!B3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "transporte_motocicleta_pessoas",
+      "nome": "Meios de transporte mais usados: Motocicleta",
+      "familia": "socioeconomica",
+      "tema": "mobilidade",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "Meios de transporte mais usados: Motocicleta. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 27171,
+        "1504208": 28894
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "transporte_motocicleta_pessoas",
+        "descricao": "Meios de transporte mais usados: Motocicleta. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Meios de transporte mais usados - Marabá (PA).xlsx (Sheet1!B4)",
+        "fonte_parauapebas": "Censo 2022 - Meios de transporte mais usados - Parauapebas (PA).xlsx (Sheet1!B4)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "transporte_automovel_pessoas",
+      "nome": "Meios de transporte mais usados: Automovel",
+      "familia": "socioeconomica",
+      "tema": "mobilidade",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "Meios de transporte mais usados: Automovel. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 19781,
+        "1504208": 20056
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "transporte_automovel_pessoas",
+        "descricao": "Meios de transporte mais usados: Automovel. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Meios de transporte mais usados - Marabá (PA).xlsx (Sheet1!B5)",
+        "fonte_parauapebas": "Censo 2022 - Meios de transporte mais usados - Parauapebas (PA).xlsx (Sheet1!B5)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "transporte_onibus_pessoas",
+      "nome": "Meios de transporte mais usados: Onibus",
+      "familia": "socioeconomica",
+      "tema": "mobilidade",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "Meios de transporte mais usados: Onibus. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 27808,
+        "1504208": 7859
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "transporte_onibus_pessoas",
+        "descricao": "Meios de transporte mais usados: Onibus. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Meios de transporte mais usados - Marabá (PA).xlsx (Sheet1!B6)",
+        "fonte_parauapebas": "Censo 2022 - Meios de transporte mais usados - Parauapebas (PA).xlsx (Sheet1!B6)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "transporte_trem_metro_pessoas",
+      "nome": "Meios de transporte mais usados: Trem-metro",
+      "familia": "socioeconomica",
+      "tema": "mobilidade",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "Meios de transporte mais usados: Trem-metro. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 45,
+        "1504208": 55
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "transporte_trem_metro_pessoas",
+        "descricao": "Meios de transporte mais usados: Trem-metro. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Meios de transporte mais usados - Marabá (PA).xlsx (Sheet1!B7)",
+        "fonte_parauapebas": "Censo 2022 - Meios de transporte mais usados - Parauapebas (PA).xlsx (Sheet1!B7)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "transporte_outros_pessoas",
+      "nome": "Meios de transporte mais usados: Outros",
+      "familia": "socioeconomica",
+      "tema": "mobilidade",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "Meios de transporte mais usados: Outros. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 6675,
+        "1504208": 4346
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "transporte_outros_pessoas",
+        "descricao": "Meios de transporte mais usados: Outros. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Meios de transporte mais usados - Marabá (PA).xlsx (Sheet1!B8)",
+        "fonte_parauapebas": "Censo 2022 - Meios de transporte mais usados - Parauapebas (PA).xlsx (Sheet1!B8)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "instrucao_sem_instrucao_e_fundamental_incompleto_pessoas",
+      "nome": "Nível de instrução: Sem instrução e fundamental incompleto",
+      "familia": "socioeconomica",
+      "tema": "educacao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "Nível de instrução: Sem instrução e fundamental incompleto. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 44486,
+        "1504208": 59964
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "instrucao_sem_instrucao_e_fundamental_incompleto_pessoas",
+        "descricao": "Nível de instrução: Sem instrução e fundamental incompleto. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Nível de instrução - Marabá (PA).xlsx (Sheet1!B2)",
+        "fonte_parauapebas": "Censo 2022 - Nível de instrução - Parauapebas (PA).xlsx (Sheet1!B2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "instrucao_fundamental_completo_e_medio_incompleto_pessoas",
+      "nome": "Nível de instrução: Fundamental completo e médio incompleto",
+      "familia": "socioeconomica",
+      "tema": "educacao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "Nível de instrução: Fundamental completo e médio incompleto. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 30647,
+        "1504208": 31501
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "instrucao_fundamental_completo_e_medio_incompleto_pessoas",
+        "descricao": "Nível de instrução: Fundamental completo e médio incompleto. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Nível de instrução - Marabá (PA).xlsx (Sheet1!B3)",
+        "fonte_parauapebas": "Censo 2022 - Nível de instrução - Parauapebas (PA).xlsx (Sheet1!B3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "instrucao_medio_completo_e_superior_incompleto_pessoas",
+      "nome": "Nível de instrução: Médio completo e superior incompleto",
+      "familia": "socioeconomica",
+      "tema": "educacao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "Nível de instrução: Médio completo e superior incompleto. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 87674,
+        "1504208": 71637
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "instrucao_medio_completo_e_superior_incompleto_pessoas",
+        "descricao": "Nível de instrução: Médio completo e superior incompleto. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Nível de instrução - Marabá (PA).xlsx (Sheet1!B4)",
+        "fonte_parauapebas": "Censo 2022 - Nível de instrução - Parauapebas (PA).xlsx (Sheet1!B4)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "instrucao_superior_completo_pessoas",
+      "nome": "Nível de instrução: Superior completo",
+      "familia": "socioeconomica",
+      "tema": "educacao",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "Nível de instrução: Superior completo. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 20028,
+        "1504208": 21646
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "instrucao_superior_completo_pessoas",
+        "descricao": "Nível de instrução: Superior completo. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - Nível de instrução - Marabá (PA).xlsx (Sheet1!B5)",
+        "fonte_parauapebas": "Censo 2022 - Nível de instrução - Parauapebas (PA).xlsx (Sheet1!B5)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "situacao_domicilio_urbana_pessoas",
+      "nome": "População por situação do domicílio: Urbana",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População por situação do domicílio: Urbana. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 258225,
+        "1504208": 239719
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "situacao_domicilio_urbana_pessoas",
+        "descricao": "População por situação do domicílio: Urbana. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por situação do domicílio - Marabá (PA).xlsx (Sheet1!B2)",
+        "fonte_parauapebas": "Censo 2022 - População por situação do domicílio - Parauapebas (PA).xlsx (Sheet1!B2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "situacao_domicilio_urbana_pct",
+      "nome": "População por situação do domicílio: Urbana",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "População por situação do domicílio: Urbana. Medida original: Percentual.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 96.41,
+        "1504208": 89.94
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "situacao_domicilio_urbana_pct",
+        "descricao": "População por situação do domicílio: Urbana. Medida original: Percentual.",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por situação do domicílio - Marabá (PA).xlsx (Sheet1!C2)",
+        "fonte_parauapebas": "Censo 2022 - População por situação do domicílio - Parauapebas (PA).xlsx (Sheet1!C2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "situacao_domicilio_rural_pessoas",
+      "nome": "População por situação do domicílio: Rural",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População por situação do domicílio: Rural. Medida original: População (pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 9611,
+        "1504208": 26814
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "situacao_domicilio_rural_pessoas",
+        "descricao": "População por situação do domicílio: Rural. Medida original: População (pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por situação do domicílio - Marabá (PA).xlsx (Sheet1!B3)",
+        "fonte_parauapebas": "Censo 2022 - População por situação do domicílio - Parauapebas (PA).xlsx (Sheet1!B3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "situacao_domicilio_rural_pct",
+      "nome": "População por situação do domicílio: Rural",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "População por situação do domicílio: Rural. Medida original: Percentual.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 3.59,
+        "1504208": 10.06
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "situacao_domicilio_rural_pct",
+        "descricao": "População por situação do domicílio: Rural. Medida original: Percentual.",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População por situação do domicílio - Marabá (PA).xlsx (Sheet1!C3)",
+        "fonte_parauapebas": "Censo 2022 - População por situação do domicílio - Parauapebas (PA).xlsx (Sheet1!C3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "residencia_favelas_fora_de_favelas_pessoas",
+      "nome": "População residente em favelas: Fora de favelas",
+      "familia": "socioeconomica",
+      "tema": "saneamento",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População residente em favelas: Fora de favelas. Medida original: População(pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 241172,
+        "1504208": 201631
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "residencia_favelas_fora_de_favelas_pessoas",
+        "descricao": "População residente em favelas: Fora de favelas. Medida original: População(pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População residente em favelas - Marabá (PA).xlsx (Sheet1!B2)",
+        "fonte_parauapebas": "Censo 2022 - População residente em favelas - Parauapebas (PA).xlsx (Sheet1!B2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "residencia_favelas_fora_de_favelas_pct",
+      "nome": "População residente em favelas: Fora de favelas",
+      "familia": "socioeconomica",
+      "tema": "saneamento",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "População residente em favelas: Fora de favelas. Medida original: Percentual.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 90.04,
+        "1504208": 75.65
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "residencia_favelas_fora_de_favelas_pct",
+        "descricao": "População residente em favelas: Fora de favelas. Medida original: Percentual.",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População residente em favelas - Marabá (PA).xlsx (Sheet1!C2)",
+        "fonte_parauapebas": "Censo 2022 - População residente em favelas - Parauapebas (PA).xlsx (Sheet1!C2)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "residencia_favelas_em_favelas_pessoas",
+      "nome": "População residente em favelas: Em favelas",
+      "familia": "socioeconomica",
+      "tema": "saneamento",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "pessoas",
+      "descricao": "População residente em favelas: Em favelas. Medida original: População(pessoas).",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 26664,
+        "1504208": 64902
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "residencia_favelas_em_favelas_pessoas",
+        "descricao": "População residente em favelas: Em favelas. Medida original: População(pessoas).",
+        "unidade": "pessoas",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População residente em favelas - Marabá (PA).xlsx (Sheet1!B3)",
+        "fonte_parauapebas": "Censo 2022 - População residente em favelas - Parauapebas (PA).xlsx (Sheet1!B3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "residencia_favelas_em_favelas_pct",
+      "nome": "População residente em favelas: Em favelas",
+      "familia": "socioeconomica",
+      "tema": "saneamento",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "municipal",
+      "unidade": "%",
+      "descricao": "População residente em favelas: Em favelas. Medida original: Percentual.",
+      "status": "disponivel",
+      "valores": {
+        "1505536": 9.96,
+        "1504208": 24.35
+      },
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "proveniencia": {
+        "variavel": "residencia_favelas_em_favelas_pct",
+        "descricao": "População residente em favelas: Em favelas. Medida original: Percentual.",
+        "unidade": "% (0 a 100)",
+        "ano_referencia": 2022,
+        "nivel_dado": "Municipal; repetido por faixa etária",
+        "fonte_maraba": "Censo 2022 - População residente em favelas - Marabá (PA).xlsx (Sheet1!C3)",
+        "fonte_parauapebas": "Censo 2022 - População residente em favelas - Parauapebas (PA).xlsx (Sheet1!C3)"
+      },
+      "observacao": "Indicador agregado por município, conforme universo da tabela de origem. Não representa variação dentro do município."
+    },
+    {
+      "id": "populacao_feminina_grupo_idade_pessoas",
+      "nome": "População feminina por faixa etária",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "faixa_etaria",
+      "unidade": "pessoas",
+      "status": "disponivel",
+      "sexo": "feminina",
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "observacao": "Selecione uma faixa etária. As faixas não são somadas aos indicadores municipais repetidos."
+    },
+    {
+      "id": "populacao_masculina_grupo_idade_pessoas",
+      "nome": "População masculina por faixa etária",
+      "familia": "socioeconomica",
+      "tema": "demografia",
+      "periodo": "2022",
+      "fonte": "IBGE · Censo",
+      "tipo": "faixa_etaria",
+      "unidade": "pessoas",
+      "status": "disponivel",
+      "sexo": "masculina",
+      "fonte_url": "https://censo2022.ibge.gov.br/",
+      "observacao": "Selecione uma faixa etária. As faixas não são somadas aos indicadores municipais repetidos."
+    },
+    {
+      "id": "bio_01",
+      "nome": "BIO1 · Temperatura média anual",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "°C",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 22.795833587646484,
+            "maximo": 26.129165649414062,
+            "media": 24.74379135157239,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_01_recorte.tif",
+          "imagem": "data/camadas/bio_01/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 22.97083282470703,
+            "maximo": 26.891666412353516,
+            "media": 25.70812740873887,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_01_recorte.tif",
+          "imagem": "data/camadas/bio_01/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 22.795833587646484,
+        "max": 26.891666412353516,
+        "cores": [
+          "#d8eee5",
+          "#a1d1ba",
+          "#eedca4",
+          "#d59a65",
+          "#ab594f"
+        ]
+      }
+    },
+    {
+      "id": "bio_02",
+      "nome": "BIO2 · Amplitude térmica diária média",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "°C",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8061,
+            "minimo": 10.774999618530273,
+            "maximo": 12.516666412353516,
+            "media": 11.353743301995442,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_02_recorte.tif",
+          "imagem": "data/camadas/bio_02/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17697,
+            "minimo": 10.191666603088379,
+            "maximo": 12.075000762939453,
+            "media": 10.986243869703678,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_02_recorte.tif",
+          "imagem": "data/camadas/bio_02/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 10.191666603088379,
+        "max": 12.516666412353516,
+        "cores": [
+          "#d8eee5",
+          "#a1d1ba",
+          "#eedca4",
+          "#d59a65",
+          "#ab594f"
+        ]
+      }
+    },
+    {
+      "id": "bio_03",
+      "nome": "BIO3 · Isotermalidade",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "%",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 72.51461791992188,
+            "maximo": 78.05164337158203,
+            "media": 75.7917518262902,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_03_recorte.tif",
+          "imagem": "data/camadas/bio_03/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 72.0464096069336,
+            "maximo": 78.38163757324219,
+            "media": 75.8161160983826,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_03_recorte.tif",
+          "imagem": "data/camadas/bio_03/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 72.0464096069336,
+        "max": 78.38163757324219,
+        "cores": [
+          "#edf4d7",
+          "#9bd1b4",
+          "#369d97",
+          "#08787c",
+          "#154b66"
+        ]
+      }
+    },
+    {
+      "id": "bio_04",
+      "nome": "BIO4 · Sazonalidade da temperatura",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "DP × 100",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 33.1976203918457,
+            "maximo": 56.07759475708008,
+            "media": 40.94556645374437,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_04_recorte.tif",
+          "imagem": "data/camadas/bio_04/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 33.563621520996094,
+            "maximo": 65.70710754394531,
+            "media": 48.753858478889505,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_04_recorte.tif",
+          "imagem": "data/camadas/bio_04/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 33.1976203918457,
+        "max": 65.70710754394531,
+        "cores": [
+          "#edf4d7",
+          "#9bd1b4",
+          "#369d97",
+          "#08787c",
+          "#154b66"
+        ]
+      }
+    },
+    {
+      "id": "bio_05",
+      "nome": "BIO5 · Temperatura máxima do mês mais quente",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "°C",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 30.600000381469727,
+            "maximo": 34.70000076293945,
+            "media": 32.66836842198101,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_05_recorte.tif",
+          "imagem": "data/camadas/bio_05/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 30.5,
+            "maximo": 34.79999923706055,
+            "media": 33.41932306907869,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_05_recorte.tif",
+          "imagem": "data/camadas/bio_05/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 30.5,
+        "max": 34.79999923706055,
+        "cores": [
+          "#d8eee5",
+          "#a1d1ba",
+          "#eedca4",
+          "#d59a65",
+          "#ab594f"
+        ]
+      }
+    },
+    {
+      "id": "bio_06",
+      "nome": "BIO6 · Temperatura mínima do mês mais frio",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "°C",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 16.0,
+            "maximo": 19.299999237060547,
+            "media": 17.679997518127568,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_06_recorte.tif",
+          "imagem": "data/camadas/bio_06/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 15.800000190734863,
+            "maximo": 20.700000762939453,
+            "media": 18.923028086827806,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_06_recorte.tif",
+          "imagem": "data/camadas/bio_06/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 15.800000190734863,
+        "max": 20.700000762939453,
+        "cores": [
+          "#d8eee5",
+          "#a1d1ba",
+          "#eedca4",
+          "#d59a65",
+          "#ab594f"
+        ]
+      }
+    },
+    {
+      "id": "bio_07",
+      "nome": "BIO7 · Amplitude térmica anual",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "°C",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 14.0,
+            "maximo": 17.200000762939453,
+            "media": 14.988370903853438,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_07_recorte.tif",
+          "imagem": "data/camadas/bio_07/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 13.299999237060547,
+            "maximo": 16.200000762939453,
+            "media": 14.49629498225089,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_07_recorte.tif",
+          "imagem": "data/camadas/bio_07/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 13.299999237060547,
+        "max": 17.200000762939453,
+        "cores": [
+          "#d8eee5",
+          "#a1d1ba",
+          "#eedca4",
+          "#d59a65",
+          "#ab594f"
+        ]
+      }
+    },
+    {
+      "id": "bio_08",
+      "nome": "BIO8 · Temperatura média do trimestre mais chuvoso",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "°C",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 22.233333587646484,
+            "maximo": 25.483333587646484,
+            "media": 24.230342844526636,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_08_recorte.tif",
+          "imagem": "data/camadas/bio_08/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 22.516666412353516,
+            "maximo": 26.066665649414062,
+            "media": 25.076572767469905,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_08_recorte.tif",
+          "imagem": "data/camadas/bio_08/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 22.233333587646484,
+        "max": 26.066665649414062,
+        "cores": [
+          "#d8eee5",
+          "#a1d1ba",
+          "#eedca4",
+          "#d59a65",
+          "#ab594f"
+        ]
+      }
+    },
+    {
+      "id": "bio_09",
+      "nome": "BIO9 · Temperatura média do trimestre mais seco",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "°C",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 22.983333587646484,
+            "maximo": 26.366666793823242,
+            "media": 24.85470461471996,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_09_recorte.tif",
+          "imagem": "data/camadas/bio_09/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 23.0,
+            "maximo": 27.516666412353516,
+            "media": 25.915947956748546,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_09_recorte.tif",
+          "imagem": "data/camadas/bio_09/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 22.983333587646484,
+        "max": 27.516666412353516,
+        "cores": [
+          "#d8eee5",
+          "#a1d1ba",
+          "#eedca4",
+          "#d59a65",
+          "#ab594f"
+        ]
+      }
+    },
+    {
+      "id": "bio_10",
+      "nome": "BIO10 · Temperatura média do trimestre mais quente",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "°C",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 23.316665649414062,
+            "maximo": 26.75,
+            "media": 25.243959341967702,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_10_recorte.tif",
+          "imagem": "data/camadas/bio_10/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 23.41666603088379,
+            "maximo": 27.649999618530273,
+            "media": 26.297590904280877,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_10_recorte.tif",
+          "imagem": "data/camadas/bio_10/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 23.316665649414062,
+        "max": 27.649999618530273,
+        "cores": [
+          "#d8eee5",
+          "#a1d1ba",
+          "#eedca4",
+          "#d59a65",
+          "#ab594f"
+        ]
+      }
+    },
+    {
+      "id": "bio_11",
+      "nome": "BIO11 · Temperatura média do trimestre mais frio",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "°C",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 22.233333587646484,
+            "maximo": 25.483333587646484,
+            "media": 24.230295565378537,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_11_recorte.tif",
+          "imagem": "data/camadas/bio_11/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 22.516666412353516,
+            "maximo": 26.066665649414062,
+            "media": 25.07657276736267,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_11_recorte.tif",
+          "imagem": "data/camadas/bio_11/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 22.233333587646484,
+        "max": 26.066665649414062,
+        "cores": [
+          "#d8eee5",
+          "#a1d1ba",
+          "#eedca4",
+          "#d59a65",
+          "#ab594f"
+        ]
+      }
+    },
+    {
+      "id": "bio_12",
+      "nome": "BIO12 · Precipitação anual",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "mm",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 1782.0,
+            "maximo": 1988.0,
+            "media": 1874.968060180047,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_12_recorte.tif",
+          "imagem": "data/camadas/bio_12/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 1627.0,
+            "maximo": 1926.0,
+            "media": 1812.808680496992,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_12_recorte.tif",
+          "imagem": "data/camadas/bio_12/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 1627.0,
+        "max": 1988.0,
+        "cores": [
+          "#edf4d7",
+          "#9bd1b4",
+          "#369d97",
+          "#08787c",
+          "#154b66"
+        ]
+      }
+    },
+    {
+      "id": "bio_13",
+      "nome": "BIO13 · Precipitação do mês mais chuvoso",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "mm",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 285.0,
+            "maximo": 311.0,
+            "media": 299.5739302010112,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_13_recorte.tif",
+          "imagem": "data/camadas/bio_13/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 291.0,
+            "maximo": 342.0,
+            "media": 311.9758250407601,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_13_recorte.tif",
+          "imagem": "data/camadas/bio_13/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 285.0,
+        "max": 342.0,
+        "cores": [
+          "#edf4d7",
+          "#9bd1b4",
+          "#369d97",
+          "#08787c",
+          "#154b66"
+        ]
+      }
+    },
+    {
+      "id": "bio_14",
+      "nome": "BIO14 · Precipitação do mês mais seco",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "mm",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 15.0,
+            "maximo": 25.0,
+            "media": 18.71093846343569,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_14_recorte.tif",
+          "imagem": "data/camadas/bio_14/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 16.0,
+            "maximo": 31.0,
+            "media": 22.35227975487716,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_14_recorte.tif",
+          "imagem": "data/camadas/bio_14/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 15.0,
+        "max": 31.0,
+        "cores": [
+          "#edf4d7",
+          "#9bd1b4",
+          "#369d97",
+          "#08787c",
+          "#154b66"
+        ]
+      }
+    },
+    {
+      "id": "bio_15",
+      "nome": "BIO15 · Sazonalidade da precipitação",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "CV (%)",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 58.69879913330078,
+            "maximo": 65.43223571777344,
+            "media": 62.30311510944825,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_15_recorte.tif",
+          "imagem": "data/camadas/bio_15/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 62.06484603881836,
+            "maximo": 75.49266815185547,
+            "media": 67.63032791670427,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_15_recorte.tif",
+          "imagem": "data/camadas/bio_15/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 58.69879913330078,
+        "max": 75.49266815185547,
+        "cores": [
+          "#edf4d7",
+          "#9bd1b4",
+          "#369d97",
+          "#08787c",
+          "#154b66"
+        ]
+      }
+    },
+    {
+      "id": "bio_16",
+      "nome": "BIO16 · Precipitação do trimestre mais chuvoso",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "mm",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 798.0,
+            "maximo": 858.0,
+            "media": 830.0070292267851,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_16_recorte.tif",
+          "imagem": "data/camadas/bio_16/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 777.0,
+            "maximo": 912.0,
+            "media": 852.8394332939788,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_16_recorte.tif",
+          "imagem": "data/camadas/bio_16/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 777.0,
+        "max": 912.0,
+        "cores": [
+          "#edf4d7",
+          "#9bd1b4",
+          "#369d97",
+          "#08787c",
+          "#154b66"
+        ]
+      }
+    },
+    {
+      "id": "bio_17",
+      "nome": "BIO17 · Precipitação do trimestre mais seco",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "mm",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 92.0,
+            "maximo": 121.0,
+            "media": 103.88888888888889,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_17_recorte.tif",
+          "imagem": "data/camadas/bio_17/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 82.0,
+            "maximo": 120.0,
+            "media": 99.85506268623152,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_17_recorte.tif",
+          "imagem": "data/camadas/bio_17/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 82.0,
+        "max": 121.0,
+        "cores": [
+          "#edf4d7",
+          "#9bd1b4",
+          "#369d97",
+          "#08787c",
+          "#154b66"
+        ]
+      }
+    },
+    {
+      "id": "bio_18",
+      "nome": "BIO18 · Precipitação do trimestre mais quente",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "mm",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 229.0,
+            "maximo": 392.0,
+            "media": 272.96547046491554,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_18_recorte.tif",
+          "imagem": "data/camadas/bio_18/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 149.0,
+            "maximo": 384.0,
+            "media": 215.66453027491988,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_18_recorte.tif",
+          "imagem": "data/camadas/bio_18/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 149.0,
+        "max": 392.0,
+        "cores": [
+          "#edf4d7",
+          "#9bd1b4",
+          "#369d97",
+          "#08787c",
+          "#154b66"
+        ]
+      }
+    },
+    {
+      "id": "bio_19",
+      "nome": "BIO19 · Precipitação do trimestre mais frio",
+      "familia": "climatica",
+      "tema": "clima",
+      "periodo": "Período a confirmar",
+      "fonte": "WorldClim",
+      "tipo": "raster_continuo",
+      "unidade": "mm",
+      "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8109,
+            "minimo": 723.0,
+            "maximo": 858.0,
+            "media": 828.947219139228,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_19_recorte.tif",
+          "imagem": "data/camadas/bio_19/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ],
+          "largura": 1800,
+          "altura": 852
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17787,
+            "minimo": 723.0,
+            "maximo": 912.0,
+            "media": 852.8222297183336,
+            "fator_metadado": 1.0,
+            "offset_metadado": 0.0,
+            "fator_adicional": 1.0
+          },
+          "fonte_arquivo": "Bio_19_recorte.tif",
+          "imagem": "data/camadas/bio_19/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ],
+          "largura": 1800,
+          "altura": 937
+        }
+      },
+      "status": "disponivel",
+      "fonte_url": "https://www.worldclim.org/data/bioclim.html",
+      "versao_fonte": "Não informada nos nomes dos arquivos",
+      "escala": {
+        "min": 723.0,
+        "max": 912.0,
+        "cores": [
+          "#edf4d7",
+          "#9bd1b4",
+          "#369d97",
+          "#08787c",
+          "#154b66"
+        ]
+      }
+    },
+    {
+      "id": "mb_cobertura_30m",
+      "origem_id": "cobertura_30m",
+      "nome": "Cobertura e uso da terra · 30 m",
+      "familia": "ambiental",
+      "tema": "cobertura",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Cores representam classes; não são escores de risco. Sem informação não equivale a ausência.",
+      "legenda": {
+        "3": {
+          "rotulo": "Formação Florestal",
+          "cor": "#1f8d49"
+        },
+        "4": {
+          "rotulo": "Formação Savânica",
+          "cor": "#7dc975"
+        },
+        "6": {
+          "rotulo": "Floresta Alagável",
+          "cor": "#007785"
+        },
+        "9": {
+          "rotulo": "Silvicultura",
+          "cor": "#7a5900"
+        },
+        "11": {
+          "rotulo": "Campo Alagado e Área Pantanosa",
+          "cor": "#519799"
+        },
+        "12": {
+          "rotulo": "Formação Campestre",
+          "cor": "#d6bc74"
+        },
+        "15": {
+          "rotulo": "Pastagem",
+          "cor": "#edde8e"
+        },
+        "21": {
+          "rotulo": "Mosaico de usos",
+          "cor": "#ffefc3"
+        },
+        "24": {
+          "rotulo": "Área Urbanizada",
+          "cor": "#d4271e"
+        },
+        "25": {
+          "rotulo": "Outras áreas não vegetadas",
+          "cor": "#db4d4f"
+        },
+        "29": {
+          "rotulo": "Afloramento Rochoso",
+          "cor": "#ad5100"
+        },
+        "30": {
+          "rotulo": "Mineração",
+          "cor": "#9c0027"
+        },
+        "31": {
+          "rotulo": "Aquicultura",
+          "cor": "#091077"
+        },
+        "33": {
+          "rotulo": "Rio, Lago e Oceano",
+          "cor": "#2532e4"
+        },
+        "39": {
+          "rotulo": "Soja",
+          "cor": "#f5b3c8"
+        },
+        "41": {
+          "rotulo": "Outras Lavouras Temporárias",
+          "cor": "#f54ca9"
+        }
+      },
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 7745852,
+            "classes": [
+              {
+                "codigo": 3,
+                "n_pixels": 6363697
+              },
+              {
+                "codigo": 4,
+                "n_pixels": 2544
+              },
+              {
+                "codigo": 6,
+                "n_pixels": 69461
+              },
+              {
+                "codigo": 11,
+                "n_pixels": 141
+              },
+              {
+                "codigo": 12,
+                "n_pixels": 48960
+              },
+              {
+                "codigo": 15,
+                "n_pixels": 929183
+              },
+              {
+                "codigo": 21,
+                "n_pixels": 76436
+              },
+              {
+                "codigo": 24,
+                "n_pixels": 85437
+              },
+              {
+                "codigo": 25,
+                "n_pixels": 4933
+              },
+              {
+                "codigo": 29,
+                "n_pixels": 1269
+              },
+              {
+                "codigo": 30,
+                "n_pixels": 133476
+              },
+              {
+                "codigo": 31,
+                "n_pixels": 66
+              },
+              {
+                "codigo": 33,
+                "n_pixels": 29349
+              },
+              {
+                "codigo": 39,
+                "n_pixels": 12
+              },
+              {
+                "codigo": 41,
+                "n_pixels": 888
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_cobertura_30m/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17001918,
+            "classes": [
+              {
+                "codigo": 3,
+                "n_pixels": 7284713
+              },
+              {
+                "codigo": 4,
+                "n_pixels": 4540
+              },
+              {
+                "codigo": 6,
+                "n_pixels": 443127
+              },
+              {
+                "codigo": 9,
+                "n_pixels": 596
+              },
+              {
+                "codigo": 11,
+                "n_pixels": 14556
+              },
+              {
+                "codigo": 12,
+                "n_pixels": 10591
+              },
+              {
+                "codigo": 15,
+                "n_pixels": 8401928
+              },
+              {
+                "codigo": 21,
+                "n_pixels": 471267
+              },
+              {
+                "codigo": 24,
+                "n_pixels": 81250
+              },
+              {
+                "codigo": 25,
+                "n_pixels": 26494
+              },
+              {
+                "codigo": 29,
+                "n_pixels": 979
+              },
+              {
+                "codigo": 30,
+                "n_pixels": 66956
+              },
+              {
+                "codigo": 33,
+                "n_pixels": 163692
+              },
+              {
+                "codigo": 39,
+                "n_pixels": 5065
+              },
+              {
+                "codigo": 41,
+                "n_pixels": 26164
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_cobertura_30m/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel"
+    },
+    {
+      "id": "mb_cobertura_10m",
+      "origem_id": "cobertura_10m",
+      "nome": "Cobertura e uso da terra · 10 m",
+      "familia": "ambiental",
+      "tema": "cobertura",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Cores representam classes; não são escores de risco. Sem informação não equivale a ausência.",
+      "legenda": {
+        "3": {
+          "rotulo": "Formação Florestal",
+          "cor": "#1f8d49"
+        },
+        "4": {
+          "rotulo": "Formação Savânica",
+          "cor": "#7dc975"
+        },
+        "6": {
+          "rotulo": "Floresta Alagável",
+          "cor": "#007785"
+        },
+        "9": {
+          "rotulo": "Silvicultura",
+          "cor": "#7a5900"
+        },
+        "11": {
+          "rotulo": "Campo Alagado e Área Pantanosa",
+          "cor": "#519799"
+        },
+        "12": {
+          "rotulo": "Formação Campestre",
+          "cor": "#d6bc74"
+        },
+        "15": {
+          "rotulo": "Pastagem",
+          "cor": "#edde8e"
+        },
+        "19": {
+          "rotulo": "Lavoura temporária",
+          "cor": "#c27ba0"
+        },
+        "21": {
+          "rotulo": "Mosaico de Usos",
+          "cor": "#ffefc3"
+        },
+        "24": {
+          "rotulo": "Área Urbanizada",
+          "cor": "#d4271e"
+        },
+        "25": {
+          "rotulo": "Outras Áreas não Vegetadas",
+          "cor": "#db4d4f"
+        },
+        "29": {
+          "rotulo": "Afloramento Rochoso",
+          "cor": "#ad5100"
+        },
+        "30": {
+          "rotulo": "Mineração",
+          "cor": "#9c0027"
+        },
+        "31": {
+          "rotulo": "Aquicultura",
+          "cor": "#091077"
+        },
+        "33": {
+          "rotulo": "Rio, lago e oceano",
+          "cor": "#2532e4"
+        }
+      },
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 69712609,
+            "classes": [
+              {
+                "codigo": 3,
+                "n_pixels": 57419796
+              },
+              {
+                "codigo": 4,
+                "n_pixels": 83654
+              },
+              {
+                "codigo": 6,
+                "n_pixels": 1113919
+              },
+              {
+                "codigo": 11,
+                "n_pixels": 2756
+              },
+              {
+                "codigo": 12,
+                "n_pixels": 197928
+              },
+              {
+                "codigo": 15,
+                "n_pixels": 8212075
+              },
+              {
+                "codigo": 19,
+                "n_pixels": 66706
+              },
+              {
+                "codigo": 21,
+                "n_pixels": 770097
+              },
+              {
+                "codigo": 24,
+                "n_pixels": 665013
+              },
+              {
+                "codigo": 25,
+                "n_pixels": 534787
+              },
+              {
+                "codigo": 29,
+                "n_pixels": 2599
+              },
+              {
+                "codigo": 30,
+                "n_pixels": 442956
+              },
+              {
+                "codigo": 31,
+                "n_pixels": 5102
+              },
+              {
+                "codigo": 33,
+                "n_pixels": 195221
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_cobertura_10m/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 153017987,
+            "classes": [
+              {
+                "codigo": 3,
+                "n_pixels": 66879055
+              },
+              {
+                "codigo": 4,
+                "n_pixels": 68087
+              },
+              {
+                "codigo": 6,
+                "n_pixels": 5086780
+              },
+              {
+                "codigo": 9,
+                "n_pixels": 13064
+              },
+              {
+                "codigo": 11,
+                "n_pixels": 876435
+              },
+              {
+                "codigo": 12,
+                "n_pixels": 3188
+              },
+              {
+                "codigo": 15,
+                "n_pixels": 73359622
+              },
+              {
+                "codigo": 19,
+                "n_pixels": 322001
+              },
+              {
+                "codigo": 21,
+                "n_pixels": 3277446
+              },
+              {
+                "codigo": 24,
+                "n_pixels": 713764
+              },
+              {
+                "codigo": 25,
+                "n_pixels": 923142
+              },
+              {
+                "codigo": 29,
+                "n_pixels": 5003
+              },
+              {
+                "codigo": 30,
+                "n_pixels": 155080
+              },
+              {
+                "codigo": 31,
+                "n_pixels": 12558
+              },
+              {
+                "codigo": 33,
+                "n_pixels": 1322762
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_cobertura_10m/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel"
+    },
+    {
+      "id": "mb_desmatamento",
+      "origem_id": "desmatamento",
+      "nome": "Desmatamento e vegetação secundária",
+      "familia": "ambiental",
+      "tema": "degradacao",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Cores representam classes; não são escores de risco. Sem informação não equivale a ausência.",
+      "legenda": {
+        "1": {
+          "rotulo": "Área de uso antrópico",
+          "cor": "#fffbc2"
+        },
+        "2": {
+          "rotulo": "Vegetação primária",
+          "cor": "#09611f"
+        },
+        "3": {
+          "rotulo": "Vegetação secundária",
+          "cor": "#4ea376"
+        },
+        "4": {
+          "rotulo": "Desmatamento de vegetação primária",
+          "cor": "#e31a1c"
+        },
+        "5": {
+          "rotulo": "Regeneração de vegetação secundária",
+          "cor": "#94fc03"
+        },
+        "6": {
+          "rotulo": "Desmatamento de vegetação secundária",
+          "cor": "#ffa500"
+        },
+        "7": {
+          "rotulo": "Não se aplica",
+          "cor": "#212121"
+        }
+      },
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 7745852,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 1208123
+              },
+              {
+                "codigo": 2,
+                "n_pixels": 6335561
+              },
+              {
+                "codigo": 3,
+                "n_pixels": 136967
+              },
+              {
+                "codigo": 4,
+                "n_pixels": 18260
+              },
+              {
+                "codigo": 5,
+                "n_pixels": 2086
+              },
+              {
+                "codigo": 6,
+                "n_pixels": 3393
+              },
+              {
+                "codigo": 7,
+                "n_pixels": 41462
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_desmatamento/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17001918,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 9059847
+              },
+              {
+                "codigo": 2,
+                "n_pixels": 7079357
+              },
+              {
+                "codigo": 3,
+                "n_pixels": 622057
+              },
+              {
+                "codigo": 4,
+                "n_pixels": 17579
+              },
+              {
+                "codigo": 5,
+                "n_pixels": 7606
+              },
+              {
+                "codigo": 6,
+                "n_pixels": 4000
+              },
+              {
+                "codigo": 7,
+                "n_pixels": 211472
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_desmatamento/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel"
+    },
+    {
+      "id": "mb_irrigacao",
+      "origem_id": "irrigacao",
+      "nome": "Sistemas de irrigação",
+      "familia": "ambiental",
+      "tema": "cobertura",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Cores representam classes; não são escores de risco. Sem informação não equivale a ausência.",
+      "legenda": {
+        "1": {
+          "rotulo": "Irrigação por pivô central",
+          "cor": "#9724cc"
+        }
+      },
+      "territorios": {
+        "1505536": {
+          "status": "sem_pixels_validos"
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 41,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 41
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_irrigacao/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel"
+    },
+    {
+      "id": "mb_frequencia_cultivos",
+      "origem_id": "frequencia_cultivos",
+      "nome": "Frequência anual de cultivos",
+      "familia": "ambiental",
+      "tema": "cobertura",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_continuo",
+      "unidade": "ciclos",
+      "observacao": "Valores numéricos em 2025. Idades e tempos descrevem o histórico avaliado em 2025.",
+      "legenda": {},
+      "territorios": {
+        "1505536": {
+          "status": "sem_pixels_validos"
+        },
+        "1504208": {
+          "status": "sem_pixels_validos"
+        }
+      },
+      "status": "indisponivel"
+    },
+    {
+      "id": "mb_segunda_safra",
+      "origem_id": "segunda_safra",
+      "nome": "Cultivos de segunda safra",
+      "familia": "ambiental",
+      "tema": "cobertura",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Esta coleção beta não mapeia o Pará.",
+      "legenda": {},
+      "territorios": {
+        "1505536": {
+          "status": "fora_da_cobertura"
+        },
+        "1504208": {
+          "status": "fora_da_cobertura"
+        }
+      },
+      "status": "fora_da_cobertura"
+    },
+    {
+      "id": "mb_mineracao",
+      "origem_id": "mineracao",
+      "nome": "Substância declarada no processo minerário",
+      "familia": "ambiental",
+      "tema": "cobertura",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Cores representam classes; não são escores de risco. Sem informação não equivale a ausência. A substância é declarada no processo minerário; não confirma a extração.",
+      "legenda": {
+        "1109": {
+          "rotulo": "Cobre | Garimpo - Solo Exposto",
+          "cor": "#FF7F50"
+        },
+        "1114": {
+          "rotulo": "Estanho | Garimpo - Solo Exposto",
+          "cor": "#8B0000"
+        },
+        "1115": {
+          "rotulo": "Ouro | Garimpo - Solo Exposto",
+          "cor": "#808000"
+        },
+        "1117": {
+          "rotulo": "Minerais classe 2 | Garimpo - Solo Exposto",
+          "cor": "#8A2BE2"
+        },
+        "1124": {
+          "rotulo": "Pedras preciosas | Garimpo - Solo Exposto",
+          "cor": "#708090"
+        },
+        "1125": {
+          "rotulo": "Rochas ornamentais | Garimpo - Solo Exposto",
+          "cor": "#DAA520"
+        },
+        "1138": {
+          "rotulo": "Elementos Terras Raras | Garimpo - Solo Exposto",
+          "cor": "#DAA520"
+        },
+        "1158": {
+          "rotulo": "Atípica | Garimpo - Solo Exposto",
+          "cor": "#8A2BE2"
+        },
+        "1159": {
+          "rotulo": "Sem substância associada no cadastro | Garimpo - Solo Exposto",
+          "cor": "#FF8C00"
+        },
+        "1209": {
+          "rotulo": "Cobre | Garimpo - Revegetação",
+          "cor": "#FFD700"
+        },
+        "1215": {
+          "rotulo": "Ouro | Garimpo - Revegetação",
+          "cor": "#9370DB"
+        },
+        "1224": {
+          "rotulo": "Pedras preciosas | Garimpo - Revegetação",
+          "cor": "#FF8C00"
+        },
+        "1238": {
+          "rotulo": "Elementos Terras Raras | Garimpo - Revegetação",
+          "cor": "#9932CC"
+        },
+        "1258": {
+          "rotulo": "Atípica | Garimpo - Revegetação",
+          "cor": "#708090"
+        },
+        "1259": {
+          "rotulo": "Sem substância associada no cadastro | Garimpo - Revegetação",
+          "cor": "#FFD700"
+        },
+        "2102": {
+          "rotulo": "Ferro | Industrial - Solo Exposto",
+          "cor": "#FFD700"
+        },
+        "2103": {
+          "rotulo": "Manganês | Industrial - Solo Exposto",
+          "cor": "#800000"
+        },
+        "2104": {
+          "rotulo": "Níquel | Industrial - Solo Exposto",
+          "cor": "#8A2BE2"
+        },
+        "2109": {
+          "rotulo": "Cobre | Industrial - Solo Exposto",
+          "cor": "#A52A2A"
+        },
+        "2115": {
+          "rotulo": "Ouro | Industrial - Solo Exposto",
+          "cor": "#9932CC"
+        },
+        "2117": {
+          "rotulo": "Minerais classe 2 | Industrial - Solo Exposto",
+          "cor": "#F4D03F"
+        },
+        "2124": {
+          "rotulo": "Pedras preciosas | Industrial - Solo Exposto",
+          "cor": "#A52A2A"
+        },
+        "2136": {
+          "rotulo": "Chumbo | Industrial - Solo Exposto",
+          "cor": "#9370DB"
+        },
+        "2138": {
+          "rotulo": "Elementos Terras Raras | Industrial - Solo Exposto",
+          "cor": "#D4AC0D"
+        },
+        "2145": {
+          "rotulo": "Platina | Industrial - Solo Exposto",
+          "cor": "#8B0000"
+        },
+        "2157": {
+          "rotulo": "Fosfato | Industrial - Solo Exposto",
+          "cor": "#6B8E23"
+        },
+        "2159": {
+          "rotulo": "Sem substância associada no cadastro | Industrial - Solo Exposto",
+          "cor": "#F4D03F"
+        },
+        "2202": {
+          "rotulo": "Ferro | Industrial - Revegetação",
+          "cor": "#FF7F50"
+        },
+        "2203": {
+          "rotulo": "Manganês | Industrial - Revegetação",
+          "cor": "#8B0000"
+        },
+        "2204": {
+          "rotulo": "Níquel | Industrial - Revegetação",
+          "cor": "#B8860B"
+        },
+        "2209": {
+          "rotulo": "Cobre | Industrial - Revegetação",
+          "cor": "#B8860B"
+        },
+        "2215": {
+          "rotulo": "Ouro | Industrial - Revegetação",
+          "cor": "#9ACD32"
+        },
+        "2217": {
+          "rotulo": "Minerais classe 2 | Industrial - Revegetação",
+          "cor": "#FFCC00"
+        },
+        "2224": {
+          "rotulo": "Pedras preciosas | Industrial - Revegetação",
+          "cor": "#D4AC0D"
+        },
+        "2236": {
+          "rotulo": "Chumbo | Industrial - Revegetação",
+          "cor": "#A52A2A"
+        },
+        "2238": {
+          "rotulo": "Elementos Terras Raras | Industrial - Revegetação",
+          "cor": "#A9A9A9"
+        },
+        "2245": {
+          "rotulo": "Platina | Industrial - Revegetação",
+          "cor": "#9370DB"
+        },
+        "2257": {
+          "rotulo": "Fosfato | Industrial - Revegetação",
+          "cor": "#FFD700"
+        },
+        "2259": {
+          "rotulo": "Sem substância associada no cadastro | Industrial - Revegetação",
+          "cor": "#9370DB"
+        }
+      },
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 141186,
+            "classes": [
+              {
+                "codigo": 1109,
+                "n_pixels": 9443
+              },
+              {
+                "codigo": 1114,
+                "n_pixels": 23
+              },
+              {
+                "codigo": 1115,
+                "n_pixels": 2680
+              },
+              {
+                "codigo": 1117,
+                "n_pixels": 214
+              },
+              {
+                "codigo": 1125,
+                "n_pixels": 604
+              },
+              {
+                "codigo": 1138,
+                "n_pixels": 360
+              },
+              {
+                "codigo": 1158,
+                "n_pixels": 10777
+              },
+              {
+                "codigo": 1159,
+                "n_pixels": 530
+              },
+              {
+                "codigo": 1209,
+                "n_pixels": 103
+              },
+              {
+                "codigo": 1215,
+                "n_pixels": 38
+              },
+              {
+                "codigo": 1238,
+                "n_pixels": 7
+              },
+              {
+                "codigo": 1258,
+                "n_pixels": 212
+              },
+              {
+                "codigo": 1259,
+                "n_pixels": 3
+              },
+              {
+                "codigo": 2102,
+                "n_pixels": 61918
+              },
+              {
+                "codigo": 2103,
+                "n_pixels": 12318
+              },
+              {
+                "codigo": 2104,
+                "n_pixels": 5846
+              },
+              {
+                "codigo": 2109,
+                "n_pixels": 6326
+              },
+              {
+                "codigo": 2115,
+                "n_pixels": 17340
+              },
+              {
+                "codigo": 2117,
+                "n_pixels": 576
+              },
+              {
+                "codigo": 2124,
+                "n_pixels": 124
+              },
+              {
+                "codigo": 2136,
+                "n_pixels": 204
+              },
+              {
+                "codigo": 2138,
+                "n_pixels": 23
+              },
+              {
+                "codigo": 2159,
+                "n_pixels": 4170
+              },
+              {
+                "codigo": 2202,
+                "n_pixels": 6045
+              },
+              {
+                "codigo": 2203,
+                "n_pixels": 291
+              },
+              {
+                "codigo": 2204,
+                "n_pixels": 97
+              },
+              {
+                "codigo": 2209,
+                "n_pixels": 303
+              },
+              {
+                "codigo": 2215,
+                "n_pixels": 409
+              },
+              {
+                "codigo": 2217,
+                "n_pixels": 8
+              },
+              {
+                "codigo": 2236,
+                "n_pixels": 1
+              },
+              {
+                "codigo": 2238,
+                "n_pixels": 7
+              },
+              {
+                "codigo": 2259,
+                "n_pixels": 186
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_mineracao/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 67688,
+            "classes": [
+              {
+                "codigo": 1109,
+                "n_pixels": 3068
+              },
+              {
+                "codigo": 1115,
+                "n_pixels": 568
+              },
+              {
+                "codigo": 1117,
+                "n_pixels": 203
+              },
+              {
+                "codigo": 1124,
+                "n_pixels": 1271
+              },
+              {
+                "codigo": 1138,
+                "n_pixels": 66
+              },
+              {
+                "codigo": 1158,
+                "n_pixels": 12704
+              },
+              {
+                "codigo": 1159,
+                "n_pixels": 37
+              },
+              {
+                "codigo": 1209,
+                "n_pixels": 12
+              },
+              {
+                "codigo": 1215,
+                "n_pixels": 2
+              },
+              {
+                "codigo": 1224,
+                "n_pixels": 4
+              },
+              {
+                "codigo": 1238,
+                "n_pixels": 4
+              },
+              {
+                "codigo": 1258,
+                "n_pixels": 25
+              },
+              {
+                "codigo": 2102,
+                "n_pixels": 1331
+              },
+              {
+                "codigo": 2103,
+                "n_pixels": 8412
+              },
+              {
+                "codigo": 2104,
+                "n_pixels": 88
+              },
+              {
+                "codigo": 2109,
+                "n_pixels": 36258
+              },
+              {
+                "codigo": 2115,
+                "n_pixels": 265
+              },
+              {
+                "codigo": 2117,
+                "n_pixels": 131
+              },
+              {
+                "codigo": 2124,
+                "n_pixels": 774
+              },
+              {
+                "codigo": 2145,
+                "n_pixels": 1010
+              },
+              {
+                "codigo": 2157,
+                "n_pixels": 584
+              },
+              {
+                "codigo": 2159,
+                "n_pixels": 186
+              },
+              {
+                "codigo": 2202,
+                "n_pixels": 125
+              },
+              {
+                "codigo": 2203,
+                "n_pixels": 137
+              },
+              {
+                "codigo": 2209,
+                "n_pixels": 400
+              },
+              {
+                "codigo": 2215,
+                "n_pixels": 6
+              },
+              {
+                "codigo": 2224,
+                "n_pixels": 3
+              },
+              {
+                "codigo": 2245,
+                "n_pixels": 7
+              },
+              {
+                "codigo": 2257,
+                "n_pixels": 7
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_mineracao/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel"
+    },
+    {
+      "id": "mb_idade_pastagem",
+      "origem_id": "idade_pastagem",
+      "nome": "Idade da pastagem",
+      "familia": "ambiental",
+      "tema": "cobertura",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_continuo",
+      "unidade": "anos",
+      "observacao": "Valores numéricos em 2025. Idades e tempos descrevem o histórico avaliado em 2025.",
+      "legenda": {},
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 929183,
+            "media": 217.37300510233183,
+            "minimo": 100.0,
+            "maximo": 240.0
+          },
+          "imagem": "data/camadas/mb_idade_pastagem/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8401928,
+            "media": 214.71522381529573,
+            "minimo": 100.0,
+            "maximo": 240.0
+          },
+          "imagem": "data/camadas/mb_idade_pastagem/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel",
+      "escala": {
+        "min": 100.0,
+        "max": 240.0,
+        "cores": [
+          "#cceadc",
+          "#006c67"
+        ]
+      }
+    },
+    {
+      "id": "mb_vigor",
+      "origem_id": "vigor",
+      "nome": "Vigor da pastagem",
+      "familia": "ambiental",
+      "tema": "cobertura",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Cores representam classes; não são escores de risco. Sem informação não equivale a ausência.",
+      "legenda": {
+        "1": {
+          "rotulo": "Vigor baixo",
+          "cor": "#f06b6e"
+        },
+        "2": {
+          "rotulo": "Vigor médio",
+          "cor": "#f3b377"
+        },
+        "3": {
+          "rotulo": "Vigor alto",
+          "cor": "#62ae56"
+        }
+      },
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 929183,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 54186
+              },
+              {
+                "codigo": 2,
+                "n_pixels": 458075
+              },
+              {
+                "codigo": 3,
+                "n_pixels": 416922
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_vigor/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 8401930,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 1164273
+              },
+              {
+                "codigo": 2,
+                "n_pixels": 4591723
+              },
+              {
+                "codigo": 3,
+                "n_pixels": 2645934
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_vigor/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel"
+    },
+    {
+      "id": "mb_dias_sem_chuva",
+      "origem_id": "dias_sem_chuva",
+      "nome": "Número de dias sem chuva",
+      "familia": "climatica",
+      "tema": "clima",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_continuo",
+      "unidade": "dias",
+      "observacao": "Valores numéricos em 2025. Idades e tempos descrevem o histórico avaliado em 2025.",
+      "legenda": {},
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 59,
+            "media": 1.9661016949152543,
+            "minimo": 0.0,
+            "maximo": 6.0
+          },
+          "imagem": "data/camadas/mb_dias_sem_chuva/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 121,
+            "media": 2.925619834710744,
+            "minimo": 0.0,
+            "maximo": 6.0
+          },
+          "imagem": "data/camadas/mb_dias_sem_chuva/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel",
+      "escala": {
+        "min": 0.0,
+        "max": 6.0,
+        "cores": [
+          "#cceadc",
+          "#006c67"
+        ]
+      }
+    },
+    {
+      "id": "mb_queimada_anual",
+      "origem_id": "queimada_anual",
+      "nome": "Área queimada no ano",
+      "familia": "ambiental",
+      "tema": "fogo",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Cores representam classes; não são escores de risco. Sem informação não equivale a ausência.",
+      "legenda": {
+        "1": {
+          "rotulo": "Área queimada em 2025",
+          "cor": "#ff0000"
+        }
+      },
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 4661,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 4661
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_queimada_anual/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 62474,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 62474
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_queimada_anual/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel"
+    },
+    {
+      "id": "mb_queimada_cobertura",
+      "origem_id": "queimada_cobertura",
+      "nome": "Área queimada por cobertura e uso",
+      "familia": "ambiental",
+      "tema": "fogo",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Cores representam classes; não são escores de risco. Sem informação não equivale a ausência.",
+      "legenda": {
+        "3": {
+          "rotulo": "Formação Florestal",
+          "cor": "#1f8d49"
+        },
+        "4": {
+          "rotulo": "Formação Savânica",
+          "cor": "#7dc975"
+        },
+        "6": {
+          "rotulo": "Floresta Alagável",
+          "cor": "#007785"
+        },
+        "11": {
+          "rotulo": "Campo Alagado e Área Pantanosa",
+          "cor": "#519799"
+        },
+        "12": {
+          "rotulo": "Formação Campestre",
+          "cor": "#d6bc74"
+        },
+        "15": {
+          "rotulo": "Pastagem",
+          "cor": "#edde8e"
+        },
+        "21": {
+          "rotulo": "Mosaico de usos",
+          "cor": "#ffefc3"
+        },
+        "25": {
+          "rotulo": "Outras áreas não vegetadas",
+          "cor": "#db4d4f"
+        },
+        "29": {
+          "rotulo": "Afloramento Rochoso",
+          "cor": "#ad5100"
+        },
+        "39": {
+          "rotulo": "Soja",
+          "cor": "#f5b3c8"
+        },
+        "41": {
+          "rotulo": "Outras Lavouras Temporárias",
+          "cor": "#f54ca9"
+        }
+      },
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 4661,
+            "classes": [
+              {
+                "codigo": 3,
+                "n_pixels": 319
+              },
+              {
+                "codigo": 11,
+                "n_pixels": 7
+              },
+              {
+                "codigo": 12,
+                "n_pixels": 2070
+              },
+              {
+                "codigo": 15,
+                "n_pixels": 1972
+              },
+              {
+                "codigo": 21,
+                "n_pixels": 281
+              },
+              {
+                "codigo": 29,
+                "n_pixels": 12
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_queimada_cobertura/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 62474,
+            "classes": [
+              {
+                "codigo": 3,
+                "n_pixels": 3659
+              },
+              {
+                "codigo": 4,
+                "n_pixels": 174
+              },
+              {
+                "codigo": 6,
+                "n_pixels": 400
+              },
+              {
+                "codigo": 11,
+                "n_pixels": 1294
+              },
+              {
+                "codigo": 12,
+                "n_pixels": 482
+              },
+              {
+                "codigo": 15,
+                "n_pixels": 52307
+              },
+              {
+                "codigo": 21,
+                "n_pixels": 3215
+              },
+              {
+                "codigo": 25,
+                "n_pixels": 630
+              },
+              {
+                "codigo": 39,
+                "n_pixels": 105
+              },
+              {
+                "codigo": 41,
+                "n_pixels": 208
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_queimada_cobertura/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel"
+    },
+    {
+      "id": "mb_cicatriz",
+      "origem_id": "cicatriz",
+      "nome": "Tamanho da cicatriz de fogo",
+      "familia": "ambiental",
+      "tema": "fogo",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Cores representam classes; não são escores de risco. Sem informação não equivale a ausência.",
+      "legenda": {
+        "1": {
+          "rotulo": "Menos de 10 ha",
+          "cor": "#d0ae35"
+        },
+        "2": {
+          "rotulo": "10–250 ha",
+          "cor": "#d08d29"
+        }
+      },
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 4661,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 2391
+              },
+              {
+                "codigo": 2,
+                "n_pixels": 2270
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_cicatriz/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 62474,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 20082
+              },
+              {
+                "codigo": 2,
+                "n_pixels": 42392
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_cicatriz/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel"
+    },
+    {
+      "id": "mb_severidade",
+      "origem_id": "severidade",
+      "nome": "Severidade potencial do fogo",
+      "familia": "ambiental",
+      "tema": "fogo",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Cores representam classes; não são escores de risco. Sem informação não equivale a ausência.",
+      "legenda": {
+        "1": {
+          "rotulo": "Muito baixa",
+          "cor": "#003f1b"
+        },
+        "2": {
+          "rotulo": "Baixa",
+          "cor": "#8ee637"
+        },
+        "3": {
+          "rotulo": "Moderada",
+          "cor": "#f2f222"
+        },
+        "4": {
+          "rotulo": "Alta",
+          "cor": "#ffa500"
+        },
+        "5": {
+          "rotulo": "Muito alta",
+          "cor": "#ff0000"
+        }
+      },
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 4661,
+            "classes": [
+              {
+                "codigo": 2,
+                "n_pixels": 2220
+              },
+              {
+                "codigo": 3,
+                "n_pixels": 748
+              },
+              {
+                "codigo": 4,
+                "n_pixels": 771
+              },
+              {
+                "codigo": 5,
+                "n_pixels": 922
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_severidade/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 62463,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 78
+              },
+              {
+                "codigo": 2,
+                "n_pixels": 27294
+              },
+              {
+                "codigo": 3,
+                "n_pixels": 18427
+              },
+              {
+                "codigo": 4,
+                "n_pixels": 13026
+              },
+              {
+                "codigo": 5,
+                "n_pixels": 3638
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_severidade/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel"
+    },
+    {
+      "id": "mb_mes_fogo",
+      "origem_id": "mes_fogo",
+      "nome": "Mês da área queimada",
+      "familia": "ambiental",
+      "tema": "fogo",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Cores representam classes; não são escores de risco. Sem informação não equivale a ausência.",
+      "legenda": {
+        "2": {
+          "rotulo": "Fevereiro",
+          "cor": "#6f02ff"
+        },
+        "3": {
+          "rotulo": "Março",
+          "cor": "#020aff"
+        },
+        "4": {
+          "rotulo": "Abril",
+          "cor": "#0675ff"
+        },
+        "5": {
+          "rotulo": "Maio",
+          "cor": "#06ffff"
+        },
+        "6": {
+          "rotulo": "Junho",
+          "cor": "#ffee00"
+        },
+        "7": {
+          "rotulo": "Julho",
+          "cor": "#ff7700"
+        },
+        "8": {
+          "rotulo": "Agosto",
+          "cor": "#ff0800"
+        },
+        "9": {
+          "rotulo": "Setembro",
+          "cor": "#c20202"
+        },
+        "10": {
+          "rotulo": "Outubro",
+          "cor": "#8b0000"
+        },
+        "11": {
+          "rotulo": "Novembro",
+          "cor": "#0aa602"
+        },
+        "12": {
+          "rotulo": "Dezembro",
+          "cor": "#83f27e"
+        }
+      },
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 4661,
+            "classes": [
+              {
+                "codigo": 2,
+                "n_pixels": 5
+              },
+              {
+                "codigo": 4,
+                "n_pixels": 23
+              },
+              {
+                "codigo": 5,
+                "n_pixels": 19
+              },
+              {
+                "codigo": 6,
+                "n_pixels": 2
+              },
+              {
+                "codigo": 7,
+                "n_pixels": 1141
+              },
+              {
+                "codigo": 8,
+                "n_pixels": 2549
+              },
+              {
+                "codigo": 9,
+                "n_pixels": 722
+              },
+              {
+                "codigo": 10,
+                "n_pixels": 126
+              },
+              {
+                "codigo": 11,
+                "n_pixels": 1
+              },
+              {
+                "codigo": 12,
+                "n_pixels": 73
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_mes_fogo/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 62474,
+            "classes": [
+              {
+                "codigo": 2,
+                "n_pixels": 48
+              },
+              {
+                "codigo": 3,
+                "n_pixels": 216
+              },
+              {
+                "codigo": 4,
+                "n_pixels": 139
+              },
+              {
+                "codigo": 5,
+                "n_pixels": 836
+              },
+              {
+                "codigo": 6,
+                "n_pixels": 1781
+              },
+              {
+                "codigo": 7,
+                "n_pixels": 6145
+              },
+              {
+                "codigo": 8,
+                "n_pixels": 11830
+              },
+              {
+                "codigo": 9,
+                "n_pixels": 22153
+              },
+              {
+                "codigo": 10,
+                "n_pixels": 11992
+              },
+              {
+                "codigo": 11,
+                "n_pixels": 6969
+              },
+              {
+                "codigo": 12,
+                "n_pixels": 365
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_mes_fogo/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel"
+    },
+    {
+      "id": "mb_retorno_fogo",
+      "origem_id": "retorno_fogo",
+      "nome": "Tempo de retorno do fogo",
+      "familia": "ambiental",
+      "tema": "fogo",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_continuo",
+      "unidade": "anos",
+      "observacao": "Valores numéricos em 2025. Idades e tempos descrevem o histórico avaliado em 2025.",
+      "legenda": {},
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 4661,
+            "media": 3.3158120574983907,
+            "minimo": 0.0,
+            "maximo": 34.0
+          },
+          "imagem": "data/camadas/mb_retorno_fogo/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 62474,
+            "media": 9.808624387745303,
+            "minimo": 0.0,
+            "maximo": 40.0
+          },
+          "imagem": "data/camadas/mb_retorno_fogo/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel",
+      "escala": {
+        "min": 0.0,
+        "max": 40.0,
+        "cores": [
+          "#cceadc",
+          "#006c67"
+        ]
+      }
+    },
+    {
+      "id": "mb_acumulada",
+      "origem_id": "acumulada",
+      "nome": "Área queimada acumulada · somente 2025",
+      "familia": "ambiental",
+      "tema": "fogo",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Cores representam classes; não são escores de risco. Sem informação não equivale a ausência.",
+      "legenda": {
+        "1": {
+          "rotulo": "Área queimada em 2025",
+          "cor": "#800000"
+        }
+      },
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 4661,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 4661
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_acumulada/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 62474,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 62474
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_acumulada/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel"
+    },
+    {
+      "id": "mb_acumulada_cobertura",
+      "origem_id": "acumulada_cobertura",
+      "nome": "Área queimada acumulada por cobertura · somente 2025",
+      "familia": "ambiental",
+      "tema": "fogo",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Cores representam classes; não são escores de risco. Sem informação não equivale a ausência.",
+      "legenda": {
+        "3": {
+          "rotulo": "Formação Florestal",
+          "cor": "#1f8d49"
+        },
+        "4": {
+          "rotulo": "Formação Savânica",
+          "cor": "#7dc975"
+        },
+        "6": {
+          "rotulo": "Floresta Alagável",
+          "cor": "#007785"
+        },
+        "11": {
+          "rotulo": "Campo Alagado e Área Pantanosa",
+          "cor": "#519799"
+        },
+        "12": {
+          "rotulo": "Formação Campestre",
+          "cor": "#d6bc74"
+        },
+        "15": {
+          "rotulo": "Pastagem",
+          "cor": "#edde8e"
+        },
+        "21": {
+          "rotulo": "Mosaico de usos",
+          "cor": "#ffefc3"
+        },
+        "25": {
+          "rotulo": "Outras áreas não vegetadas",
+          "cor": "#db4d4f"
+        },
+        "29": {
+          "rotulo": "Afloramento Rochoso",
+          "cor": "#ad5100"
+        },
+        "39": {
+          "rotulo": "Soja",
+          "cor": "#f5b3c8"
+        },
+        "41": {
+          "rotulo": "Outras Lavouras Temporárias",
+          "cor": "#f54ca9"
+        }
+      },
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 4661,
+            "classes": [
+              {
+                "codigo": 3,
+                "n_pixels": 319
+              },
+              {
+                "codigo": 11,
+                "n_pixels": 7
+              },
+              {
+                "codigo": 12,
+                "n_pixels": 2070
+              },
+              {
+                "codigo": 15,
+                "n_pixels": 1972
+              },
+              {
+                "codigo": 21,
+                "n_pixels": 281
+              },
+              {
+                "codigo": 29,
+                "n_pixels": 12
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_acumulada_cobertura/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 62474,
+            "classes": [
+              {
+                "codigo": 3,
+                "n_pixels": 3659
+              },
+              {
+                "codigo": 4,
+                "n_pixels": 174
+              },
+              {
+                "codigo": 6,
+                "n_pixels": 400
+              },
+              {
+                "codigo": 11,
+                "n_pixels": 1294
+              },
+              {
+                "codigo": 12,
+                "n_pixels": 482
+              },
+              {
+                "codigo": 15,
+                "n_pixels": 52307
+              },
+              {
+                "codigo": 21,
+                "n_pixels": 3215
+              },
+              {
+                "codigo": 25,
+                "n_pixels": 630
+              },
+              {
+                "codigo": 39,
+                "n_pixels": 105
+              },
+              {
+                "codigo": 41,
+                "n_pixels": 208
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_acumulada_cobertura/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel"
+    },
+    {
+      "id": "mb_frequencia_fogo",
+      "origem_id": "frequencia_fogo",
+      "nome": "Frequência de fogo · somente 2025",
+      "familia": "ambiental",
+      "tema": "fogo",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_continuo",
+      "unidade": "ocorrências",
+      "observacao": "Valores numéricos em 2025. Idades e tempos descrevem o histórico avaliado em 2025.",
+      "legenda": {},
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 4661,
+            "media": 1.0,
+            "minimo": 1.0,
+            "maximo": 1.0
+          },
+          "imagem": "data/camadas/mb_frequencia_fogo/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 62474,
+            "media": 1.0,
+            "minimo": 1.0,
+            "maximo": 1.0
+          },
+          "imagem": "data/camadas/mb_frequencia_fogo/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel",
+      "escala": {
+        "min": 1.0,
+        "max": 1.0,
+        "cores": [
+          "#cceadc",
+          "#006c67"
+        ]
+      }
+    },
+    {
+      "id": "mb_ultimo_fogo",
+      "origem_id": "ultimo_fogo",
+      "nome": "Ano da última ocorrência de fogo · avaliação 2025",
+      "familia": "ambiental",
+      "tema": "fogo",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_continuo",
+      "unidade": "ano",
+      "observacao": "Valores numéricos em 2025. Idades e tempos descrevem o histórico avaliado em 2025.",
+      "legenda": {},
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 2199132,
+            "media": 2016.540408215605,
+            "minimo": 1985.0,
+            "maximo": 2024.0
+          },
+          "imagem": "data/camadas/mb_ultimo_fogo/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 7845509,
+            "media": 2007.6303418936873,
+            "minimo": 1985.0,
+            "maximo": 2024.0
+          },
+          "imagem": "data/camadas/mb_ultimo_fogo/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel",
+      "escala": {
+        "min": 1985.0,
+        "max": 2024.0,
+        "cores": [
+          "#cceadc",
+          "#006c67"
+        ]
+      }
+    },
+    {
+      "id": "mb_tempo_sem_fogo",
+      "origem_id": "tempo_sem_fogo",
+      "nome": "Tempo desde o último fogo · avaliação 2025",
+      "familia": "ambiental",
+      "tema": "fogo",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_continuo",
+      "unidade": "anos",
+      "observacao": "Valores numéricos em 2025. Idades e tempos descrevem o histórico avaliado em 2025.",
+      "legenda": {},
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 2199784,
+            "media": 8.457084422834242,
+            "minimo": 0.0,
+            "maximo": 40.0
+          },
+          "imagem": "data/camadas/mb_tempo_sem_fogo/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 7854932,
+            "media": 17.348820970060594,
+            "minimo": 0.0,
+            "maximo": 40.0
+          },
+          "imagem": "data/camadas/mb_tempo_sem_fogo/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel",
+      "escala": {
+        "min": 0.0,
+        "max": 40.0,
+        "cores": [
+          "#cceadc",
+          "#006c67"
+        ]
+      }
+    },
+    {
+      "id": "mb_agua",
+      "origem_id": "agua",
+      "nome": "Superfície de água",
+      "familia": "ambiental",
+      "tema": "agua",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Cores representam classes; não são escores de risco. Sem informação não equivale a ausência.",
+      "legenda": {
+        "1": {
+          "rotulo": "Superfície de água",
+          "cor": "#0101c1"
+        }
+      },
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17897,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 17897
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_agua/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 143957,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 143957
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_agua/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel"
+    },
+    {
+      "id": "mb_corpos",
+      "origem_id": "corpos",
+      "nome": "Tipos de corpos hídricos",
+      "familia": "ambiental",
+      "tema": "agua",
+      "fonte": "MapBiomas",
+      "fonte_url": "https://brasil.mapbiomas.org/",
+      "periodo": "2025",
+      "tipo": "raster_categorico",
+      "unidade": "classe",
+      "observacao": "Cores representam classes; não são escores de risco. Sem informação não equivale a ausência.",
+      "legenda": {
+        "1": {
+          "rotulo": "Corpo hídrico natural",
+          "cor": "#0000ff"
+        },
+        "3": {
+          "rotulo": "Reservatório",
+          "cor": "#00c4d9"
+        },
+        "6": {
+          "rotulo": "Aquicultura",
+          "cor": "#091077"
+        }
+      },
+      "territorios": {
+        "1505536": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 17707,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 11114
+              },
+              {
+                "codigo": 3,
+                "n_pixels": 6500
+              },
+              {
+                "codigo": 6,
+                "n_pixels": 93
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_corpos/1505536.png",
+          "bounds": [
+            [
+              -6.54389789999993,
+              -51.1989776999999
+            ],
+            [
+              -5.85351539999994,
+              -49.7324671
+            ]
+          ]
+        },
+        "1504208": {
+          "status": "disponivel",
+          "estatisticas": {
+            "n_pixels": 143631,
+            "classes": [
+              {
+                "codigo": 1,
+                "n_pixels": 132176
+              },
+              {
+                "codigo": 3,
+                "n_pixels": 11354
+              },
+              {
+                "codigo": 6,
+                "n_pixels": 101
+              }
+            ]
+          },
+          "imagem": "data/camadas/mb_corpos/1504208.png",
+          "bounds": [
+            [
+              -6.21779809999992,
+              -51.401645
+            ],
+            [
+              -4.83307349999995,
+              -48.7285472
+            ]
+          ]
+        }
+      },
+      "status": "disponivel"
+    }
+  ]
+}

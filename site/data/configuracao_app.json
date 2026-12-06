@@ -1,0 +1,10 @@
+{
+  "camadas_excluidas": [
+    "mb_frequencia_cultivos",
+    "mb_segunda_safra",
+    "mb_irrigacao",
+    "populacao_1970_pessoas",
+    "populacao_1980_pessoas"
+  ],
+  "anos_populacao": [1991, 2000, 2010, 2022]
+}

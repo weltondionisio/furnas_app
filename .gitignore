@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.openai/
+dados_brutos/worldclim/*
+dados_brutos/mapbiomas/*
+dados_brutos/vetores/*
+!**/.gitkeep
+
+.env
+.env.*
+!.env.example

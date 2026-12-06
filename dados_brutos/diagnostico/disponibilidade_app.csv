@@ -1,0 +1,207 @@
+﻿codigo_municipio;nome_municipio;variavel;id;periodo;status;acao_app;motivo
+1505536;Parauapebas;Área territorial do município;area_territorial_km2;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Área territorial do município;area_territorial_km2;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Densidade demográfica do município;densidade_demografica_hab_km2;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Densidade demográfica do município;densidade_demografica_hab_km2;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População municipal no ano de 1991;populacao_1991_pessoas;1991;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População municipal no ano de 1991;populacao_1991_pessoas;1991;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População municipal no ano de 2000;populacao_2000_pessoas;2000;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População municipal no ano de 2000;populacao_2000_pessoas;2000;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População municipal no ano de 2010;populacao_2010_pessoas;2010;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População municipal no ano de 2010;populacao_2010_pessoas;2010;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População municipal no ano de 2022;populacao_2022_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População municipal no ano de 2022;populacao_2022_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por sexo: Homens;populacao_sexo_homens_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por sexo: Homens;populacao_sexo_homens_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por sexo: Mulheres;populacao_sexo_mulheres_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por sexo: Mulheres;populacao_sexo_mulheres_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por cor ou raça: Branca;populacao_cor_raca_branca_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por cor ou raça: Branca;populacao_cor_raca_branca_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por cor ou raça: Preta;populacao_cor_raca_preta_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por cor ou raça: Preta;populacao_cor_raca_preta_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por cor ou raça: Amarela;populacao_cor_raca_amarela_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por cor ou raça: Amarela;populacao_cor_raca_amarela_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por cor ou raça: Parda;populacao_cor_raca_parda_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por cor ou raça: Parda;populacao_cor_raca_parda_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por cor ou raça: Indígena;populacao_cor_raca_indigena_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por cor ou raça: Indígena;populacao_cor_raca_indigena_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por religião: Católica apostólica romana;populacao_religiao_catolica_apostolica_romana_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por religião: Católica apostólica romana;populacao_religiao_catolica_apostolica_romana_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por religião: Evangélicas;populacao_religiao_evangelicas_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por religião: Evangélicas;populacao_religiao_evangelicas_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por religião: Demais religiosidades;populacao_religiao_demais_religiosidades_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por religião: Demais religiosidades;populacao_religiao_demais_religiosidades_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por religião: Sem religião;populacao_religiao_sem_religiao_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por religião: Sem religião;populacao_religiao_sem_religiao_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por religião: Não sabe ou sem declaração;populacao_religiao_nao_sabe_ou_sem_declaracao_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por religião: Não sabe ou sem declaração;populacao_religiao_nao_sabe_ou_sem_declaracao_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Alfabetização: Alfabetizados;alfabetizacao_alfabetizados_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Alfabetização: Alfabetizados;alfabetizacao_alfabetizados_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Alfabetização: Alfabetizados;alfabetizacao_alfabetizados_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Alfabetização: Alfabetizados;alfabetizacao_alfabetizados_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Alfabetização: Não alfabetizados;alfabetizacao_nao_alfabetizados_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Alfabetização: Não alfabetizados;alfabetizacao_nao_alfabetizados_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Alfabetização: Não alfabetizados;alfabetizacao_nao_alfabetizados_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Alfabetização: Não alfabetizados;alfabetizacao_nao_alfabetizados_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Domicílios: Conectados à rede de esgoto — sem acesso;domicilios_conectados_a_rede_de_esgoto_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Domicílios: Conectados à rede de esgoto — sem acesso;domicilios_conectados_a_rede_de_esgoto_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Domicílios: Conectados à rede de esgoto — com acesso;domicilios_conectados_a_rede_de_esgoto_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Domicílios: Conectados à rede de esgoto — com acesso;domicilios_conectados_a_rede_de_esgoto_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Domicílios: Abastecidos pela rede geral de água — sem acesso;domicilios_abastecidos_pela_rede_geral_de_agua_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Domicílios: Abastecidos pela rede geral de água — sem acesso;domicilios_abastecidos_pela_rede_geral_de_agua_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Domicílios: Abastecidos pela rede geral de água — com acesso;domicilios_abastecidos_pela_rede_geral_de_agua_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Domicílios: Abastecidos pela rede geral de água — com acesso;domicilios_abastecidos_pela_rede_geral_de_agua_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Domicílios: Têm banheiro de uso exclusivo — sem acesso;domicilios_tem_banheiro_de_uso_exclusivo_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Domicílios: Têm banheiro de uso exclusivo — sem acesso;domicilios_tem_banheiro_de_uso_exclusivo_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Domicílios: Têm banheiro de uso exclusivo — com acesso;domicilios_tem_banheiro_de_uso_exclusivo_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Domicílios: Têm banheiro de uso exclusivo — com acesso;domicilios_tem_banheiro_de_uso_exclusivo_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Domicílios: Têm coleta de lixo — sem acesso;domicilios_tem_coleta_de_lixo_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Domicílios: Têm coleta de lixo — sem acesso;domicilios_tem_coleta_de_lixo_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Domicílios: Têm coleta de lixo — com acesso;domicilios_tem_coleta_de_lixo_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Domicílios: Têm coleta de lixo — com acesso;domicilios_tem_coleta_de_lixo_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Entorno: Arborização — sem acesso;entorno_arborizacao_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Entorno: Arborização — sem acesso;entorno_arborizacao_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Entorno: Arborização — com acesso;entorno_arborizacao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Entorno: Arborização — com acesso;entorno_arborizacao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Entorno: Via pavimentada — sem acesso;entorno_via_pavimentada_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Entorno: Via pavimentada — sem acesso;entorno_via_pavimentada_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Entorno: Via pavimentada — com acesso;entorno_via_pavimentada_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Entorno: Via pavimentada — com acesso;entorno_via_pavimentada_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Entorno: Via sinalizada para bicicletas — sem acesso;entorno_via_sinalizada_para_bicicletas_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Entorno: Via sinalizada para bicicletas — sem acesso;entorno_via_sinalizada_para_bicicletas_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Entorno: Via sinalizada para bicicletas — com acesso;entorno_via_sinalizada_para_bicicletas_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Entorno: Via sinalizada para bicicletas — com acesso;entorno_via_sinalizada_para_bicicletas_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Entorno: Iluminação pública — sem acesso;entorno_iluminacao_publica_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Entorno: Iluminação pública — sem acesso;entorno_iluminacao_publica_nao_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Entorno: Iluminação pública — com acesso;entorno_iluminacao_publica_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Entorno: Iluminação pública — com acesso;entorno_iluminacao_publica_possui_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Composição domiciliar: domicílios com 1 morador;composicao_domiciliar_domicilios_com_1_morador_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Composição domiciliar: domicílios com 1 morador;composicao_domiciliar_domicilios_com_1_morador_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Composição domiciliar: domicílios com cônjuges do mesmo sexo;composicao_domiciliar_domicilios_com_conjuges_do_mesmo_sexo_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Composição domiciliar: domicílios com cônjuges do mesmo sexo;composicao_domiciliar_domicilios_com_conjuges_do_mesmo_sexo_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Composição domiciliar: domicílios com cônjuges sem filhos;composicao_domiciliar_domicilios_com_conjuges_sem_filhos_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Composição domiciliar: domicílios com cônjuges sem filhos;composicao_domiciliar_domicilios_com_conjuges_sem_filhos_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Deficiência e autismo: Pessoas com deficiência;deficiencia_autismo_pessoas_com_deficiencia_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Deficiência e autismo: Pessoas com deficiência;deficiencia_autismo_pessoas_com_deficiencia_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Deficiência e autismo: Diagnosticados com autismo;deficiencia_autismo_diagnosticados_com_autismo_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Deficiência e autismo: Diagnosticados com autismo;deficiencia_autismo_diagnosticados_com_autismo_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Meios de transporte mais usados: A pé;transporte_a_pe_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Meios de transporte mais usados: A pé;transporte_a_pe_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Meios de transporte mais usados: Bicicleta;transporte_bicicleta_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Meios de transporte mais usados: Bicicleta;transporte_bicicleta_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Meios de transporte mais usados: Motocicleta;transporte_motocicleta_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Meios de transporte mais usados: Motocicleta;transporte_motocicleta_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Meios de transporte mais usados: Automovel;transporte_automovel_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Meios de transporte mais usados: Automovel;transporte_automovel_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Meios de transporte mais usados: Onibus;transporte_onibus_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Meios de transporte mais usados: Onibus;transporte_onibus_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Meios de transporte mais usados: Trem-metro;transporte_trem_metro_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Meios de transporte mais usados: Trem-metro;transporte_trem_metro_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Meios de transporte mais usados: Outros;transporte_outros_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Meios de transporte mais usados: Outros;transporte_outros_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Nível de instrução: Sem instrução e fundamental incompleto;instrucao_sem_instrucao_e_fundamental_incompleto_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Nível de instrução: Sem instrução e fundamental incompleto;instrucao_sem_instrucao_e_fundamental_incompleto_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Nível de instrução: Fundamental completo e médio incompleto;instrucao_fundamental_completo_e_medio_incompleto_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Nível de instrução: Fundamental completo e médio incompleto;instrucao_fundamental_completo_e_medio_incompleto_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Nível de instrução: Médio completo e superior incompleto;instrucao_medio_completo_e_superior_incompleto_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Nível de instrução: Médio completo e superior incompleto;instrucao_medio_completo_e_superior_incompleto_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;Nível de instrução: Superior completo;instrucao_superior_completo_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;Nível de instrução: Superior completo;instrucao_superior_completo_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por situação do domicílio: Urbana;situacao_domicilio_urbana_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por situação do domicílio: Urbana;situacao_domicilio_urbana_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por situação do domicílio: Urbana;situacao_domicilio_urbana_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por situação do domicílio: Urbana;situacao_domicilio_urbana_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por situação do domicílio: Rural;situacao_domicilio_rural_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por situação do domicílio: Rural;situacao_domicilio_rural_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População por situação do domicílio: Rural;situacao_domicilio_rural_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População por situação do domicílio: Rural;situacao_domicilio_rural_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População residente em favelas: Fora de favelas;residencia_favelas_fora_de_favelas_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População residente em favelas: Fora de favelas;residencia_favelas_fora_de_favelas_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População residente em favelas: Fora de favelas;residencia_favelas_fora_de_favelas_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População residente em favelas: Fora de favelas;residencia_favelas_fora_de_favelas_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População residente em favelas: Em favelas;residencia_favelas_em_favelas_pessoas;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População residente em favelas: Em favelas;residencia_favelas_em_favelas_pessoas;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População residente em favelas: Em favelas;residencia_favelas_em_favelas_pct;2022;disponivel;manter;Valor municipal válido.
+1504208;Marabá;População residente em favelas: Em favelas;residencia_favelas_em_favelas_pct;2022;disponivel;manter;Valor municipal válido.
+1505536;Parauapebas;População feminina por faixa etária;populacao_feminina_grupo_idade_pessoas;2022;disponivel;manter;Há valores válidos por faixa etária.
+1504208;Marabá;População feminina por faixa etária;populacao_feminina_grupo_idade_pessoas;2022;disponivel;manter;Há valores válidos por faixa etária.
+1505536;Parauapebas;População masculina por faixa etária;populacao_masculina_grupo_idade_pessoas;2022;disponivel;manter;Há valores válidos por faixa etária.
+1504208;Marabá;População masculina por faixa etária;populacao_masculina_grupo_idade_pessoas;2022;disponivel;manter;Há valores válidos por faixa etária.
+1505536;Parauapebas;BIO1 · Temperatura média anual;bio_01;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO1 · Temperatura média anual;bio_01;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO2 · Amplitude térmica diária média;bio_02;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO2 · Amplitude térmica diária média;bio_02;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO3 · Isotermalidade;bio_03;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO3 · Isotermalidade;bio_03;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO4 · Sazonalidade da temperatura;bio_04;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO4 · Sazonalidade da temperatura;bio_04;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO5 · Temperatura máxima do mês mais quente;bio_05;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO5 · Temperatura máxima do mês mais quente;bio_05;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO6 · Temperatura mínima do mês mais frio;bio_06;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO6 · Temperatura mínima do mês mais frio;bio_06;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO7 · Amplitude térmica anual;bio_07;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO7 · Amplitude térmica anual;bio_07;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO8 · Temperatura média do trimestre mais chuvoso;bio_08;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO8 · Temperatura média do trimestre mais chuvoso;bio_08;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO9 · Temperatura média do trimestre mais seco;bio_09;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO9 · Temperatura média do trimestre mais seco;bio_09;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO10 · Temperatura média do trimestre mais quente;bio_10;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO10 · Temperatura média do trimestre mais quente;bio_10;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO11 · Temperatura média do trimestre mais frio;bio_11;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO11 · Temperatura média do trimestre mais frio;bio_11;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO12 · Precipitação anual;bio_12;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO12 · Precipitação anual;bio_12;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO13 · Precipitação do mês mais chuvoso;bio_13;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO13 · Precipitação do mês mais chuvoso;bio_13;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO14 · Precipitação do mês mais seco;bio_14;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO14 · Precipitação do mês mais seco;bio_14;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO15 · Sazonalidade da precipitação;bio_15;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO15 · Sazonalidade da precipitação;bio_15;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO16 · Precipitação do trimestre mais chuvoso;bio_16;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO16 · Precipitação do trimestre mais chuvoso;bio_16;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO17 · Precipitação do trimestre mais seco;bio_17;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO17 · Precipitação do trimestre mais seco;bio_17;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO18 · Precipitação do trimestre mais quente;bio_18;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO18 · Precipitação do trimestre mais quente;bio_18;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;BIO19 · Precipitação do trimestre mais frio;bio_19;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;BIO19 · Precipitação do trimestre mais frio;bio_19;Período a confirmar;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Cobertura e uso da terra · 30 m;mb_cobertura_30m;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Cobertura e uso da terra · 30 m;mb_cobertura_30m;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Cobertura e uso da terra · 10 m;mb_cobertura_10m;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Cobertura e uso da terra · 10 m;mb_cobertura_10m;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Desmatamento e vegetação secundária;mb_desmatamento;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Desmatamento e vegetação secundária;mb_desmatamento;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Substância declarada no processo minerário;mb_mineracao;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Substância declarada no processo minerário;mb_mineracao;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Idade da pastagem;mb_idade_pastagem;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Idade da pastagem;mb_idade_pastagem;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Vigor da pastagem;mb_vigor;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Vigor da pastagem;mb_vigor;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Número de dias sem chuva;mb_dias_sem_chuva;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Número de dias sem chuva;mb_dias_sem_chuva;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Área queimada no ano;mb_queimada_anual;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Área queimada no ano;mb_queimada_anual;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Área queimada por cobertura e uso;mb_queimada_cobertura;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Área queimada por cobertura e uso;mb_queimada_cobertura;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Tamanho da cicatriz de fogo;mb_cicatriz;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Tamanho da cicatriz de fogo;mb_cicatriz;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Severidade potencial do fogo;mb_severidade;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Severidade potencial do fogo;mb_severidade;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Mês da área queimada;mb_mes_fogo;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Mês da área queimada;mb_mes_fogo;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Tempo de retorno do fogo;mb_retorno_fogo;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Tempo de retorno do fogo;mb_retorno_fogo;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Área queimada acumulada · somente 2025;mb_acumulada;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Área queimada acumulada · somente 2025;mb_acumulada;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Área queimada acumulada por cobertura · somente 2025;mb_acumulada_cobertura;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Área queimada acumulada por cobertura · somente 2025;mb_acumulada_cobertura;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Frequência de fogo · somente 2025;mb_frequencia_fogo;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Frequência de fogo · somente 2025;mb_frequencia_fogo;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Ano da última ocorrência de fogo · avaliação 2025;mb_ultimo_fogo;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Ano da última ocorrência de fogo · avaliação 2025;mb_ultimo_fogo;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Tempo desde o último fogo · avaliação 2025;mb_tempo_sem_fogo;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Tempo desde o último fogo · avaliação 2025;mb_tempo_sem_fogo;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Superfície de água;mb_agua;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Superfície de água;mb_agua;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1505536;Parauapebas;Tipos de corpos hídricos;mb_corpos;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.
+1504208;Marabá;Tipos de corpos hídricos;mb_corpos;2025;disponivel;manter;Imagem, estatísticas e legenda verificadas.

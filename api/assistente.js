@@ -1,0 +1,96 @@
+import {readFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {createCatalog,modelRequest,validatePlan,buildFacts,writerEvidence,writerRequest,validateNarrative,fallbackNarrative} from '../server/assistente-core.js';
+
+const root=existsSync(resolve(process.cwd(),'site/data/catalogo.json'))?process.cwd():resolve(import.meta.dirname,'..');
+// Mesmo modelo declarado em api/assistente.js e .env.example do Regenera (branch main).
+// Fixo aqui para evitar que uma GEMINI_MODEL antiga do Windows altere o modelo.
+const GEMINI_MODEL_REGENERA='gemini-3.5-flash-lite';
+export async function loadCatalog(dataDir=resolve(root,'site/data')){
+ const [raw,censo,config,extraRaw]=await Promise.all([
+  readFile(resolve(dataDir,'catalogo.json'),'utf8'),readFile(resolve(dataDir,'censo.json'),'utf8'),readFile(resolve(dataDir,'configuracao_app.json'),'utf8'),
+  readFile(resolve(dataDir,'assistente_extra.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;})
+ ]);
+ const extra=JSON.parse(extraRaw),valid=extra.catalogo_sha256===createHash('sha256').update(raw).digest('hex');
+ return createCatalog(JSON.parse(raw),JSON.parse(censo),JSON.parse(config),extra,valid);
+}
+class RequestError extends Error{constructor(status,message){super(message);this.status=status;}}
+async function readBody(req){
+ if(!String(req.headers['content-type']||'').toLowerCase().startsWith('application/json'))throw new RequestError(415,'Envie uma pergunta no formato JSON.');
+ let body=req.body;
+ if(body===undefined){const chunks=[];let n=0;for await(const chunk of req){n+=Buffer.byteLength(chunk);if(n>30000)throw new RequestError(413,'A mensagem é muito longa.');chunks.push(Buffer.from(chunk));}body=Buffer.concat(chunks).toString('utf8');}
+ if(Buffer.isBuffer(body))body=body.toString('utf8');
+ if(typeof body==='string'){if(Buffer.byteLength(body)>30000)throw new RequestError(413,'A mensagem é muito longa.');try{body=JSON.parse(body);}catch{throw new RequestError(400,'Mensagem inválida.');}}
+ if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['pergunta','historico','versao','contexto'].includes(k))||Buffer.byteLength(JSON.stringify(body))>30000)throw new RequestError(400,'Formato de mensagem inválido.');
+ if(typeof body.pergunta!=='string'||!body.pergunta.trim()||body.pergunta.length>1800)throw new RequestError(400,'Escreva uma pergunta de até 1.800 caracteres.');
+ const history=body.historico??[];
+ if(!Array.isArray(history)||history.length>6||history.some(item=>!item||typeof item!=='object'||!['user','assistant'].includes(item.role)||typeof item.content!=='string'||item.content.length>3000||Object.keys(item).some(k=>!['role','content'].includes(k))))throw new RequestError(400,'Histórico inválido.');
+ if(typeof body.versao!=='string'||!/^[a-f0-9]{64}$/.test(body.versao))throw new RequestError(400,'Recarregue a página antes de consultar os dados.');
+ const context=body.contexto??{};
+ if(!context||typeof context!=='object'||Array.isArray(context)||Object.keys(context).some(k=>!['camada','municipio','faixa_etaria','pagina'].includes(k))||Object.values(context).some(v=>typeof v!=='string'||v.length>180))throw new RequestError(400,'Contexto de seleção inválido.');
+ if(context.municipio&&!['todos','1505536','1504208'].includes(context.municipio))throw new RequestError(400,'Município inválido.');
+ return {question:body.pergunta.trim(),history,version:body.versao,context};
+}
+export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch,env=process.env}={}){
+ const requests=new Map();
+ return async function handler(req,res){
+  const deadline=Date.now()+52000;
+  const send=(status,data)=>{res.statusCode=status;res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(data));};
+  res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
+  if(req.method!=='POST'){res.setHeader('Allow','POST');return send(405,{erro:'Método não permitido.'});}
+  try{
+   const origin=req.headers.origin,host=String(req.headers['x-forwarded-host']||req.headers.host||'').split(',')[0].trim();
+   if(origin){let o;try{o=new URL(origin);}catch{return send(403,{erro:'Origem não permitida.'});}if(o.host!==host)return send(403,{erro:'Origem não permitida.'});}
+   const {question,history,version,context}=await readBody(req),catalog=await getCatalog();
+   if(version!==catalog.versao)return send(409,{erro:'Os dados foram atualizados. Recarregue a página para consultar a mesma versão.'});
+   const key=env.GEMINI_API_KEY?.trim();
+   if(!key||key.startsWith('COLOQUE_'))return send(503,{erro:'O serviço de IA ainda não foi configurado pelo responsável pelo projeto.',codigo:'IA_NAO_CONFIGURADA'});
+   const model=GEMINI_MODEL_REGENERA;
+   const ip=String(req.headers['x-forwarded-for']||req.socket?.remoteAddress||'local').split(',')[0].slice(0,100),now=Date.now(),prior=requests.get(ip);
+   if(!prior||prior.until<now)requests.set(ip,{n:1,until:now+60000});else{if(prior.n>=12)return send(429,{erro:'Muitas perguntas em sequência. Aguarde um minuto e tente novamente.'});prior.n++;}
+   if(requests.size>10000)for(const [k,v] of requests)if(v.until<now)requests.delete(k);
+   async function generate(request){
+    const remaining=deadline-Date.now();if(remaining<500)throw new RequestError(504,'A consulta demorou mais que o esperado. Tente novamente.');
+    const response=await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(request),signal:AbortSignal.timeout(Math.min(25000,remaining))});
+    let payload;
+    try{payload=await response.json();}catch{throw new RequestError(502,`O Gemini retornou uma resposta inválida (HTTP ${response.status}).`);}
+    if(!response.ok){
+     const detail=String(payload.error?.message||response.statusText||'Sem detalhes fornecidos pelo serviço.')
+      .replaceAll(key,'[CHAVE_OCULTA]')
+      .replace(/\b(?:AIza|AQ\.)[A-Za-z0-9._-]{20,}/g,'[CHAVE_OCULTA]')
+      .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,'[CONTA_OCULTA]')
+      .replace(/https?:\/\/[^\s)]+/g,'[DOCUMENTACAO_GOOGLE]').slice(0,650);
+     const status=String(payload.error?.status||'').replace(/[^A-Z_]/g,'').slice(0,80);
+     const reason=(payload.error?.details||[]).map(d=>d.reason).find(r=>typeof r==='string')||'';
+     console.error('Assistente Furnas: Gemini',response.status,model,status,detail);
+     let message=`O Gemini recusou a consulta (HTTP ${response.status}).`;
+     if(response.status===401||/API_KEY_INVALID|ACCESS_TOKEN_TYPE_UNSUPPORTED/.test(reason))message='O Gemini não aceitou a autenticação da chave configurada.';
+     else if(response.status===403)message='O Gemini negou acesso ao projeto, à chave ou à região desta consulta.';
+     else if(response.status===404)message=`O Gemini não disponibilizou o modelo ${model} para esta consulta.`;
+     else if(response.status===429)message='O limite ou a cota de consultas do Gemini foi atingido.';
+     throw new RequestError(response.status===429?429:502,`${message} ${status?status+': ':''}${detail}`);
+    }
+    const candidate=payload.candidates?.[0];
+    if(candidate?.finishReason!=='STOP')throw new Error('Incomplete model answer');
+    const text=candidate.content?.parts?.filter(p=>typeof p.text==='string'&&!p.thought).map(p=>p.text).join('')||'';
+    return JSON.parse(text);
+   }
+   const plan=validatePlan(await generate(modelRequest(question,history,catalog,context)),catalog);
+   const facts=buildFacts(plan,question,history,catalog,context);
+   let answer=fallbackNarrative(facts),mode=facts.length?'dados_validados':'sem_dados';
+   if(facts.length&&answer.length<40000){
+    try{const evidence=writerEvidence(facts);answer=validateNarrative(await generate(writerRequest(question,history,facts,evidence)),facts,evidence);mode='narrativo_validado';}
+    catch(error){console.warn('Assistente Furnas: texto dos dados utilizado;',error.name);}
+   }
+   return send(200,{resposta:answer,fatos:facts,versao:catalog.versao,modo:mode,escopo:facts[0]?.estatistica?.escopo||null,pesquisa_web:false});
+  }catch(error){
+   if(error instanceof RequestError)return send(error.status,{erro:error.message});
+   if(['TimeoutError','AbortError'].includes(error.name))return send(504,{erro:'A consulta demorou mais que o esperado. Tente novamente.'});
+   console.error('Assistente Furnas:',error.name);
+   return send(502,{erro:'Não foi possível validar a resposta com os dados do projeto. Tente reformular a pergunta.'});
+  }
+ };
+}
+export default createHandler();
