@@ -1,0 +1,22 @@
+﻿CORREÇÃO DO DEPLOY FURNAS NA VERCEL
+
+1. Substitua vercel.json na raiz da pasta furnas_app (ao lado de package.json).
+2. Envie esse vercel.json atualizado ao repositório GitHub, na branch main.
+3. Na Vercel, abra o projeto > Settings > Build and Deployment e confira:
+   Framework Preset: Other
+   Build Command: npm run build
+   Output Directory: dist
+   Root Directory: raiz do repositório (./)
+4. Solicite um novo deploy do commit atualizado. Reimplantar o commit antigo
+   repetirá a configuração anterior.
+
+O arquivo define framework como null (o preset Other) e usa npm para instalar.
+Os scripts Python são usados localmente para preparar os dados, enquanto o site
+publicado usa os arquivos estáticos em dist e a função Node.js do assistente.
+
+Para o assistente funcionar na hospedagem, configure GEMINI_API_KEY no painel
+Settings > Environment Variables da Vercel para o ambiente desejado. O arquivo
+.env.local do seu computador serve ao servidor local.
+
+Verificado: npm run build concluído localmente. O novo deploy precisa ser
+executado na sua conta Vercel para confirmar o resultado na hospedagem.
