@@ -2,7 +2,7 @@
 // Definições BIO conferidas na documentação oficial WorldClim; os períodos e
 // as unidades continuam sendo os publicados no catálogo específico do projeto.
 import {PERIMETROS} from './perimetros.js';
-export const REDACAO_VERSION='prosa-inline-20261207-3';
+export const REDACAO_VERSION='prosa-objetiva-20261207-4';
 const number=v=>typeof v==='number'&&Number.isFinite(v);
 const norm=s=>String(s??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
 const fmt=v=>!number(v)?'indisponível':new Intl.NumberFormat('pt-BR',{maximumFractionDigits:v!==0&&Math.abs(v)<.01?6:2}).format(v);
@@ -33,17 +33,17 @@ const MB={
  mb_cobertura_30m:'O mapa de cobertura e uso da terra identifica como a superfície está ocupada na resolução indicada pelo produto',
  mb_cobertura_10m:'O mapa de cobertura e uso da terra em maior detalhe identifica as classes de ocupação na resolução indicada pelo produto',
  mb_desmatamento:'O indicador de desmatamento e vegetação secundária distingue vegetação primária, vegetação secundária, uso antrópico e transições mapeadas',
- mb_mineracao:'O indicador de mineração identifica a substância declarada no processo minerário e a classe mapeada; a declaração não confirma a extração',
+ mb_mineracao:'O indicador de mineração identifica a substância declarada no processo minerário e a classe mapeada',
  mb_idade_pastagem:'O indicador de idade da pastagem descreve o tempo atribuído pelo produto às áreas mapeadas como pastagem',
  mb_vigor:'O vigor da pastagem caracteriza a condição da vegetação das áreas de pastagem nas classes de vigor do produto',
  mb_dias_sem_chuva:'O número de dias sem chuva descreve o indicador de ausência de chuva mapeado pelo produto',
  mb_queimada_anual:'A área queimada no ano identifica os pixels com registro de queima no período de referência',
  mb_queimada_cobertura:'A queimada por cobertura e uso mostra as classes de ocupação da superfície associadas aos pixels queimados',
  mb_cicatriz:'O tamanho da cicatriz de fogo agrupa as áreas queimadas segundo o tamanho de suas manchas',
- mb_severidade:'A severidade potencial do fogo descreve a classificação desse indicador nos pixels mapeados, sem constituir um escore de risco do empreendimento',
+ mb_severidade:'A severidade potencial do fogo descreve a classificação desse indicador nos pixels mapeados',
  mb_mes_fogo:'O mês da área queimada identifica o mês atribuído pelo produto aos pixels com registro de queima',
  mb_retorno_fogo:'O tempo de retorno do fogo descreve o intervalo atribuído pelo produto às recorrências de queima',
- mb_acumulada:'A área queimada acumulada corresponde ao recorte temporal publicado no catálogo, sem acrescentar outros anos',
+ mb_acumulada:'A área queimada acumulada corresponde ao recorte temporal publicado no catálogo',
  mb_acumulada_cobertura:'A área queimada acumulada por cobertura identifica as classes de ocupação associadas às queimas no recorte temporal publicado',
  mb_frequencia_fogo:'A frequência de fogo expressa a quantidade de ocorrências de queima considerada pelo produto no recorte temporal publicado',
  mb_ultimo_fogo:'O ano da última ocorrência de fogo identifica o ano atribuído à queima mais recente em cada pixel mapeado',
@@ -54,8 +54,8 @@ const MB={
 };
 function fiscalMeaning(layer){
  const q=norm(layer.nome),nature=norm(layer.natureza||layer.nome);
- if(/fundeb/.test(nature))return 'As deduções para o FUNDEB representam a parcela registrada nessa rubrica de dedução da receita, sem constituir despesa municipal';
- if(/dedu/.test(nature))return 'As outras deduções da receita representam os abatimentos declarados nessa rubrica, sem constituir despesa municipal';
+ if(/fundeb/.test(nature))return 'As deduções para o FUNDEB representam a parcela registrada nessa rubrica de dedução da receita';
+ if(/dedu/.test(nature))return 'As outras deduções da receita representam os abatimentos declarados nessa rubrica';
  if(/total das receitas/.test(q))return 'O total de receitas brutas reúne o valor informado na conta de total da arrecadação municipal';
  if(/exceto intra/.test(q))return 'As receitas exceto intraorçamentárias representam a arrecadação bruta declarada sem as operações intraorçamentárias';
  if(/intra.orcamentarias/.test(q))return 'As receitas intraorçamentárias registram operações entre órgãos e entidades integrantes do mesmo orçamento';
@@ -92,7 +92,7 @@ export function meaningFor(layer){
  return typeof layer.descricao==='string'&&layer.descricao.trim()&&!/Identificador da conta|siconfi-cor_/i.test(layer.descricao)?layer.descricao.replace(/[.\s]+$/,''):`${label} apresenta a medida publicada no catálogo da aplicação`;
 }
 function periodText(f){
- if(f.fonte_nome==='WorldClim')return /confirmar|nao informad|não informad/i.test(f.periodo||'')?'Na climatologia WorldClim disponível, cuja referência temporal ainda precisa ser confirmada':'Na climatologia WorldClim de '+f.periodo;
+ if(f.fonte_nome==='WorldClim')return /confirmar|nao informad|não informad/i.test(f.periodo||'')?'Na climatologia WorldClim disponível':'Na climatologia WorldClim de '+f.periodo;
  return f.periodo?'Nos dados de '+f.periodo:'';
 }
 export function enrichFact(fact,layer){
@@ -156,20 +156,20 @@ function numericProse(f,{includeScope=true}={}){
  const plural=/^(As|Os)\b/.test(description),registered=plural?'foram de':'foi de',averaged=plural?'apresentaram':'apresentou';
  if(s.perimetros){
   if(s.perimetros.length===1&&s.perimetros[0].status==='ok'){
-   const p=s.perimetros[0],location=includeScope?` no interior da ${PERIMETROS[p.id]}`:'';
-   return withValue(description,`${averaged} média de ${pair(p.media,p.dp_pixels,unit)}${location}${!number(p.dp_pixels)?', com DP indisponível porque há apenas um pixel válido':''}`);
+   const p=s.perimetros[0],location=includeScope||s.escopo==='ambas_adas'?` no interior da ${PERIMETROS[p.id]}`:'';
+   return withValue(description,`${averaged} média de ${pair(p.media,p.dp_pixels,unit)}${location}${!number(p.dp_pixels)&&!f.panorama?', com DP indisponível porque há apenas um pixel válido':''}`);
   }
-  if(s.perimetros.every(p=>p.status==='ok'))return withValue(description,`${averaged} médias de `+join(s.perimetros.map(p=>`${pair(p.media,p.dp_pixels,unit)} na ${PERIMETROS[p.id]}${!number(p.dp_pixels)?' (DP indisponível com apenas um pixel válido)':''}`)));
+  if(s.perimetros.every(p=>p.status==='ok'))return withValue(description,`${averaged} médias de `+join(s.perimetros.map(p=>`${pair(p.media,p.dp_pixels,unit)} na ${PERIMETROS[p.id]}${!number(p.dp_pixels)&&!f.panorama?' (DP indisponível com apenas um pixel válido)':''}`)));
   const values=s.perimetros.map(p=>p.status==='ok'?`no interior da ${PERIMETROS[p.id]}, a média foi de ${pair(p.media,p.dp_pixels,unit)}${!number(p.dp_pixels)?', com DP indisponível porque há apenas um pixel válido':''}`:`na ${PERIMETROS[p.id]}, esta camada não tem estatística válida; isso não permite concluir pela ausência do fenômeno`);
   return `${fullDescription}. ${values.map((v,i)=>i?v:v[0].toUpperCase()+v.slice(1)).join('; ')}.`;
  }
  if(!s.n)return `${description}. O valor não está disponível para o recorte consultado.`;
  if(s.escopo==='ambos'){
-  const lead=s.n===2?`${averaged} média municipal de ${pair(s.media,s.dp,unit)}`:`só tem informação para ${s.valores?.find(v=>number(v.valor))?.nome_municipio||'um município'}, com ${pair(s.media,null,unit)}; não foi calculada uma média entre municípios`;
-  const spatial=f.tipo==='raster_continuo'?' Dentro de cada município, as médias e os DPs espaciais foram '+join(s.valores.filter(v=>number(v.valor)).map(v=>`${pair(v.valor,v.dp_pixels,unit)} em ${v.nome_municipio}${!number(v.dp_pixels)?' (DP espacial não disponível)':''}`))+'.':'';
+  const lead=s.n===2?`${averaged} média municipal de ${pair(s.media,s.dp,unit)}`:`${registered} ${pair(s.media,null,unit)} em ${s.valores?.find(v=>number(v.valor))?.nome_municipio||'um município'}`;
+  const spatial=f.tipo==='raster_continuo'?' As médias espaciais foram '+join(s.valores.filter(v=>number(v.valor)).map(v=>`${pair(v.valor,v.dp_pixels,unit)} em ${v.nome_municipio}${!number(v.dp_pixels)&&!f.panorama?' (DP espacial não disponível)':''}`))+'.':'';
   return withValue(description,lead)+spatial;
  }
- return withValue(description,`${registered} ${pair(s.media,s.dp_pixels,unit)}${f.tipo==='raster_continuo'&&!number(s.dp_pixels)?'; o DP espacial não está disponível para esta camada':''}`);
+ return withValue(description,`${registered} ${pair(s.media,s.dp_pixels,unit)}${f.tipo==='raster_continuo'&&!number(s.dp_pixels)&&!f.panorama?'; o DP espacial não está disponível para esta camada':''}`);
 }
 function categoricalProse(f,{includeScope=true}={}){
  const description=f.explicacao||cleanName(f.titulo),s=f.estatistica;
@@ -178,7 +178,7 @@ function categoricalProse(f,{includeScope=true}={}){
    if(p.status!=='ok')return `na ${PERIMETROS[p.id]}, não há estatística válida para esta camada; a falta de informação não comprova ausência do fenômeno`;
    const rows=p.classes||[];
    if(!rows.length)return `na ${PERIMETROS[p.id]}, as classes solicitadas não foram encontradas entre os pixels válidos, sem inferir ausência fora da cobertura mapeada`;
-   return (includeScope||s.perimetros.length>1?`na ${PERIMETROS[p.id]}, `:'')+'a composição dos pixels válidos reuniu '+join(rows.map(c=>`${c.rotulo} com ${fmt(c.percentual)}% (${fmt(c.area_ha)} ha estimados)`));
+   return (includeScope||s.perimetros.length>1||s.escopo==='ambas_adas'?`na ${PERIMETROS[p.id]}, `:'')+'a composição dos pixels válidos reuniu '+join(rows.map(c=>`${c.rotulo} com ${fmt(c.percentual)}% (${fmt(c.area_ha)} ha estimados)`));
   });
   return `${description}. ${entries.map((v,i)=>i?v:v[0].toUpperCase()+v.slice(1)).join('; ')}.`;
  }
@@ -259,14 +259,11 @@ export function renderOverview(paragraphs,facts){
    if(first){
     const intro=dimension==='demografica'?(ada?'Quanto aos dados **demográficos** e à caracterização territorial, ':`Quanto aos dados **demográficos** e ao território, considerando ${scope}, `):dimension==='socioeconomica'?'Quanto aos dados **socioeconômicos** da região, ':'Quanto aos dados **bioclimáticos** da região, ';
     text=intro+lower(text);
-    if(dimension==='demografica'&&!ada)text+=' '+(facts.some(f=>f.escopo==='ambos')?'Na consulta regional, os pares apresentados são média simples ± desvio padrão amostral entre os valores municipais, com o mesmo peso para cada município; não são totais regionais.':'Os indicadores deste bloco se referem ao município consultado.');
-    if(dimension==='bioclimatica')text+=' '+(ada?'Nos rasters contínuos, média ± DP descreve a variação entre os pixels válidos dentro de cada ADA.':'Nos rasters contínuos, os pares de cada município são média ± DP espacial dos pixels válidos; esse DP difere da variação entre os municípios.');
     first=false;
    }
-   if(entry.first.fiscal&&!fiscalStarted){text='Por fim, ainda no aspecto socioeconômico, os dados fiscais do FINBRA/SICONFI descrevem as receitas municipais. '+text+' Os valores são nominais, no exercício informado; contas agregadas e suas subcontas não devem ser somadas, e deduções não são despesas.';fiscalStarted=true;}
+   if(entry.first.fiscal&&!fiscalStarted){text='Por fim, ainda no aspecto socioeconômico, os dados fiscais do FINBRA/SICONFI descrevem as receitas municipais. '+text;fiscalStarted=true;}
    out.push(text);
   }
-  if(dimension==='bioclimatica')out.push('Nas camadas categóricas, os percentuais se referem aos pixels válidos da própria camada, que pode mapear apenas parte do território. Os hectares, quando disponíveis, estimam a área dos pixels selecionados e podem diferir do limite vetorial. Falta de informação não equivale a zero nem comprova ausência do fenômeno. A climatologia WorldClim conserva sua referência temporal e não representa automaticamente observações do ano dos mapas ambientais.');
  }
  return out.join('\n\n');
 }

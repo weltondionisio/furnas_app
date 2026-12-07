@@ -1,7 +1,7 @@
 import {camadaVisivel, statusCamada} from './disponibilidade.js?v=20261205-mapa3';
-import {assistenteFurnas} from './assistente.js?v=prosa-inline3';
+import {assistenteFurnas} from './assistente.js?v=prosa-objetiva4';
 import {integrarCatalogo} from './dimensoes.js';
-import {PERIMETROS} from './perimetros.js?v=prosa-inline3';
+import {PERIMETROS} from './perimetros.js?v=prosa-objetiva4';
 import {adicionarAreasFurnas} from './areas-furnas.js?v=20261207-adas-stats1';
 const ROOT = new URL('../', import.meta.url);
 const $ = (s, p = document) => p.querySelector(s);

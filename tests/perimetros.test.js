@@ -44,11 +44,12 @@ test('perguntas gerais por ADA ignoram a camada selecionada; perguntas de variá
  assert.equal(perimeterPlan('Qual a área da ADA da LP?').acao,'perimetro');
  const facts=buildFacts(perimeterPlan('Fale da ADA da pesquisa mineral'),'Fale da ADA da pesquisa mineral',[],fixture(),{camada:'populacao_2022_pessoas'});
  const text=fallbackNarrative(facts);assert.match(text,/24 ± 1 °C/);assert.match(text,/Formação Florestal/);assert.doesNotMatch(text,/267\.836|266\.533|99 ±|População 2022/);
- assert.match(text,/pixels válidos dentro de cada ADA/);
+ assert.doesNotMatch(text,/contagem de população|Cobertura socioeconômica|Quanto aos dados \*\*socioeconômicos|Falta de informação|Nos rasters contínuos/);
+ assert.match(fallbackNarrative(buildFacts(plan(null,'metodo'),'Qual o método na ADA da pesquisa mineral?',[],fixture())),/pixels válidos cujos centros estão dentro do polígono/);
 });
 test('uma ADA usa sua média e DP dos pixels nativos, preservando período e climatologia',()=>{
  const f=buildFacts(plan('bio_01'),'Temperatura da ADA pesquisa mineral',[],fixture())[0];
- assert.match(f.texto,/24 ± 1 °C/);assert.match(f.texto,/1970–2000/);assert.match(f.texto,/climatologia/);assert.equal(f.estatistica.perimetros[0].n_pixels,4);
+ assert.match(f.texto,/24 ± 1 °C/);assert.match(f.texto,/1970–2000/);assert.match(f.texto,/climatologia/i);assert.equal(f.estatistica.perimetros[0].n_pixels,4);
  assert.doesNotMatch(f.texto,/99|Marabá:|Parauapebas:/);
  const e=writerEvidence([f]);assert.match(validateNarrative({paragrafos:e.fatos.map(f=>({texto:f.texto,fatos:[f.id]}))},[f],e),/24 ± 1 °C/);
  assert.throws(()=>validateNarrative({paragrafos:[{texto:'Temperatura agradável.',fatos:[f.id]}]},[f],e));
@@ -73,6 +74,24 @@ test('sem pixels, DP de pixel único, índice inválido e estatística incoerent
  assert.match(buildFacts(plan('bio_01'),'Temperatura da ADA pesquisa mineral',[],c)[0].texto,/DP indisponível/);
  s.bio_01.dp_pixels=0;assert(!validRasterStat(s.bio_01,c.byId.get('bio_01')));
  s.mb_cobertura_30m.classes[0].percentual=100;assert(!validRasterStat(s.mb_cobertura_30m,c.byId.get('mb_cobertura_30m')));
+});
+test('panorama omite camadas sem estatística e conserva zeros válidos; consulta específica informa a disponibilidade',()=>{
+ const c=fixture(),s=c.perimetros.estatisticas.perimetros[ids[0]].rasters;
+ s.mb_cobertura_30m={status:'sem_pixels_validos',n_pixels:0};
+ s.bio_01={status:'ok',n_pixels:1,media:0,dp_pixels:null,minimo:0,maximo:0,area_valida_ha:1};
+ const q='Fale da ADA da pesquisa mineral',facts=buildFacts(perimeterPlan(q),q,[],c),text=fallbackNarrative(facts);
+ assert.equal(facts.length,2);assert.match(text,/média de 0 °C/);assert.doesNotMatch(text,/Formação Florestal|DP indisponível|sem pixels|não há|FINBRA|±/i);
+ const evidence=writerEvidence(facts);assert.doesNotThrow(()=>validateNarrative({paragrafos:evidence.fatos.map(f=>({texto:f.texto,fatos:[f.id]}))},facts,evidence));
+ const focused=buildFacts(plan('mb_cobertura_30m'),'Qual a cobertura na ADA da pesquisa mineral?',[],c);
+ assert.match(fallbackNarrative(focused),/não há pixels válidos/);assert.equal(focused[0].estatistica.perimetros[0].status,'sem_pixels_validos');
+});
+test('comparação parcial identifica a ADA com dados sem atribuir seus valores ao outro perímetro',()=>{
+ const c=fixture();c.perimetros.estatisticas.perimetros[ids[0]].rasters.bio_01={status:'sem_pixels_validos',n_pixels:0};
+ c.perimetros.estatisticas.perimetros[ids[0]].rasters.mb_cobertura_30m={status:'sem_pixels_validos',n_pixels:0};
+ const q='Compare as duas ADAs',facts=buildFacts(perimeterPlan(q),q,[],c),text=fallbackNarrative(facts),raster=facts.filter(f=>f.estatistica);
+ assert(raster.every(f=>f.estatistica.perimetros.length===1&&f.estatistica.perimetros[0].id===ids[1]));
+ assert.match(text,/25 ± 2 °C no interior da ADA da LP proposta/);assert.match(text,/Na ADA da LP proposta.*a composição dos pixels válidos/s);
+ assert.doesNotMatch(text,/24 ± 1|não há estatística|falta de informação/i);
 });
 test('Censo, FINBRA e interseção município × ADA não são substituídos por valores municipais',()=>{
  for(const id of ['populacao_2022_pessoas','finbra_total']){

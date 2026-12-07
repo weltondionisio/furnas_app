@@ -1,5 +1,5 @@
-import {PERIMETROS,perimeterScopeFor} from './perimetros.js?v=prosa-inline3';
-import {REDACAO_VERSION,enrichFact,dimensionOf,directParagraphs,proseForFact,renderOverview} from './redacao-furnas.js';
+import {PERIMETROS,perimeterScopeFor} from './perimetros.js?v=prosa-objetiva4';
+import {REDACAO_VERSION,enrichFact,directParagraphs,proseForFact,renderOverview} from './redacao-furnas.js?v=prosa-objetiva4';
 export {REDACAO_VERSION};
 const dimensions=/^(demográficos|socioeconômicos|bioclimáticos)$/iu;
 const legacyHeading=line=>/^\s*#{1,6}\s/.test(line)||/^\s*\*\*[^*\n]+\*\*\s*$/.test(line);
@@ -25,8 +25,8 @@ function layerFor(f,catalogo){
 function metadataProse(f,ids){
  return ids.map(id=>{
   const name=PERIMETROS[id],part=String(f.texto||'').split(name)[1]?.split(/ADA da /)[0]||'',area=part.match(/Área vetorial geodésica:\s*([\d.,]+)\s*ha/i)?.[1];
-  return `A ${name} é o perímetro fornecido pela equipe${area?` e tem área vetorial geodésica de ${area} ha`:''}.${id==='ada_lp_eia_rima'?' A área da LP é proposta e não indica licença concedida.':''}`;
- }).join(' ')+(ids.length>1?' As ADAs se sobrepõem, por isso são descritas separadamente, sem somar áreas ou pixels.':'')+' O Censo disponível é municipal; não há uma contagem de habitantes estimada para dentro da ADA.';
+  return `A ${name} é o perímetro fornecido pela equipe${area?` e tem área vetorial geodésica de ${area} ha`:''}.${id==='ada_lp_eia_rima'?' Ela é a área proposta para o protocolo da LP (EIA/RIMA).':''}`;
+ }).join(' ')+(ids.length>1?' As ADAs se sobrepõem e são descritas separadamente.':'');
 }
 // Compatibilidade com respostas de um servidor ainda no formato anterior.
 // A prosa é reconstruída com os valores já fornecidos nos fatos, sem inventar
@@ -49,9 +49,7 @@ export function respostaParaExibir(payload,catalogo,question='',history=[],conte
   }
   return {...f,panorama:overview};
  });
- if(overview&&prepared.some(f=>f.perimetro)&&!prepared.some(f=>dimensionOf(f)==='socioeconomica')){
-  const first=prepared[0];prepared.push({id:'compat.limites_sociais',panorama:true,perimetro:true,escopo:first.escopo,escopo_nome:first.escopo_nome,familia:'socioeconomica',dimensao:'Dimensão socioeconômica',tema:'Cobertura dos dados',texto:'Os indicadores sociais e os dados fiscais do FINBRA/SICONFI disponíveis no app são municipais; eles não foram calculados para dentro da ADA e não são repartidos proporcionalmente por sua área.'});
- }
+ if(overview)prepared=prepared.filter(f=>!f.id?.endsWith('.limites_sociais')).map(f=>Array.isArray(f.estatistica?.perimetros)?{...f,estatistica:{...f.estatistica,perimetros:f.estatistica.perimetros.filter(p=>p.status==='ok')}}:f).filter(f=>!Array.isArray(f.estatistica?.perimetros)||f.estatistica.perimetros.length);
  const text=overview?renderOverview(directParagraphs(prepared),prepared):prepared.map(f=>proseForFact(f)).join('\n\n');
  return paragrafosDaResposta(text).join('\n\n');
 }

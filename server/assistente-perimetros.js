@@ -34,13 +34,13 @@ export function perimeterFacts(plan,question,history,catalog,context={}){
  if(plan.status==='sem_dados')return [base('limite','Informação não disponível para a ADA','A informação, o período ou a operação solicitada não está calculada para este perímetro. Não se usa um agregado municipal como substituto. É possível consultar os rasters preparados, sua composição e as estatísticas dos pixels dentro da ADA.')];
  if(asksMunicipalIntersection(question))return [base('intersecao','Interseção ainda não calculada','Os resultados disponíveis abrangem cada ADA inteira. O recorte da ADA pela divisa de um município ainda não foi calculado; não é possível responder à interseção usando a média municipal ou a média da ADA inteira.')];
  const stats=catalog.perimetros?.estatisticas||{},valid=catalog.perimetrosValidos===true;
- const overlap=scope==='ambas_adas'?' As ADAs se sobrepõem: os resultados são apresentados separadamente. Não se somam áreas ou pixels nem se calcula uma média conjunta que duplique a sobreposição.':'';
+ const overlap=scope==='ambas_adas'?' As ADAs se sobrepõem e são descritas separadamente.':'';
  const metadata=()=>base('limites','Perímetros e alcance da análise',ids.map(id=>{
   const f=catalog.perimetros?.areas?.features?.find(f=>f.properties.id===id),s=valid?stats.perimetros?.[id]:null;
   return `${PERIMETROS[id]}: ${f?.properties.fase||'perímetro fornecido pela equipe'}.${num(s?.area_geodesica_ha)?` Área vetorial geodésica: ${fmt(s.area_geodesica_ha)} ha, calculada a partir do polígono WGS84; não é uma medição cadastral.`:''}${id==='ada_lp_eia_rima'?' A LP está a ser protocolada; a demarcação não indica licença concedida.':''}`;
  }).join(' ')+overlap,{redacao:ids.map(id=>{
   const s=valid?stats.perimetros?.[id]:null;
-  return `A ${PERIMETROS[id]} corresponde ao perímetro fornecido pela equipe${num(s?.area_geodesica_ha)?` e tem área vetorial geodésica estimada em ${fmt(s.area_geodesica_ha)} ha`:''}.${id==='ada_lp_eia_rima'?' Ela é a área proposta para a LP a ser protocolada, sem indicar licença concedida.':''}`;
+  return `A ${PERIMETROS[id]} corresponde ao perímetro fornecido pela equipe${num(s?.area_geodesica_ha)?` e tem área vetorial geodésica estimada em ${fmt(s.area_geodesica_ha)} ha`:''}.${id==='ada_lp_eia_rima'?' Ela é a área proposta para o protocolo da LP (EIA/RIMA).':''}`;
  }).join(' ')+overlap,obrigatorio:ids.flatMap(id=>[PERIMETROS[id],...(valid&&num(stats.perimetros?.[id]?.area_geodesica_ha)?[`${fmt(stats.perimetros[id].area_geodesica_ha)} ha`]:[])])});
  if(plan.acao==='perimetro')return [metadata()];
  if(plan.acao==='metodo')return [base('metodo','Método por perímetro',instructions+overlap)];
@@ -51,12 +51,8 @@ export function perimeterFacts(plan,question,history,catalog,context={}){
  }
  const selected=panorama?catalog.layers.filter(l=>l.tipo.startsWith('raster')):plan.variaveis.map(id=>catalog.byId.get(id)).filter(Boolean);
  const facts=panorama?[decorate(metadata())]:[];
- if(panorama){
-  facts[0].redacao+=' Não há uma contagem de população integrada para este perímetro; o Censo disponível descreve os municípios e não permite atribuir seus habitantes à ADA.';
-  facts.push({...base('limites_sociais','Cobertura socioeconômica por ADA','Os indicadores de educação, domicílios, infraestrutura e inclusão disponíveis no app são municipais; não foram estimados dentro da ADA. As informações fiscais do FINBRA/SICONFI também se referem aos municípios. Não se reparte população, indicadores sociais ou receitas proporcionalmente pela área.'),panorama:true,familia:'socioeconomica',dimensao:'Dimensão socioeconômica',tema:'Cobertura dos dados',ordem:1,ordem_tema:0});
- }
  const municipal=selected.filter(l=>!l.tipo.startsWith('raster'));
- if(municipal.length||['tendencia','piramide'].includes(plan.acao))facts.push(decorate(base('agregados','Dados municipais não são dados da ADA',`Censo e FINBRA/SICONFI foram integrados por município. Não há população, indicadores sociais ou receitas fiscais calculados para ${names}. Esses valores não são distribuídos proporcionalmente pela área do perímetro.${municipal.length?' Variáveis solicitadas: '+municipal.map(l=>l.nome).join('; ')+'.':''}`)));
+ if(municipal.length||['tendencia','piramide'].includes(plan.acao))facts.push(decorate(base('agregados','Indicadores por município','Os indicadores demográficos e socioeconômicos, incluindo FINBRA/SICONFI, estão disponíveis por município. Posso apresentar os dados de Marabá ou Parauapebas.')));
  const raster=selected.filter(l=>l.tipo.startsWith('raster'));
  if(!valid&&raster.length){facts.push({...decorate(base('preparacao','Estatísticas das ADAs pendentes','Os perímetros estão desenhados no mapa, mas as estatísticas dos pixels dentro das ADAs ainda não foram preparadas ou estão desatualizadas. Execute o notebook Preparar_Estatisticas_ADAs.ipynb e publique o arquivo estatisticas_adas.json gerado. Não são usados valores municipais no lugar de dados da ADA.')),familia:'bioclimatica',dimensao:'Dimensão bioclimática'});return facts;}
  for(const layer of raster){
@@ -64,8 +60,9 @@ export function perimeterFacts(plan,question,history,catalog,context={}){
   for(const id of ids){
    const stat=stats.perimetros?.[id]?.rasters?.[layer.id],name=PERIMETROS[id];
    if(!validRasterStat(stat,layer)){
+    if(panorama)continue;
     const reason=stat?.status==='sem_pixels_validos'?'não há pixels válidos nesta camada dentro do limite':'estatística local indisponível ou não validada';
-    text.push(`${name}: ${reason}. Isso não comprova ausência do fenômeno e não é tratado como zero.`);entries.push({id,status:stat?.status||'nao_preparada'});continue;
+    text.push(`${name}: ${reason}.`);entries.push({id,status:stat?.status||'nao_preparada'});continue;
    }
    required.push(name);
    if(layer.tipo==='raster_continuo'){
@@ -81,10 +78,9 @@ export function perimeterFacts(plan,question,history,catalog,context={}){
     required.push(...shown.flatMap(c=>[c.rotulo,`${fmt(c.percentual)}%`,`${fmt(c.area_ha)} ha`]));entries.push({id,status:'ok',n_pixels:stat.n_pixels,classes:shown,area_valida_ha:stat.area_valida_ha});
    }
   }
-  const intro=`${layer.nome} · ${layer.periodo}. `+(layer.fonte==='WorldClim'?'WorldClim é climatologia, não observação anual de 2025. ':'');
-  let tail=panorama?'':' '+instructions;
-  if(['mapa','grafico'].includes(plan.acao))tail+=' O mapa permite enquadrar a ADA e ver a camada espacial. Os gráficos existentes com nomes de municípios continuam sendo municipais; as estatísticas da ADA são as apresentadas nesta resposta.';
-  if(layer.observacao&&/miner/i.test(layer.id))tail+=' A substância é declarada no processo minerário e não comprova extração.';
+  if(panorama&&!entries.length)continue;
+  const intro=`${layer.nome} · ${layer.periodo}. `+(layer.fonte==='WorldClim'?'Climatologia WorldClim. ':'');
+  const tail=['mapa','grafico'].includes(plan.acao)?' O mapa permite enquadrar a ADA e ver a camada espacial. As estatísticas apresentadas nesta resposta descrevem os pixels dentro da ADA; os gráficos identificados por município descrevem os respectivos municípios.':'';
   facts.push(decorate(base(`variavel.${layer.id}`,layer.nome,intro+text.join(' ')+tail,{links:ids.map(id=>link(id,layer)),obrigatorio:required,estatistica:{escopo:scope,metodo:'pixels_validos_dentro_de_cada_ada',perimetros:entries},unidade:layer.unidade}),layer));
  }
  if(!facts.length)return [base('limite','Informação não disponível para a ADA','A informação ou operação solicitada não está calculada para este perímetro. Não se usa um agregado municipal como substituto. É possível consultar os rasters preparados, sua composição e as estatísticas dos pixels dentro da ADA.')];

@@ -39,9 +39,17 @@ test('definições explicam medidas sem inferir risco, causas, despesas ou novos
  const c=fixture();assert.match(meaningFor(c.byId.get('bio_01')),/temperaturas ao longo do ano/);
  assert.match(meaningFor({id:'bio_03'}),/amplitude térmica diária média.*anual/);
  assert.match(meaningFor({id:'bio_04'}),/diferente do DP espacial/);
- assert.match(meaningFor({id:'finbra_total_deducao',nome:'Outras Deduções',natureza:'Outras Deduções da Receita',fiscal:true}),/sem constituir despesa/);
+ assert.match(meaningFor({id:'finbra_total_deducao',nome:'Outras Deduções',natureza:'Outras Deduções da Receita',fiscal:true}),/abatimentos declarados/);
  const request=writerRequest('Compare os dois municípios',[],factsFor(c),writerEvidence(factsFor(c)));
  assert.match(request.systemInstruction.parts[0].text,/Não escreva títulos, subtítulos/);assert.match(request.systemInstruction.parts[0].text,/FINBRA\/SICONFI no final/);assert(!('tools' in request));
+ assert.match(request.systemInstruction.parts[0].text,/Não some contas agregadas/);assert.match(request.systemInstruction.parts[0].text,/sem acrescentar avisos sobre dados ausentes/);
+});
+test('panorama sem DP preparado conserva a média validada e dispensa ressalvas automáticas',()=>{
+ const c=fixture();c.extras.rasters={};
+ const facts=factsFor(c),text=fallbackNarrative(facts),e=writerEvidence(facts);
+ assert.match(text,/27 ± 1,41 °C/);assert.match(text,/26 °C em Parauapebas/);assert.match(text,/28 °C em Marabá/);
+ assert.doesNotMatch(text,/DP espacial não disponível|margem de erro|Falta de informação|não são totais|contas agregadas/);
+ assert.doesNotThrow(()=>validateNarrative({paragrafos:e.fatos.map(f=>({texto:f.texto,fatos:[f.id]}))},facts,e));
 });
 test('pedir mais variáveis mantém a ADA da conversa; citar município explicitamente muda o recorte',()=>{
  const history=[{role:'user',content:'Me dê informações do território da ADA pesquisa mineral'},{role:'assistant',content:'Resposta anterior.'}],question='Dê várias variáveis, não apenas o território';

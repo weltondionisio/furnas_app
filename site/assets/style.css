@@ -45,3 +45,6 @@
 .project-area-key[aria-pressed="true"] span{font-weight:800}
 .project-area-key:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:2px}
 @media(max-width:520px){.project-area-key{font-size:.8125rem}.project-area-key i{width:19px}}
+
+.control-strip.with-export{grid-template-columns:1.1fr 1.1fr 2.5fr auto;align-items:end}.control-strip .filter-action{justify-self:end}.control-strip.with-export #faixa-field{grid-column:1/-1}
+@media(max-width:1100px){.control-strip.with-export{grid-template-columns:1fr 1fr}.control-strip .filter-action{grid-column:1/-1}}

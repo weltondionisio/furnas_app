@@ -25,8 +25,8 @@ test('resposta antiga do exemplo vira parágrafos e destaca apenas o nome das di
  assert.match(text,/Quanto aos dados \*\*bioclimáticos\*\* da região,/);
  assert.match(text,/25,13 ± 0,36 °C/);assert.match(text,/48,02%/);assert.match(text,/1\.831,16 ha/);assert.match(text,/3\.811,21 ha/);
  assert.doesNotMatch(text,/#{1,6}|Panorama de|Dimensão |BIO1|LP proposta|25,14|3569|3\.569|Pastagem:|mineral:/);
- assert.deepEqual([...text.matchAll(/\*\*([^*]+)\*\*/g)].map(m=>m[1]),['demográficos','socioeconômicos','bioclimáticos']);
- assert.match(text,/FINBRA\/SICONFI/);assert.match(text,/municipais/);
+ assert.deepEqual([...text.matchAll(/\*\*([^*]+)\*\*/g)].map(m=>m[1]),['demográficos','bioclimáticos']);
+ assert.doesNotMatch(text,/FINBRA\/SICONFI|contagem de habitantes|referência temporal.*confirmada|Falta de informação/);
  assert.equal(payload.fatos[1].estatistica.perimetros.length,2); // Exibição não altera os fatos originais.
 });
 test('comparação explícita conserva os dois perímetros e não calcula uma média combinada',()=>{
@@ -38,7 +38,7 @@ test('uma resposta antiga de outra ADA não é usada como estatística do perím
  const {catalogo,payload}=legacy();
  for(const f of payload.fatos)if(f.estatistica?.perimetros)f.estatistica.perimetros=f.estatistica.perimetros.filter(p=>p.id===ids[1]);
  const text=respostaParaExibir(payload,catalogo,'Fale da ADA mineral');
- assert.match(text,/Não há estatística fornecida/i);assert.doesNotMatch(text,/25,14|49,94|médias de \./);
+ assert.match(text,/3\.811,21 ha/);assert.doesNotMatch(text,/25,14|49,94|médias de \.|bioclimáticos|Não há estatística/i);
 });
 class Node{
  constructor(doc,tag,text=''){this.ownerDocument=doc;this.tag=tag;this.textContent=text;this.children=[];}
@@ -61,8 +61,8 @@ test('resposta moderna em prosa é mantida; limpeza não modifica números, hor�
 });
 test('arquivos de todas as páginas e do widget referenciam a atualização para evitar carregar o componente anterior do cache',async()=>{
  for(const file of ['index','comparacao','indicadores','dados']){
-  const text=await readFile(new URL(`../site/${file}.html`,import.meta.url),'utf8');assert.match(text,/app\.js\?v=prosa-inline3/);
+  const text=await readFile(new URL(`../site/${file}.html`,import.meta.url),'utf8');assert.match(text,/app\.js\?v=prosa-objetiva4/);
  }
  const app=await readFile(new URL('../site/assets/app.js',import.meta.url),'utf8'),widget=await readFile(new URL('../site/assets/assistente.js',import.meta.url),'utf8');
- assert.match(app,/assistente\.js\?v=prosa-inline3/);assert.match(widget,/renderTextoAssistente\(body,text\)/);assert.doesNotMatch(widget,/el\(.*'h3'|\.body h[34]/);
+ assert.match(app,/assistente\.js\?v=prosa-objetiva4/);assert.match(widget,/renderTextoAssistente\(body,text\)/);assert.doesNotMatch(widget,/el\(.*'h3'|\.body h[34]/);
 });
