@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {createCatalog,overviewPlan,modelRequest,validatePlan,buildFacts,writerEvidence,writerRequest,validateNarrative,recoverOverviewNarrative,fallbackNarrative} from '../server/assistente-core.js';
 import {PERIMETROS,perimeterPlan} from '../site/assets/perimetros.js';
 import {validarAreas} from '../site/assets/areas-furnas.js';
+import {dimensionOf,REDACAO_VERSION} from '../server/redacao-furnas.js';
 
 const root=existsSync(resolve(process.cwd(),'site/data/catalogo.json'))?process.cwd():resolve(import.meta.dirname,'..');
 // Mesmo modelo declarado em api/assistente.js e .env.example do Regenera (branch main).
@@ -47,7 +48,7 @@ export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch
  return async function handler(req,res){
   const deadline=Date.now()+52000;
   const send=(status,data)=>{res.statusCode=status;res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(data));};
-  res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
+  res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Furnas-Redacao',REDACAO_VERSION);
   if(req.method!=='POST'){res.setHeader('Allow','POST');return send(405,{erro:'Método não permitido.'});}
   try{
    const origin=req.headers.origin,host=String(req.headers['x-forwarded-host']||req.headers.host||'').split(',')[0].trim();
@@ -91,7 +92,20 @@ export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch
    let answer=fallbackNarrative(facts),mode=facts.length?'dados_validados':'sem_dados';
    if(facts.length&&answer.length<40000){
     try{
-     const evidence=writerEvidence(facts),draft=await generate(writerRequest(question,history,facts,evidence));
+     const evidence=writerEvidence(facts);
+     // Relatórios completos são redigidos por dimensão, em paralelo e sob o
+     // mesmo prazo da requisição. Isso evita truncar um relatório extenso.
+     const batches=facts.some(f=>f.panorama)&&facts.length>40?['demografica','socioeconomica','bioclimatica'].map(d=>facts.filter(f=>dimensionOf(f)===d)).filter(group=>group.length):[facts];
+     const drafts=await Promise.allSettled(batches.map(group=>{
+      const ids=new Set(group.map(f=>f.id)),subset={fatos:evidence.fatos.filter(f=>ids.has(f.id)),valores:Object.fromEntries(Object.entries(evidence.valores).filter(([,v])=>ids.has(v.fato)))};
+      return generate(writerRequest(question,history,group,subset)).then(draft=>{
+       if(!Array.isArray(draft?.paragrafos)||draft.paragrafos.some(p=>!Array.isArray(p?.fatos)||p.fatos.some(id=>!ids.has(id))))throw new Error('Invalid batch references');
+       return draft;
+      });
+     }));
+     const available=drafts.filter(result=>result.status==='fulfilled');
+     if(!available.length)throw new Error('No validated narrative draft');
+     const draft={paragrafos:available.flatMap(result=>result.value.paragrafos)};
      try{answer=validateNarrative(draft,facts,evidence);mode='narrativo_validado';}
      catch(error){
       if(!facts.some(f=>f.panorama))throw error;
@@ -100,7 +114,7 @@ export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch
     }
     catch(error){console.warn('Assistente Furnas: texto dos dados utilizado;',error.name);}
    }
-   return send(200,{resposta:answer,fatos:facts,versao:catalog.versao,modo:mode,escopo:facts[0]?.estatistica?.escopo||facts[0]?.escopo||null,pesquisa_web:false});
+   return send(200,{resposta:answer,fatos:facts,versao:catalog.versao,redacao:REDACAO_VERSION,modo:mode,escopo:facts[0]?.estatistica?.escopo||facts[0]?.escopo||null,pesquisa_web:false});
   }catch(error){
    if(error instanceof RequestError)return send(error.status,{erro:error.message});
    if(['TimeoutError','AbortError'].includes(error.name))return send(504,{erro:'A consulta demorou mais que o esperado. Tente novamente.'});

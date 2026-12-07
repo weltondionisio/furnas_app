@@ -1,5 +1,6 @@
 import {PERIMETROS,perimeterScopeFor,asksMunicipalIntersection} from '../site/assets/perimetros.js';
 import {FAMILIAS} from '../site/assets/dimensoes.js';
+import {enrichFact,compareFacts} from './redacao-furnas.js';
 const num=v=>typeof v==='number'&&Number.isFinite(v);
 const fmt=v=>!num(v)?'indisponível':new Intl.NumberFormat('pt-BR',{maximumFractionDigits:v!==0&&Math.abs(v)<.01?6:2}).format(v);
 const near=(a,b)=>num(a)&&num(b)&&Math.abs(a-b)<=1e-6*Math.max(1,Math.abs(a),Math.abs(b));
@@ -37,20 +38,27 @@ export function perimeterFacts(plan,question,history,catalog,context={}){
  const metadata=()=>base('limites','Perímetros e alcance da análise',ids.map(id=>{
   const f=catalog.perimetros?.areas?.features?.find(f=>f.properties.id===id),s=valid?stats.perimetros?.[id]:null;
   return `${PERIMETROS[id]}: ${f?.properties.fase||'perímetro fornecido pela equipe'}.${num(s?.area_geodesica_ha)?` Área vetorial geodésica: ${fmt(s.area_geodesica_ha)} ha, calculada a partir do polígono WGS84; não é uma medição cadastral.`:''}${id==='ada_lp_eia_rima'?' A LP está a ser protocolada; a demarcação não indica licença concedida.':''}`;
- }).join(' ')+overlap,{obrigatorio:ids.flatMap(id=>[PERIMETROS[id],...(valid&&num(stats.perimetros?.[id]?.area_geodesica_ha)?[`${fmt(stats.perimetros[id].area_geodesica_ha)} ha`]:[])])});
+ }).join(' ')+overlap,{redacao:ids.map(id=>{
+  const s=valid?stats.perimetros?.[id]:null;
+  return `A ${PERIMETROS[id]} corresponde ao perímetro fornecido pela equipe${num(s?.area_geodesica_ha)?` e tem área vetorial geodésica estimada em ${fmt(s.area_geodesica_ha)} ha`:''}.${id==='ada_lp_eia_rima'?' Ela é a área proposta para a LP a ser protocolada, sem indicar licença concedida.':''}`;
+ }).join(' ')+overlap,obrigatorio:ids.flatMap(id=>[PERIMETROS[id],...(valid&&num(stats.perimetros?.[id]?.area_geodesica_ha)?[`${fmt(stats.perimetros[id].area_geodesica_ha)} ha`]:[])])});
  if(plan.acao==='perimetro')return [metadata()];
  if(plan.acao==='metodo')return [base('metodo','Método por perímetro',instructions+overlap)];
- const panorama=plan.acao==='panorama',decorate=(f,layer)=>panorama?{...f,panorama:true,...(layer?section(catalog,layer):{dimensao:'Delimitação territorial',tema:'Perímetros e limites dos dados',ordem:0,ordem_tema:0})}:f;
+ const panorama=plan.acao==='panorama',decorate=(f,layer)=>panorama?{...(layer?enrichFact(f,layer):f),panorama:true,...(layer?section(catalog,layer):{dimensao:'Dimensão demográfica',familia:'demografica',tema:'Território e população',ordem:0,ordem_tema:0})}:f;
  if(plan.acao==='listar'){
   if(!valid)return [base('preparacao','Estatísticas das ADAs pendentes','Os perímetros estão desenhados no mapa, mas o índice por ADA ainda precisa ser preparado ou atualizado. Execute o notebook Preparar_Estatisticas_ADAs.ipynb e publique o arquivo estatisticas_adas.json gerado. As estatísticas municipais não substituem esse cálculo.')];
   return [base('catalogo','Variáveis disponíveis por ADA',ids.map(id=>`${PERIMETROS[id]}: `+catalog.layers.filter(l=>l.tipo.startsWith('raster')&&validRasterStat(stats.perimetros?.[id]?.rasters?.[l.id],l)).map(l=>`${l.nome} (${l.periodo}; ${l.unidade})`).join('; ')+'.').join(' ')+overlap)];
  }
  const selected=panorama?catalog.layers.filter(l=>l.tipo.startsWith('raster')):plan.variaveis.map(id=>catalog.byId.get(id)).filter(Boolean);
  const facts=panorama?[decorate(metadata())]:[];
+ if(panorama){
+  facts[0].redacao+=' Não há uma contagem de população integrada para este perímetro; o Censo disponível descreve os municípios e não permite atribuir seus habitantes à ADA.';
+  facts.push({...base('limites_sociais','Cobertura socioeconômica por ADA','Os indicadores de educação, domicílios, infraestrutura e inclusão disponíveis no app são municipais; não foram estimados dentro da ADA. As informações fiscais do FINBRA/SICONFI também se referem aos municípios. Não se reparte população, indicadores sociais ou receitas proporcionalmente pela área.'),panorama:true,familia:'socioeconomica',dimensao:'Dimensão socioeconômica',tema:'Cobertura dos dados',ordem:1,ordem_tema:0});
+ }
  const municipal=selected.filter(l=>!l.tipo.startsWith('raster'));
  if(municipal.length||['tendencia','piramide'].includes(plan.acao))facts.push(decorate(base('agregados','Dados municipais não são dados da ADA',`Censo e FINBRA/SICONFI foram integrados por município. Não há população, indicadores sociais ou receitas fiscais calculados para ${names}. Esses valores não são distribuídos proporcionalmente pela área do perímetro.${municipal.length?' Variáveis solicitadas: '+municipal.map(l=>l.nome).join('; ')+'.':''}`)));
  const raster=selected.filter(l=>l.tipo.startsWith('raster'));
- if(!valid&&raster.length){facts.push(decorate(base('preparacao','Estatísticas das ADAs pendentes','Os perímetros estão desenhados no mapa, mas as estatísticas dos pixels dentro das ADAs ainda não foram preparadas ou estão desatualizadas. Execute o notebook Preparar_Estatisticas_ADAs.ipynb e publique o arquivo estatisticas_adas.json gerado. Não são usados valores municipais no lugar de dados da ADA.')));return facts;}
+ if(!valid&&raster.length){facts.push({...decorate(base('preparacao','Estatísticas das ADAs pendentes','Os perímetros estão desenhados no mapa, mas as estatísticas dos pixels dentro das ADAs ainda não foram preparadas ou estão desatualizadas. Execute o notebook Preparar_Estatisticas_ADAs.ipynb e publique o arquivo estatisticas_adas.json gerado. Não são usados valores municipais no lugar de dados da ADA.')),familia:'bioclimatica',dimensao:'Dimensão bioclimática'});return facts;}
  for(const layer of raster){
   const required=[],entries=[],text=[];
   for(const id of ids){
@@ -81,5 +89,5 @@ export function perimeterFacts(plan,question,history,catalog,context={}){
  }
  if(!facts.length)return [base('limite','Informação não disponível para a ADA','A informação ou operação solicitada não está calculada para este perímetro. Não se usa um agregado municipal como substituto. É possível consultar os rasters preparados, sua composição e as estatísticas dos pixels dentro da ADA.')];
  if(!panorama&&scope==='ambas_adas')facts.unshift(base('comparacao','Comparação entre as ADAs',overlap.trim()));
- return facts;
+ return panorama?facts.sort(compareFacts):facts;
 }
