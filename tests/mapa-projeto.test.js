@@ -17,7 +17,7 @@ test('as quatro demarcações têm cores distintas e as duas ADAs têm tracejado
 test('o enquadramento reserva espaço para o minimapa e a legenda no desktop e no celular',()=>{
  const locator={width:184,height:135},legend={width:235,height:140};
  const desktop=opcoesEnquadramento(740,locator,legend),mobile=opcoesEnquadramento(375,{width:140,height:104},legend);
- assert(desktop.paddingBottomRight[0]>legend.width);assert(mobile.paddingTopLeft[1]>104);assert(mobile.paddingBottomRight[1]>legend.height);assert.equal(desktop.animate,false);
+ assert(desktop.paddingBottomRight[0]>legend.width);assert(mobile.paddingTopLeft[1]>104);assert(mobile.paddingBottomRight[1]>legend.height);assert.equal(desktop.animate,false);assert.equal(desktop.maxZoom,11);assert.equal(mobile.maxZoom,11);
 });
 test('o localizador estático usa os polígonos reais, nomeia os dois municípios e marca o projeto sem coordenadas inválidas',()=>{
  const svg=svgLocalizador(municipios,areas);assert.match(svg,/<svg[^>]+role="img"/);assert.match(svg,/>Marabá<\/text>/);assert.match(svg,/>Parauapebas<\/text>/);assert.match(svg,/>Furnas<\/text>/);

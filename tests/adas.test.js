@@ -47,7 +47,7 @@ test('clique na legenda enquadra o polígono correspondente, sem mudar o indicad
  const s=scene(),controller=await adicionarAreasFurnas(s.map,s.legend,'test:enquadrar',{leaflet:s.leaflet,fetchImpl:async()=>Response.json(data)});
  const button=controller.keys.children[1];let stopped=false;
  button.listeners.click({preventDefault(){},stopPropagation(){stopped=true;}});
- assert(stopped);assert.deepEqual(s.map.fits[0].bounds.bbox,data.features[1].bbox);assert.equal(s.map.fits[0].options.maxZoom,14);
+ assert(stopped);assert.deepEqual(s.map.fits[0].bounds.bbox,data.features[1].bbox);assert.equal(s.map.fits[0].options.maxZoom,11);
  assert.equal(s.map.layers.length,2);assert.match(button.attributes['aria-label'],/não indica licença concedida/i);
 });
 test('mapas da comparação compartilham uma leitura do arquivo, com camadas independentes',async()=>{

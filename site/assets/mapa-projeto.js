@@ -3,6 +3,7 @@ export const MUNICIPAL_STYLES=Object.freeze({
  '1505536':{color:'#007D7D',nome:'Parauapebas'},
  '1504208':{color:'#2563EB',nome:'Marabá'}
 });
+export const ZOOM_IDEAL=11;
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rings=geometry=>geometry.type==='Polygon'?geometry.coordinates:geometry.coordinates.flat();
 const points=data=>data.features.flatMap(f=>rings(f.geometry).flat());
@@ -14,7 +15,7 @@ export function limitesProjeto(areas){
 // Mantém os polígonos visíveis ao lado dos controles, inclusive no celular.
 export function opcoesEnquadramento(width,locator={},legend={}){
  const top=locator.height||0,bottom=legend.height||0;
- return {animate:false,maxZoom:16,...(width>=640?
+ return {animate:false,maxZoom:ZOOM_IDEAL,...(width>=640?
   {paddingTopLeft:[22,22],paddingBottomRight:[Math.max(locator.width||0,legend.width||0)+28,26]}:
   {paddingTopLeft:[16,top+20],paddingBottomRight:[16,bottom+36]})};
 }

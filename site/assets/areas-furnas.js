@@ -1,4 +1,5 @@
 // Demarcações independentes da variável e do município selecionados no mapa.
+import {ZOOM_IDEAL} from './mapa-projeto.js';
 export const AREA_STYLES=Object.freeze({
  ada_pesquisa_mineral:{rotulo:'ADA · Pesquisa mineral',color:'#7545A0',dashArray:'9 5',hint:'Enquadrar a área da pesquisa mineral e selecioná-la para consultas como “nesta ADA”.'},
  ada_lp_eia_rima:{rotulo:'ADA · LP proposta (EIA/RIMA)',color:'#C56A08',dashArray:'4 4',hint:'Enquadrar e selecionar a área proposta para a Licença Prévia, a ser protocolada. Não indica licença concedida.'}
@@ -46,7 +47,7 @@ export async function adicionarAreasFurnas(map,legend,sourceUrl,{leaflet=globalT
  const focus=id=>{
   const area=outlines.getLayers().find(layer=>layer.feature.properties.id===id),bounds=area?.getBounds();
   if(bounds?.isValid()){
-   map.fitBounds(bounds,{padding:[28,28],maxZoom:14});
+   map.fitBounds(bounds,{padding:[28,28],maxZoom:ZOOM_IDEAL});
    for(const button of keys.children)button.setAttribute('aria-pressed',String(button.dataset.perimetro===id));
    onSelect(id);
   }

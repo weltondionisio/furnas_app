@@ -2,8 +2,9 @@ import {camadaVisivel, statusCamada} from './disponibilidade.js?v=20261205-mapa3
 import {assistenteFurnas} from './assistente.js?v=prosa-objetiva4';
 import {integrarCatalogo} from './dimensoes.js?v=worldclim19702000';
 import {PERIMETROS} from './perimetros.js?v=prosa-objetiva4';
-import {adicionarAreasFurnas} from './areas-furnas.js?v=projeto-perto1';
-import {MUNICIPAL_STYLES,limitesProjeto,opcoesEnquadramento,adicionarLocalizador} from './mapa-projeto.js?v=projeto-perto1';
+import {adicionarAreasFurnas} from './areas-furnas.js?v=fundos1';
+import {MUNICIPAL_STYLES,limitesProjeto,opcoesEnquadramento,adicionarLocalizador} from './mapa-projeto.js?v=fundos1';
+import {FUNDOS_MAPA,normalizarFundo,criarControleFundos,adicionarSeletorFundo} from './fundos-mapa.js?v=fundos1';
 const ROOT = new URL('../', import.meta.url);
 const $ = (s, p = document) => p.querySelector(s);
 const $$ = (s, p = document) => [...p.querySelectorAll(s)];
@@ -37,18 +38,11 @@ let maps = [];
 const params = new URLSearchParams(location.search);
 const loadSaved = () => {try {return JSON.parse(localStorage.getItem('furnas-filtros') || '{}');} catch {return {};}};
 const saved = loadSaved();
-const state = {layer: params.get('camada') || saved.layer || 'populacao_2022_pessoas', city: params.get('municipio') || saved.city || 'todos', age: saved.age || '0 a 4 anos', opacity: saved.opacity ?? 72, basemap: 'limpo', perimetro: Object.hasOwn(PERIMETROS,params.get('perimetro')||'')?params.get('perimetro'):''};
+const state = {layer: params.get('camada') || saved.layer || 'populacao_2022_pessoas', city: params.get('municipio') || saved.city || 'todos', age: saved.age || '0 a 4 anos', opacity: saved.opacity ?? 72, basemap: normalizarFundo(saved.basemap), showVariable: saved.showVariable!==false, perimetro: Object.hasOwn(PERIMETROS,params.get('perimetro')||'')?params.get('perimetro'):''};
 const page = document.body.dataset.page;
 const CITY_COLORS=Object.fromEntries(Object.entries(MUNICIPAL_STYLES).map(([code,style])=>[code,style.color]));
 const townCodes = () => ['1505536','1504208'].filter(code => catalog.municipios[code]);
 const townName = code => catalog.municipios[code] || code;
-let baseMetadata;
-function naturalBaseMetadata() {
-  return baseMetadata ||= fetch('https://tiles.openfreemap.org/planet/latest', {signal:AbortSignal.timeout(12000)}).then(response => {
-    if(!response.ok) throw new Error('Base de referência indisponível.');
-    return response.json();
-  });
-}
 function valueFor(layer, code) {
   if (layer.tipo === 'faixa_etaria') return censo.piramides[code]?.find(r => r.grupo_idade === state.age)?.[layer.sexo] ?? null;
   if (layer.tipo === 'municipal') return layer.valores?.[code] ?? null;
@@ -149,6 +143,8 @@ class TerritoryMap {
     this.map.createPane('naturalBase').style.zIndex=210;
     this.map.getPane('naturalBase').style.pointerEvents='none';
     this.map.createPane('municipalFills').style.zIndex=410;
+    this.map.createPane('referenceLabels').style.zIndex=415;
+    this.map.getPane('referenceLabels').style.pointerEvents='none';
     this.map.createPane('outlineCasing').style.zIndex=420;
     this.map.getPane('outlineCasing').style.pointerEvents='none';
     this.map.createPane('municipalOutlines').style.zIndex=430;
@@ -159,6 +155,8 @@ class TerritoryMap {
     legend.setAttribute('aria-label','Cores dos limites municipais');
     legend.innerHTML=townCodes().map(code=>`<div class="municipality-key"><i style="--municipality-color:${CITY_COLORS[code]}"></i><span>${esc(townName(code))}</span></div>`).join('');
     $('.map-note',element)?.remove();
+    this.basemapController=criarControleFundos(this.map,{onError:toast});
+    this.basemapSelector=adicionarSeletorFundo($('.map-canvas',element),{fundo:state.basemap,mostrarVariavel:state.showVariable,onChange:id=>{state.basemap=id;maps.forEach(map=>map.setBasemap());persist();},onVisibility:visible=>{state.showVariable=visible;maps.forEach(map=>{map.setOpacity(state.opacity/100);map.basemapSelector.update(state.basemap,visible);});persist();}});
     this.setBasemap();
     adicionarAreasFurnas(this.map,legend,url('data/areas_furnas.geojson'),{onSelect:id=>{state.perimetro=id;}}).then(areas=>{this.areasFurnas=areas;if(state.perimetro)areas.focus(state.perimetro);else this.fit();}).catch(error=>{console.warn('Áreas Furnas:',error);toast('As demarcações das ADAs não carregaram. Confira o arquivo de áreas Furnas.');});
     this.overlays=[];this.drawn=false;
@@ -167,23 +165,9 @@ class TerritoryMap {
     document.addEventListener('fullscreenchange',()=>this.map.invalidateSize());
   }
   async setBasemap() {
-    try {
-      if(!L.vectorGrid?.protobuf) throw new Error('Arquivo do fundo vetorial ausente.');
-      const metadata=await naturalBaseMetadata();
-      if(!metadata.tiles?.[0] || !metadata.vector_layers?.length) throw new Error('Metadados do fundo incompletos.');
-      const styles=Object.fromEntries(metadata.vector_layers.map(layer=>[layer.id,[]]));
-      const forest={fill:true,fillColor:'#7ba790',fillOpacity:.24,stroke:false,weight:0};
-      styles.landcover=properties=>properties.class==='wood'?forest:[];
-      styles.water={fill:true,fillColor:'#6ca1b5',fillOpacity:.40,stroke:false,weight:0};
-      styles.waterway=properties=>['river','stream','canal'].includes(properties.class)?{color:'#6ca1b5',opacity:.42,weight:1.3,fill:false}:[];
-      this.base=L.vectorGrid.protobuf(metadata.tiles[0],{
-        vectorTileLayerStyles:styles,rendererFactory:L.canvas.tile,interactive:false,
-        pane:'naturalBase',maxNativeZoom:Math.min(metadata.maxzoom||14,14),maxZoom:17,
-        attribution:'<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>',
-      }).addTo(this.map);
-      let errors=0;
-      this.base.on('tileerror',()=>{if(++errors===4)toast('Água e floresta do fundo estão temporariamente indisponíveis.');});
-    } catch(error) {console.warn(error);toast('O fundo de referência não carregou. Os limites e os dados continuam disponíveis.');}
+    const selected=state.basemap;
+    this.basemapSelector.update(selected,state.showVariable);
+    if(await this.basemapController.set(selected))$('.panel-title p',this.element).textContent=FUNDOS_MAPA.find(f=>f.id===selected).legenda;
   }
   fit() {
     if(!this.projectBounds)return;
@@ -191,8 +175,9 @@ class TerritoryMap {
     this.map.fitBounds(this.projectBounds,options);
   }
   setOpacity(opacity) {
-    if(this.polygons)this.polygons.eachLayer(l=>l.setStyle({fillOpacity:current.tipo.startsWith('raster') || !numeric(valueFor(current,l.feature.properties.codigo_municipio)) ? 0 : opacity}));
-    this.overlays.forEach(l=>l.setOpacity(opacity));
+    const visibleOpacity=state.showVariable?opacity:0;
+    if(this.polygons)this.polygons.eachLayer(l=>l.setStyle({fillOpacity:current.tipo.startsWith('raster') || !numeric(valueFor(current,l.feature.properties.codigo_municipio)) ? 0 : visibleOpacity}));
+    this.overlays.forEach(l=>l.setOpacity(visibleOpacity));
   }
   draw(layer, fit=false) {
     if(this.polygons)this.map.removeLayer(this.polygons);
@@ -202,10 +187,11 @@ class TerritoryMap {
     const code=this.fixedCity || state.city;
     const features=geo.features.filter(f=>code==='todos'||f.properties.codigo_municipio===code);
     const [min,max]=rangeFor(layer);
+    const thematicOpacity=state.showVariable?state.opacity/100:0;
     this.polygons=L.geoJSON({type:'FeatureCollection',features},{
       style:feature=>{
         const v=valueFor(layer,feature.properties.codigo_municipio), t=max===min ? .65 : (v-min)/(max-min);
-        return {stroke:false,fillColor:numeric(v)?color(t):'#b9c9c1',fillOpacity:layer.tipo.startsWith('raster') ? 0 : numeric(v)?state.opacity/100:0};
+        return {stroke:false,fillColor:numeric(v)?color(t):'#b9c9c1',fillOpacity:layer.tipo.startsWith('raster') ? 0 : numeric(v)?thematicOpacity:0};
       },
       pane:'municipalFills',
       onEachFeature:(feature,polygon)=>{
@@ -217,7 +203,7 @@ class TerritoryMap {
       features.forEach(feature=>{
         const info=layer.territorios?.[feature.properties.codigo_municipio];
         if(statusFor(layer,feature.properties.codigo_municipio)==='disponivel'&&info.imagem&&info.bounds){
-          const overlay=L.imageOverlay(url(info.imagem),info.bounds,{opacity:state.opacity/100,interactive:false}).addTo(this.map);
+          const overlay=L.imageOverlay(url(info.imagem),info.bounds,{opacity:thematicOpacity,interactive:false}).addTo(this.map);
           overlay.on('error',()=>toast('Não foi possível carregar esta imagem. Execute a verificação de disponibilidade.'));
           this.overlays.push(overlay);
         }
