@@ -1,0 +1,17 @@
+Exemplo curto de redação com um recorte de variáveis já integradas ao app.
+
+Em relação ao território e à população, considerando Marabá, nos dados de 2022, a área territorial, que corresponde à extensão do município, foi de 15.128,06 km². A população residente, que corresponde ao número de habitantes registrado no levantamento de referência, foi de 266.533 pessoas. A densidade demográfica, que relaciona o número de habitantes com a área do município, foi de 17,62 hab/km². Os indicadores deste bloco se referem ao município consultado.
+
+Quanto ao aspecto socioeconômico da região, a proporção de pessoas alfabetizadas, que descreve a condição de leitura e escrita considerada no levantamento, foi de 92,2 %.
+
+A proporção de domicílios com conexão à rede de esgoto, que informa a condição de acesso registrada pelo levantamento, foi de 22,2 %.
+
+Por fim, ainda no aspecto socioeconômico, os dados fiscais do FINBRA/SICONFI descrevem as receitas municipais. Nos dados de 2025, o total de receitas brutas, que reúne o valor informado na conta de total da arrecadação municipal, foi de 2.250.363.062,03 R$ nominais. As deduções para o FUNDEB, que representam a parcela registrada nessa rubrica de dedução da receita, sem constituir despesa municipal, foram de 104.026.224,77 R$ nominais. Os valores são nominais, no exercício informado; contas agregadas e suas subcontas não devem ser somadas, e deduções não são despesas.
+
+Já tratando-se das condições bioclimáticas da região, na climatologia WorldClim disponível, cuja referência temporal ainda precisa ser confirmada, a temperatura média anual, que resume as temperaturas ao longo do ano, foi de 25,71 ± 0,71 °C. Nos rasters contínuos, os pares de cada município são média ± DP espacial dos pixels válidos; esse DP difere da variação entre os municípios.
+
+A precipitação anual, que representa o volume de chuva acumulado ao longo do ano na climatologia, foi de 1.812,81 ± 55,3 mm.
+
+Nos dados de 2025, o mapa de cobertura e uso da terra identifica como a superfície está ocupada na resolução indicada pelo produto. A composição dos pixels válidos reuniu Pastagem com 49,42 %, Formação Florestal com 42,85 %, Mosaico de usos com 2,77 %, Floresta Alagável com 2,61 %, Rio, Lago e Oceano com 0,96 % e Área Urbanizada com 0,48 %.
+
+Nas camadas categóricas, os percentuais se referem aos pixels válidos da própria camada, que pode mapear apenas parte do território. Os hectares, quando disponíveis, estimam a área dos pixels selecionados e podem diferir do limite vetorial. Falta de informação não equivale a zero nem comprova ausência do fenômeno. A climatologia WorldClim conserva sua referência temporal e não representa automaticamente observações do ano dos mapas ambientais.
