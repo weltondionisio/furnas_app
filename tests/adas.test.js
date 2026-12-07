@@ -16,7 +16,7 @@ test('a ADA do EIA/RIMA é identificada como proposta, sem afirmar que a licenç
  assert.match(feature.properties.fase,/a ser protocolada/);assert.match(feature.properties.observacao,/não representa licença concedida/);
  assert.match(AREA_STYLES.ada_lp_eia_rima.rotulo,/proposta/);
  assert.notEqual(AREA_STYLES.ada_pesquisa_mineral.color,AREA_STYLES.ada_lp_eia_rima.color);
- assert.equal(AREA_STYLES.ada_pesquisa_mineral.dashArray,null);assert(AREA_STYLES.ada_lp_eia_rima.dashArray);
+ assert(AREA_STYLES.ada_pesquisa_mineral.dashArray);assert(AREA_STYLES.ada_lp_eia_rima.dashArray);
 });
 test('geometrias inválidas, anéis abertos, IDs duplicados e coordenadas fora do intervalo são rejeitados',()=>{
  let bad=copy();bad.features[0].geometry.coordinates[0].pop();assert.throws(()=>validarAreas(bad));

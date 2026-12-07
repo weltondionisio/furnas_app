@@ -48,3 +48,10 @@
 
 .control-strip.with-export{grid-template-columns:1.1fr 1.1fr 2.5fr auto;align-items:end}.control-strip .filter-action{justify-self:end}.control-strip.with-export #faixa-field{grid-column:1/-1}
 @media(max-width:1100px){.control-strip.with-export{grid-template-columns:1fr 1fr}.control-strip .filter-action{grid-column:1/-1}}
+
+.project-locator{position:absolute;top:12px;right:12px;z-index:600;width:184px;margin:0;padding:8px 8px 4px;background:#ffffffed;border:1px solid #dbe5e2;border-radius:10px;box-shadow:0 2px 9px #12382b0b;pointer-events:none}
+.project-locator figcaption{font-size:11px;line-height:1.2;color:#536e64;font-weight:800}.project-locator svg{display:block;width:100%;height:auto;overflow:visible}
+.locator-town,.locator-project{font-family:Nunito,system-ui,sans-serif;fill:#233a3b;paint-order:stroke;stroke:#fff;stroke-width:3;stroke-linejoin:round}.locator-town{font-size:14px;font-weight:700;text-anchor:middle;dominant-baseline:middle}.locator-project{font-size:12px;font-weight:800}
+@media(max-width:639px){.project-locator{top:10px;right:10px;width:140px;padding:7px 6px 3px}.project-locator figcaption{font-size:10px}}
+
+@media(max-width:639px){.map-panel:not([data-city]) .map-canvas{height:clamp(500px,72svh,620px)}}

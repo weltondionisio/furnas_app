@@ -1,7 +1,7 @@
 // Demarcações independentes da variável e do município selecionados no mapa.
 export const AREA_STYLES=Object.freeze({
- ada_pesquisa_mineral:{rotulo:'ADA · Pesquisa mineral',color:'#7545A0',dashArray:null,hint:'Enquadrar a área da pesquisa mineral e selecioná-la para consultas como “nesta ADA”.'},
- ada_lp_eia_rima:{rotulo:'ADA · LP proposta (EIA/RIMA)',color:'#A96E00',dashArray:'9 5',hint:'Enquadrar e selecionar a área proposta para a Licença Prévia, a ser protocolada. Não indica licença concedida.'}
+ ada_pesquisa_mineral:{rotulo:'ADA · Pesquisa mineral',color:'#7545A0',dashArray:'9 5',hint:'Enquadrar a área da pesquisa mineral e selecioná-la para consultas como “nesta ADA”.'},
+ ada_lp_eia_rima:{rotulo:'ADA · LP proposta (EIA/RIMA)',color:'#C56A08',dashArray:'4 4',hint:'Enquadrar e selecionar a área proposta para a Licença Prévia, a ser protocolada. Não indica licença concedida.'}
 });
 const requests=new Map();
 export function validarAreas(data){
@@ -39,8 +39,8 @@ export async function adicionarAreasFurnas(map,legend,sourceUrl,{leaflet=globalT
  for(const [name,z] of [['furnasAreaCasing',440],['furnasAreas',450]]){
   const pane=map.getPane(name)||map.createPane(name);pane.style.zIndex=z;pane.style.pointerEvents='none';
  }
- const casing=leaflet.geoJSON(data,{pane:'furnasAreaCasing',interactive:false,style:{color:'#ffffff',weight:6,opacity:.9,fill:false,smoothFactor:0}}).addTo(map);
- const outlines=leaflet.geoJSON(data,{pane:'furnasAreas',interactive:false,style:feature=>({color:AREA_STYLES[feature.properties.id].color,dashArray:AREA_STYLES[feature.properties.id].dashArray,weight:3.2,opacity:1,fill:false,smoothFactor:0})}).addTo(map);
+ const casing=leaflet.geoJSON(data,{pane:'furnasAreaCasing',interactive:false,style:feature=>({color:'#ffffff',dashArray:AREA_STYLES[feature.properties.id].dashArray,lineCap:'butt',weight:6,opacity:.9,fill:false,smoothFactor:0})}).addTo(map);
+ const outlines=leaflet.geoJSON(data,{pane:'furnasAreas',interactive:false,style:feature=>({color:AREA_STYLES[feature.properties.id].color,dashArray:AREA_STYLES[feature.properties.id].dashArray,lineCap:'butt',weight:3.2,opacity:1,fill:false,smoothFactor:0})}).addTo(map);
  const doc=legend.ownerDocument,keys=doc.createElement('div');keys.className='project-area-keys';
  legend.setAttribute('aria-label','Cores dos limites municipais e das áreas Furnas');
  const focus=id=>{

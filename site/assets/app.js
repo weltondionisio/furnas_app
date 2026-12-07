@@ -2,7 +2,8 @@ import {camadaVisivel, statusCamada} from './disponibilidade.js?v=20261205-mapa3
 import {assistenteFurnas} from './assistente.js?v=prosa-objetiva4';
 import {integrarCatalogo} from './dimensoes.js?v=worldclim19702000';
 import {PERIMETROS} from './perimetros.js?v=prosa-objetiva4';
-import {adicionarAreasFurnas} from './areas-furnas.js?v=20261207-adas-stats1';
+import {adicionarAreasFurnas} from './areas-furnas.js?v=projeto-perto1';
+import {MUNICIPAL_STYLES,limitesProjeto,opcoesEnquadramento,adicionarLocalizador} from './mapa-projeto.js?v=projeto-perto1';
 const ROOT = new URL('../', import.meta.url);
 const $ = (s, p = document) => p.querySelector(s);
 const $$ = (s, p = document) => [...p.querySelectorAll(s)];
@@ -38,8 +39,7 @@ const loadSaved = () => {try {return JSON.parse(localStorage.getItem('furnas-fil
 const saved = loadSaved();
 const state = {layer: params.get('camada') || saved.layer || 'populacao_2022_pessoas', city: params.get('municipio') || saved.city || 'todos', age: saved.age || '0 a 4 anos', opacity: saved.opacity ?? 72, basemap: 'limpo', perimetro: Object.hasOwn(PERIMETROS,params.get('perimetro')||'')?params.get('perimetro'):''};
 const page = document.body.dataset.page;
-const CITY_COLORS = {'1505536':'#007d7d', '1504208':'#bd7959'};
-const CITY_DASHES = {'1505536':null, '1504208':'6 4'};
+const CITY_COLORS=Object.fromEntries(Object.entries(MUNICIPAL_STYLES).map(([code,style])=>[code,style.color]));
 const townCodes = () => ['1505536','1504208'].filter(code => catalog.municipios[code]);
 const townName = code => catalog.municipios[code] || code;
 let baseMetadata;
@@ -140,10 +140,11 @@ function updateLayerList(forceFirst) {
 }
 
 class TerritoryMap {
-  constructor(element, fixedCity=null) {
+  constructor(element, fixedCity=null, areas) {
     this.element=element; this.fixedCity=fixedCity;
+    this.projectBounds=limitesProjeto(areas);
     const canvas=$('.leaflet-map',element);
-    this.map=L.map(canvas,{zoomControl:false,scrollWheelZoom:false,minZoom:5,maxZoom:17});
+    this.map=L.map(canvas,{zoomControl:false,scrollWheelZoom:false,minZoom:5,maxZoom:17,zoomSnap:.25});
     this.map.attributionControl.setPrefix(false);
     this.map.createPane('naturalBase').style.zIndex=210;
     this.map.getPane('naturalBase').style.pointerEvents='none';
@@ -152,13 +153,14 @@ class TerritoryMap {
     this.map.getPane('outlineCasing').style.pointerEvents='none';
     this.map.createPane('municipalOutlines').style.zIndex=430;
     this.map.getPane('municipalOutlines').style.pointerEvents='none';
-    L.control.zoom({position:'topright'}).addTo(this.map);
+    L.control.zoom({position:'topleft'}).addTo(this.map);
+    if(!fixedCity)this.locator=adicionarLocalizador($('.map-canvas',element),geo,areas);
     const legend=$('.map-legend',element);
     legend.setAttribute('aria-label','Cores dos limites municipais');
-    legend.innerHTML=townCodes().map(code=>`<div class="municipality-key"><i style="--municipality-color:${CITY_COLORS[code]};${CITY_DASHES[code]?'border-top-style:dashed':''}"></i><span>${esc(townName(code))}</span></div>`).join('');
+    legend.innerHTML=townCodes().map(code=>`<div class="municipality-key"><i style="--municipality-color:${CITY_COLORS[code]}"></i><span>${esc(townName(code))}</span></div>`).join('');
     $('.map-note',element)?.remove();
     this.setBasemap();
-    adicionarAreasFurnas(this.map,legend,url('data/areas_furnas.geojson'),{onSelect:id=>{state.perimetro=id;}}).then(areas=>{this.areasFurnas=areas;if(state.perimetro)areas.focus(state.perimetro);}).catch(error=>{console.warn('Áreas Furnas:',error);toast('As demarcações das ADAs não carregaram. Confira o arquivo de áreas Furnas.');});
+    adicionarAreasFurnas(this.map,legend,url('data/areas_furnas.geojson'),{onSelect:id=>{state.perimetro=id;}}).then(areas=>{this.areasFurnas=areas;if(state.perimetro)areas.focus(state.perimetro);else this.fit();}).catch(error=>{console.warn('Áreas Furnas:',error);toast('As demarcações das ADAs não carregaram. Confira o arquivo de áreas Furnas.');});
     this.overlays=[];this.drawn=false;
     $('[data-recenter]',element)?.addEventListener('click',()=>this.fit());
     $('[data-fullscreen]',element)?.addEventListener('click',async()=>{try{await $('.map-canvas',element).requestFullscreen();this.map.invalidateSize();}catch{toast('Use o botão de tela cheia do seu navegador.');}});
@@ -183,7 +185,11 @@ class TerritoryMap {
       this.base.on('tileerror',()=>{if(++errors===4)toast('Água e floresta do fundo estão temporariamente indisponíveis.');});
     } catch(error) {console.warn(error);toast('O fundo de referência não carregou. Os limites e os dados continuam disponíveis.');}
   }
-  fit() {if(this.polygons?.getBounds().isValid())this.map.fitBounds(this.polygons.getBounds(),{padding:[30,32],maxZoom:11});}
+  fit() {
+    if(!this.projectBounds)return;
+    const size=node=>node?.getBoundingClientRect()||{},options=opcoesEnquadramento(this.map.getSize().x,size(this.locator),size($('.map-legend',this.element)));
+    this.map.fitBounds(this.projectBounds,options);
+  }
   setOpacity(opacity) {
     if(this.polygons)this.polygons.eachLayer(l=>l.setStyle({fillOpacity:current.tipo.startsWith('raster') || !numeric(valueFor(current,l.feature.properties.codigo_municipio)) ? 0 : opacity}));
     this.overlays.forEach(l=>l.setOpacity(opacity));
@@ -218,7 +224,7 @@ class TerritoryMap {
       });
     }
     this.casing=L.geoJSON({type:'FeatureCollection',features},{pane:'outlineCasing',interactive:false,style:{color:'#ffffff',weight:5.3,opacity:.88,fill:false}}).addTo(this.map);
-    this.outlines=L.geoJSON({type:'FeatureCollection',features},{pane:'municipalOutlines',interactive:false,style:feature=>({color:CITY_COLORS[feature.properties.codigo_municipio],dashArray:CITY_DASHES[feature.properties.codigo_municipio],weight:2.5,opacity:1,fill:false})}).addTo(this.map);
+    this.outlines=L.geoJSON({type:'FeatureCollection',features},{pane:'municipalOutlines',interactive:false,style:feature=>({color:CITY_COLORS[feature.properties.codigo_municipio],dashArray:null,weight:2.5,opacity:1,fill:false})}).addTo(this.map);
     $('.map-layer-name',this.element).textContent=this.fixedCity?townName(this.fixedCity):layer.nome;
     $('.leaflet-map',this.element).setAttribute('aria-label','Mapa interativo · '+layer.nome+(this.fixedCity?' · '+townName(this.fixedCity):''));
     if(!this.drawn||fit){this.fit();this.drawn=true;}
@@ -377,7 +383,7 @@ async function init() {
   renderKPIs();
   if(page==='dados'){setupDataPage();return;}
   if(!window.L)throw new Error('A biblioteca de mapas não foi carregada. Verifique os arquivos em assets/vendor.');
-  maps=$$('[data-map]').map(node=>new TerritoryMap(node,node.dataset.city||null));
+  maps=$$('[data-map]').map(node=>new TerritoryMap(node,node.dataset.city||null,areas));
   setupControls();
   window.addEventListener('furnas-selecionar-camada',event=>{
     if(page!=='territorio')return;
