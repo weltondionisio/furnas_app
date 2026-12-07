@@ -1,0 +1,54 @@
+﻿FURNAS — DEMARCAÇÃO DAS DUAS ADAs
+
+INSTALAÇÃO
+Extraia o ZIP dentro desta pasta, preservando as subpastas e aceitando substituir
+os arquivos existentes:
+C:\Users\Welton Dionisio\Desktop\Base de Dados\Projeto Furnas\furnas_app
+
+Envie os arquivos novos e alterados ao GitHub e aguarde o deploy na Vercel.
+Recarregue a aplicação com Ctrl+F5. No uso local, reinicie npm run dev.
+Os perímetros já estão convertidos: esta atualização não exige executar Python.
+
+COMO USAR
+- Roxo contínuo: ADA da pesquisa mineral.
+- Ocre tracejado: ADA proposta para LP — EIA/RIMA, a ser protocolada conforme
+  informação da equipe.
+- As duas áreas ficam demarcadas nos mapas, acima das variáveis selecionadas.
+- A legenda existente no canto inferior direito passa a incluir os dois
+  perímetros, junto dos limites municipais. Não há rótulos fixos dentro das áreas.
+- Clique no nome de uma ADA na legenda para aproximar e enquadrar seu limite.
+- Os contornos das ADAs continuam visíveis ao mudar variável e opacidade.
+
+LP E ESCOPO
+LP significa Licença Prévia, referente à fase de planejamento do empreendimento,
+à localização/concepção e à viabilidade ambiental. O perímetro proposto para o
+EIA/RIMA foi identificado como proposta; a demarcação não afirma licença concedida.
+A referência consultada para a definição de LP é o Ibama:
+https://www.gov.br/ibama/pt-br/acesso-a-informacao/perguntas-frequentes/licenciamento-ambiental
+
+As áreas são referências cartográficas. As estatísticas e os valores das variáveis
+continuam referidos aos municípios; não foram recalculados dentro de cada ADA.
+Os dados FINBRA/SICONFI e os grupos Bioclimáticos, Socioeconômicos e Demográficos
+seguem a atualização anterior.
+
+ORIGEM
+ADA Pesquisa_3.822,9095ha.kmz — nome original do polígono no KML: ADA LOPM.
+EIA_Furnas_ADA_17-11-2026.kmz — ADA — Área Diretamente Afetada.
+
+Os dois KMZ foram lidos localmente. Os contornos foram convertidos em GeoJSON
+WGS84, preservando todas as 89 coordenadas de longitude/latitude, sem recorte,
+deslocamento, união dos perímetros ou simplificação da geometria de origem.
+O GeoJSON registra os arquivos de origem e seus hashes SHA-256.
+
+ARQUIVOS
+site/assets/app.js — integração das demarcações em todos os mapas.
+site/assets/areas-furnas.js — estilos, carregamento e enquadramento das ADAs.
+site/assets/style.css — legenda com as duas ADAs.
+site/data/areas_furnas.geojson — os dois perímetros prontos para a aplicação.
+site/*.html — atualização do cache dos arquivos e notas de procedência.
+scripts/importar_adas.py — conversor reproduzível dos dois KMZ.
+tests/adas.test.js — verificações das geometrias e da interação com a legenda.
+
+Validação: geometrias válidas e coordenadas idênticas aos KMZ; 45 testes
+aprovados e build concluído. O pacote contém a atualização dos mapas sobre a
+versão do aplicativo que já inclui FINBRA/SICONFI.

@@ -1,6 +1,7 @@
 import {camadaVisivel, statusCamada} from './disponibilidade.js?v=20261205-mapa3';
 import {assistenteFurnas} from './assistente.js?v=20261206-finbra1';
 import {integrarCatalogo} from './dimensoes.js';
+import {adicionarAreasFurnas} from './areas-furnas.js';
 const ROOT = new URL('../', import.meta.url);
 const $ = (s, p = document) => p.querySelector(s);
 const $$ = (s, p = document) => [...p.querySelectorAll(s)];
@@ -156,6 +157,7 @@ class TerritoryMap {
     legend.innerHTML=townCodes().map(code=>`<div class="municipality-key"><i style="--municipality-color:${CITY_COLORS[code]};${CITY_DASHES[code]?'border-top-style:dashed':''}"></i><span>${esc(townName(code))}</span></div>`).join('');
     $('.map-note',element)?.remove();
     this.setBasemap();
+    adicionarAreasFurnas(this.map,legend,url('data/areas_furnas.geojson')).then(areas=>{this.areasFurnas=areas;}).catch(error=>{console.warn('Áreas Furnas:',error);toast('As demarcações das ADAs não carregaram. Confira o arquivo de áreas Furnas.');});
     this.overlays=[];this.drawn=false;
     $('[data-recenter]',element)?.addEventListener('click',()=>this.fit());
     $('[data-fullscreen]',element)?.addEventListener('click',async()=>{try{await $('.map-canvas',element).requestFullscreen();this.map.invalidateSize();}catch{toast('Use o botão de tela cheia do seu navegador.');}});

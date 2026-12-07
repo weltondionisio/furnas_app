@@ -11,3 +11,4 @@ dados_brutos/vetores/*
 .env
 .env.*
 !.env.example
+env.download
