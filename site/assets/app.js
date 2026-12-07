@@ -1,6 +1,6 @@
 import {camadaVisivel, statusCamada} from './disponibilidade.js?v=20261205-mapa3';
 import {assistenteFurnas} from './assistente.js?v=prosa-objetiva4';
-import {integrarCatalogo} from './dimensoes.js';
+import {integrarCatalogo} from './dimensoes.js?v=worldclim19702000';
 import {PERIMETROS} from './perimetros.js?v=prosa-objetiva4';
 import {adicionarAreasFurnas} from './areas-furnas.js?v=20261207-adas-stats1';
 const ROOT = new URL('../', import.meta.url);
@@ -236,9 +236,10 @@ function render(fit=false) {
   persist();
   if($('#faixa-field'))$('#faixa-field').hidden=current.tipo!=='faixa_etaria';
   if($('#fonte-atual'))$('#fonte-atual').textContent=current.fonte;
-  if($('#periodo-atual'))$('#periodo-atual').textContent=current.periodo;
+  if($('#periodo-atual'))$('#periodo-atual').textContent=(current.fonte==='WorldClim'?'Série histórica: ':'')+current.periodo;
   if($('#layer-description')){
     const missing=townCodes().every(c=>statusFor(current,c)!=='disponivel');
+    $('#layer-description').hidden=current.fonte==='WorldClim'&&!current.observacao;
     $('#layer-description').innerHTML=esc(current.observacao||captionFor(current))+(missing?' <a href="./dados.html#guia">Ver disponibilidade e integração.</a>':'');
   }
   if($('#opacidade-valor'))$('#opacidade-valor').textContent=state.opacity+'%';

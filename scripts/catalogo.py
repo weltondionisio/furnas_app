@@ -99,9 +99,9 @@ def camadas_raster():
     for numero, nome, unidade in BIOCLIM:
         camadas.append({
             "id": f"bio_{numero:02d}", "nome": f"BIO{numero} · {nome}",
-            "familia": "climatica", "tema": "clima", "periodo": "Período a confirmar",
+            "familia": "climatica", "tema": "clima", "periodo": "1970–2000",
             "fonte": "WorldClim", "tipo": "raster_continuo", "unidade": unidade,
-            "observacao": "Climatologia. O nome do arquivo não informa a versão, o período ou eventuais fatores de escala; confirmar na configuração da importação.",
+            "observacao": "",
             "territorios": {}, "status": "aguardando_integracao",
             "fonte_url": "https://www.worldclim.org/data/bioclim.html",
         })

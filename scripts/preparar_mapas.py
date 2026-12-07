@@ -162,7 +162,7 @@ def preparar(config_path=None, apenas=None):
             arquivo=ROOT/'dados_brutos/worldclim'/f"Bio_{int(camada['id'][-2:]):02d}_recorte.tif"
             if not arquivo.exists():continue
             entradas={c:arquivo for c in MUNICIPIOS}
-            camada['periodo']=cfgclima.get('periodo') or 'Período a confirmar'
+            camada['periodo']=cfgclima.get('periodo') or '1970–2000'
             camada['versao_fonte']=cfgclima.get('versao','Não informada')
             camada['unidade']=cfgclima.get('unidades_personalizadas',{}).get(camada['id'],camada['unidade'])
         fator=float(cfgclima.get('fatores_adicionais',{}).get(camada['id'],1)) if camada['id'].startswith('bio_') else 1

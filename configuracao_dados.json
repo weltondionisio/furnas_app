@@ -1,7 +1,7 @@
 {
   "max_lado_imagem": 1800,
   "worldclim": {
-    "periodo": "Período a confirmar",
+    "periodo": "1970–2000",
     "versao": "Não informada nos nomes dos arquivos",
     "fatores_adicionais": {},
     "unidades_personalizadas": {}

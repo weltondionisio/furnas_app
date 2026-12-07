@@ -19,7 +19,9 @@ export function integrarCatalogo(catalogo,fiscal={}){
   const familia=familiaDaCamada(layer);
   const tema=/^populacao_(cor_raca|religiao)_/.test(layer.id)?'demografia_diversidade':layer.id.startsWith('composicao_domiciliar_')?'demografia_domicilios':layer.tema;
   const info=themes[tema]||{nome:tema};themes[tema]={...info,familia};
-  return {...layer,familia,tema};
+  // Atualiza os metadados confirmados sem alterar o catálogo assinado dos rasters.
+  const clima=layer.fonte==='WorldClim'?{periodo:!layer.periodo||/confirmar/i.test(layer.periodo)?'1970–2000':layer.periodo,observacao:layer.observacao?.startsWith('Climatologia. O nome do arquivo não informa')?'':layer.observacao}:{};
+  return {...layer,...clima,familia,tema};
  });
  return {...catalogo,temas:themes,camadas:layers,...(fiscal.metadados?{dados_fiscais:fiscal.metadados}:{})};
 }
