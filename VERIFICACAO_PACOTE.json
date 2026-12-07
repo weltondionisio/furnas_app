@@ -1,0 +1,33 @@
+{
+  "arquivo": "Furnas_Assistente_ADAs.zip",
+  "atualizacao": "Consultas por ADA da pesquisa mineral e da LP proposta (EIA/RIMA)",
+  "testes": {
+    "node": 58,
+    "python": 9,
+    "build": "ok"
+  },
+  "estatisticas_reais": "Geradas no computador do usuário pelo notebook incluído. Não estão pré-calculadas neste pacote.",
+  "arquivos": {
+    "api/assistente.js": "742040839bfa3ea89917349ba95679d27ab6dbf0391e8df0b2063bc4cd961da2",
+    "server/assistente-core.js": "a2392f30315fd2c0c903cde231ff5d2e75261449774c5fa8e2809ee926934e62",
+    "server/assistente-perimetros.js": "e77603ff6b1691f10963e88910446175ece28aead0e8fd18c89ed54b8228a2d0",
+    "site/assets/app.js": "35b67e3cbc5c6e67d46de9c04f24e4797200ebb2d1373b30927193d0e475502b",
+    "site/assets/assistente.js": "6efbf22134f8c23c7764875c435e3ef3f8fe845e6b6a567ba167067bfaa36b68",
+    "site/assets/areas-furnas.js": "ce454eef8e87060a58d8a9e69b3359f006771d991a4adb5a7c0e2b5a6e5f0250",
+    "site/assets/perimetros.js": "6e085425606fc9b4b957f3f373c4300f441cb5f76f2fdd15ef0043c1f5272365",
+    "site/assets/style.css": "70b7b4415a9997bba4ce5c00de2300a60a0ed56844f8c8e0677e0b11cfe87072",
+    "site/data/areas_furnas.geojson": "6a727870806723941b52b536b639dfae9f4edb2ab26b2d125b564bc3251c8b08",
+    "site/index.html": "505a2dd3c9c5c88b38ab1e2d8e6a5c02ede65bcc8e07c9c8a7eb454aa78cfc6a",
+    "site/comparacao.html": "a5932a82210ac6180aa0fd4dfc1ac9687ba9b60efb98aa04dbd26cbc5cdb658e",
+    "site/indicadores.html": "c7e8daf36edce129cf3ef36c7c15ccd3f0e2bf23ccf37d37a539584c444a858e",
+    "site/dados.html": "1a1bb44745581ed4d4e3cfe54530c1b380923a05994f63cf4ea1cc28a37431a7",
+    "vercel.json": "0af9b7d157dbf44e131a9e34b3de89c5d7eb36e519ff8f293e4a0dec51fc284d",
+    "scripts/preparar_perimetros.py": "1c019bf58e7276eb818d8698127298e9033e6948b0aee1dea4f1c22195685517",
+    "Preparar_Estatisticas_ADAs.ipynb": "05479287ec00a7020bbf8cb7c9bf5c1b05c7d3549150e7b6498db40a1af33583",
+    "ATUALIZACAO_ASSISTENTE_ADAS.md": "8ed5d91ac0a787476333fde2fec24c0d8e17d8079527e5e8ae420b1870bc07f9",
+    "tests/perimetros.test.js": "e4c7da00a69b771af21209ed48cc8e3fbc22c4f0a4d8bbe73f6f618d79a12f58",
+    "tests/test_preparar_perimetros.py": "178337dba93ba8e2d31f7036b492ca7c521b9c95ede00b2543b3bb1bcf2a334e",
+    "tests/adas.test.js": "a056f18437052faf0e99312a8e6d2974f82e88f5b017f799d741af646d158782",
+    "tests/finbra.test.js": "ba3d5b11d532d12536fd99a6a6452cdf1a5dc5f6ccf1828e53021ac297f1f05a"
+  }
+}

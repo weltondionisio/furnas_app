@@ -25,7 +25,7 @@ test('geometrias inválidas, anéis abertos, IDs duplicados e coordenadas fora d
  bad=copy();bad.features[0].geometry.coordinates[0][0][1]=200;assert.throws(()=>validarAreas(bad));
 });
 class Element{
- constructor(doc,tag){this.ownerDocument=doc;this.tag=tag;this.children=[];this.attributes={};this.listeners={};this.style={setProperty(name,value){this[name]=value;}};}
+ constructor(doc,tag){this.ownerDocument=doc;this.tag=tag;this.children=[];this.attributes={};this.dataset={};this.listeners={};this.style={setProperty(name,value){this[name]=value;}};}
  setAttribute(name,value){this.attributes[name]=value;}
  append(...items){this.children.push(...items);}
  addEventListener(event,fn){this.listeners[event]=fn;}
@@ -58,4 +58,11 @@ test('mapas da comparação compartilham uma leitura do arquivo, com camadas ind
 test('erro no arquivo pode ser recuperado em uma nova leitura',async()=>{
  await assert.rejects(carregarAreas('test:recuperacao',async()=>new Response('',{status:404})));
  assert.equal(await carregarAreas('test:recuperacao',async()=>Response.json(data)).then(d=>d.features.length),2);
+});
+test('a legenda informa a ADA selecionada ao assistente e mantém uma única seleção por mapa',async()=>{
+ const s=scene(),selected=[],controller=await adicionarAreasFurnas(s.map,s.legend,'test:contexto-ada',{leaflet:s.leaflet,fetchImpl:async()=>Response.json(data),onSelect:id=>selected.push(id)});
+ controller.focus('ada_pesquisa_mineral');controller.focus('ada_lp_eia_rima');
+ assert.deepEqual(selected,['ada_pesquisa_mineral','ada_lp_eia_rima']);
+ assert.deepEqual(controller.keys.children.map(button=>button.attributes['aria-pressed']),['false','true']);
+ assert.equal(s.map.layers.length,2);
 });

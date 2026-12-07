@@ -31,7 +31,7 @@ test('filtros incluem FINBRA sem perder nenhuma camada original utilizável',()=
  for(const layer of previous.layers){assert(updated.byId.has(layer.id));assert.deepEqual(updated.byId.get(layer.id).territorios,layer.territorios);}
 });
 test('catálogo do navegador e API têm a mesma assinatura, com dados fiscais incluídos',async()=>{
- const backend=await loadCatalog(),frontend=dataVersion(integrarCatalogo(original,fiscal),censo,config,extra);
+ const backend=await loadCatalog(),frontend=dataVersion(integrarCatalogo(original,fiscal),censo,config,extra,backend.perimetros);
  assert.equal(backend.versao,frontend);assert(backend.byId.has('finbra_total_receitas_receita_bruta_brl'));
  assert.notEqual(backend.versao,dataVersion(integrarCatalogo(original),censo,config,extra));
 });

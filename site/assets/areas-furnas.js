@@ -1,7 +1,7 @@
 // Demarcações independentes da variável e do município selecionados no mapa.
 export const AREA_STYLES=Object.freeze({
- ada_pesquisa_mineral:{rotulo:'ADA · Pesquisa mineral',color:'#7545A0',dashArray:null,hint:'Enquadrar a área da pesquisa mineral.'},
- ada_lp_eia_rima:{rotulo:'ADA · LP proposta (EIA/RIMA)',color:'#A96E00',dashArray:'9 5',hint:'Enquadrar a área proposta para a Licença Prévia, a ser protocolada. Não indica licença concedida.'}
+ ada_pesquisa_mineral:{rotulo:'ADA · Pesquisa mineral',color:'#7545A0',dashArray:null,hint:'Enquadrar a área da pesquisa mineral e selecioná-la para consultas como “nesta ADA”.'},
+ ada_lp_eia_rima:{rotulo:'ADA · LP proposta (EIA/RIMA)',color:'#A96E00',dashArray:'9 5',hint:'Enquadrar e selecionar a área proposta para a Licença Prévia, a ser protocolada. Não indica licença concedida.'}
 });
 const requests=new Map();
 export function validarAreas(data){
@@ -34,7 +34,7 @@ export function carregarAreas(sourceUrl,fetchImpl=globalThis.fetch){
  }
  return requests.get(key);
 }
-export async function adicionarAreasFurnas(map,legend,sourceUrl,{leaflet=globalThis.L,fetchImpl=globalThis.fetch}={}){
+export async function adicionarAreasFurnas(map,legend,sourceUrl,{leaflet=globalThis.L,fetchImpl=globalThis.fetch,onSelect=()=>{}}={}){
  const data=await carregarAreas(sourceUrl,fetchImpl);
  for(const [name,z] of [['furnasAreaCasing',440],['furnasAreas',450]]){
   const pane=map.getPane(name)||map.createPane(name);pane.style.zIndex=z;pane.style.pointerEvents='none';
@@ -45,11 +45,15 @@ export async function adicionarAreasFurnas(map,legend,sourceUrl,{leaflet=globalT
  legend.setAttribute('aria-label','Cores dos limites municipais e das áreas Furnas');
  const focus=id=>{
   const area=outlines.getLayers().find(layer=>layer.feature.properties.id===id),bounds=area?.getBounds();
-  if(bounds?.isValid())map.fitBounds(bounds,{padding:[28,28],maxZoom:14});
+  if(bounds?.isValid()){
+   map.fitBounds(bounds,{padding:[28,28],maxZoom:14});
+   for(const button of keys.children)button.setAttribute('aria-pressed',String(button.dataset.perimetro===id));
+   onSelect(id);
+  }
  };
  for(const id of Object.keys(AREA_STYLES)){
   const style=AREA_STYLES[id],button=doc.createElement('button'),swatch=doc.createElement('i'),label=doc.createElement('span');
-  button.type='button';button.className='project-area-key';button.title=style.hint;button.setAttribute('aria-label',style.hint);
+  button.type='button';button.className='project-area-key';button.title=style.hint;button.setAttribute('aria-label',style.hint);button.dataset.perimetro=id;button.setAttribute('aria-pressed','false');
   swatch.setAttribute('aria-hidden','true');swatch.style.setProperty('--project-area-color',style.color);swatch.style.setProperty('--project-area-line',style.dashArray?'dashed':'solid');
   label.textContent=style.rotulo;button.append(swatch,label);
   button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();focus(id);});keys.append(button);

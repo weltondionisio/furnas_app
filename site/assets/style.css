@@ -42,5 +42,6 @@
 .project-area-key+.project-area-key{margin-top:4px}
 .project-area-key i{display:block;flex:none;width:23px;border-top:3px var(--project-area-line,solid) var(--project-area-color)}
 .project-area-key:hover span{text-decoration:underline}
+.project-area-key[aria-pressed="true"] span{font-weight:800}
 .project-area-key:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:2px}
 @media(max-width:520px){.project-area-key{font-size:.8125rem}.project-area-key i{width:19px}}

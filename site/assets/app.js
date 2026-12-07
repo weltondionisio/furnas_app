@@ -1,7 +1,8 @@
 import {camadaVisivel, statusCamada} from './disponibilidade.js?v=20261205-mapa3';
-import {assistenteFurnas} from './assistente.js?v=20261206-finbra1';
+import {assistenteFurnas} from './assistente.js?v=20261207-adas-stats1';
 import {integrarCatalogo} from './dimensoes.js';
-import {adicionarAreasFurnas} from './areas-furnas.js';
+import {PERIMETROS} from './perimetros.js';
+import {adicionarAreasFurnas} from './areas-furnas.js?v=20261207-adas-stats1';
 const ROOT = new URL('../', import.meta.url);
 const $ = (s, p = document) => p.querySelector(s);
 const $$ = (s, p = document) => [...p.querySelectorAll(s)];
@@ -35,7 +36,7 @@ let maps = [];
 const params = new URLSearchParams(location.search);
 const loadSaved = () => {try {return JSON.parse(localStorage.getItem('furnas-filtros') || '{}');} catch {return {};}};
 const saved = loadSaved();
-const state = {layer: params.get('camada') || saved.layer || 'populacao_2022_pessoas', city: params.get('municipio') || saved.city || 'todos', age: saved.age || '0 a 4 anos', opacity: saved.opacity ?? 72, basemap: 'limpo'};
+const state = {layer: params.get('camada') || saved.layer || 'populacao_2022_pessoas', city: params.get('municipio') || saved.city || 'todos', age: saved.age || '0 a 4 anos', opacity: saved.opacity ?? 72, basemap: 'limpo', perimetro: Object.hasOwn(PERIMETROS,params.get('perimetro')||'')?params.get('perimetro'):''};
 const page = document.body.dataset.page;
 const CITY_COLORS = {'1505536':'#007d7d', '1504208':'#bd7959'};
 const CITY_DASHES = {'1505536':null, '1504208':'6 4'};
@@ -157,7 +158,7 @@ class TerritoryMap {
     legend.innerHTML=townCodes().map(code=>`<div class="municipality-key"><i style="--municipality-color:${CITY_COLORS[code]};${CITY_DASHES[code]?'border-top-style:dashed':''}"></i><span>${esc(townName(code))}</span></div>`).join('');
     $('.map-note',element)?.remove();
     this.setBasemap();
-    adicionarAreasFurnas(this.map,legend,url('data/areas_furnas.geojson')).then(areas=>{this.areasFurnas=areas;}).catch(error=>{console.warn('Áreas Furnas:',error);toast('As demarcações das ADAs não carregaram. Confira o arquivo de áreas Furnas.');});
+    adicionarAreasFurnas(this.map,legend,url('data/areas_furnas.geojson'),{onSelect:id=>{state.perimetro=id;}}).then(areas=>{this.areasFurnas=areas;if(state.perimetro)areas.focus(state.perimetro);}).catch(error=>{console.warn('Áreas Furnas:',error);toast('As demarcações das ADAs não carregaram. Confira o arquivo de áreas Furnas.');});
     this.overlays=[];this.drawn=false;
     $('[data-recenter]',element)?.addEventListener('click',()=>this.fit());
     $('[data-fullscreen]',element)?.addEventListener('click',async()=>{try{await $('.map-canvas',element).requestFullscreen();this.map.invalidateSize();}catch{toast('Use o botão de tela cheia do seu navegador.');}});
@@ -362,25 +363,28 @@ function setupDataPage() {
 }
 
 async function init() {
-  const responses=await Promise.all(['catalogo.json','censo.json','municipios.geojson','configuracao_app.json','assistente_extra.json','finbra.json'].map(async file=>{const r=await fetch(url('data/'+file),{cache:'no-store'});if(file==='finbra.json'&&r.status===404)return {};if(!r.ok)throw new Error(`Falha ao carregar ${file} (${r.status})`);return r.json();}));
-  let extras,fiscal;
-  [catalog,censo,geo,configApp,extras,fiscal]=responses;
+  const responses=await Promise.all(['catalogo.json','censo.json','municipios.geojson','configuracao_app.json','assistente_extra.json','finbra.json','areas_furnas.geojson','estatisticas_adas.json'].map(async file=>{const r=await fetch(url('data/'+file),{cache:'no-store'});if(['finbra.json','estatisticas_adas.json'].includes(file)&&r.status===404)return {};if(!r.ok)throw new Error(`Falha ao carregar ${file} (${r.status})`);return r.json();}));
+  let extras,fiscal,areas,estatisticas;
+  [catalog,censo,geo,configApp,extras,fiscal,areas,estatisticas]=responses;
   catalog=integrarCatalogo(catalog,fiscal);
   if(geo.features.some(f=>!catalog.municipios[f.properties.codigo_municipio]))throw new Error('Limite geográfico sem código IBGE correspondente aos municípios do catálogo.');
   const before=catalog.camadas.length;
   const originalCatalog=catalog;
   catalog={...catalog,camadas:catalog.camadas.filter(layer=>camadaVisivel(layer,townCodes(),censo,configApp.camadas_excluidas))};
   console.info(`${catalog.camadas.length} variáveis disponíveis; ${before-catalog.camadas.length} retiradas por configuração ou disponibilidade.`);
-  document.body.append(assistenteFurnas(originalCatalog,censo,configApp,extras,()=>({camada:current?.id||state.layer,municipio:state.city,faixa_etaria:state.age,pagina:page})));
+  document.body.append(assistenteFurnas(originalCatalog,censo,configApp,extras,()=>({camada:current?.id||state.layer,municipio:state.city,faixa_etaria:state.age,pagina:page,perimetro:state.perimetro}),{areas,estatisticas}));
   renderKPIs();
   if(page==='dados'){setupDataPage();return;}
   if(!window.L)throw new Error('A biblioteca de mapas não foi carregada. Verifique os arquivos em assets/vendor.');
   maps=$$('[data-map]').map(node=>new TerritoryMap(node,node.dataset.city||null));
   setupControls();
   window.addEventListener('furnas-selecionar-camada',event=>{
-    const layer=catalog.camadas.find(l=>l.id===event.detail?.id);if(!layer||page!=='territorio')return;
+    if(page!=='territorio')return;
+    const perimetro=event.detail?.perimetro,layer=catalog.camadas.find(l=>l.id===event.detail?.id);
+    if(!layer){if(Object.hasOwn(PERIMETROS,perimetro||''))maps.forEach(map=>map.areasFurnas?.focus(perimetro));return;}
     state.layer=layer.id;state.city=catalog.municipios[event.detail.municipio]?event.detail.municipio:'todos';
     $('#familia').value=layer.familia;fillThemes(layer.tema);$('#municipio').value=state.city;updateLayerList(false);render(true);
+    if(Object.hasOwn(PERIMETROS,perimetro||''))maps.forEach(map=>map.areasFurnas?.focus(perimetro));
   });
   if(page==='indicadores'){
     growthChart();heatChart();pyramidChart();$('#pyramid-city').addEventListener('change',pyramidChart);

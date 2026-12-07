@@ -3,19 +3,26 @@ import {resolve} from 'node:path';
 import {existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {createCatalog,overviewPlan,modelRequest,validatePlan,buildFacts,writerEvidence,writerRequest,validateNarrative,recoverOverviewNarrative,fallbackNarrative} from '../server/assistente-core.js';
+import {PERIMETROS,perimeterPlan} from '../site/assets/perimetros.js';
+import {validarAreas} from '../site/assets/areas-furnas.js';
 
 const root=existsSync(resolve(process.cwd(),'site/data/catalogo.json'))?process.cwd():resolve(import.meta.dirname,'..');
 // Mesmo modelo declarado em api/assistente.js e .env.example do Regenera (branch main).
 // Fixo aqui para evitar que uma GEMINI_MODEL antiga do Windows altere o modelo.
 const GEMINI_MODEL_REGENERA='gemini-3.5-flash-lite';
 export async function loadCatalog(dataDir=resolve(root,'site/data')){
- const [raw,censo,config,extraRaw,fiscalRaw]=await Promise.all([
+ const [raw,censo,config,extraRaw,fiscalRaw,areasRaw,statsRaw]=await Promise.all([
   readFile(resolve(dataDir,'catalogo.json'),'utf8'),readFile(resolve(dataDir,'censo.json'),'utf8'),readFile(resolve(dataDir,'configuracao_app.json'),'utf8'),
   readFile(resolve(dataDir,'assistente_extra.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;}),
-  readFile(resolve(dataDir,'finbra.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;})
+  readFile(resolve(dataDir,'finbra.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;}),
+  readFile(resolve(dataDir,'areas_furnas.geojson'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;}),
+  readFile(resolve(dataDir,'estatisticas_adas.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;})
  ]);
  const extra=JSON.parse(extraRaw),valid=extra.catalogo_sha256===createHash('sha256').update(raw).digest('hex');
- return createCatalog(JSON.parse(raw),JSON.parse(censo),JSON.parse(config),extra,valid,JSON.parse(fiscalRaw));
+ const areas=JSON.parse(areasRaw),estatisticas=JSON.parse(statsRaw);
+ if(areas.type)validarAreas(areas);
+ const perimetrosValidos=areas.type==='FeatureCollection'&&estatisticas.versao===1&&estatisticas.catalogo_sha256===createHash('sha256').update(raw).digest('hex')&&estatisticas.areas_sha256===createHash('sha256').update(areasRaw).digest('hex');
+ return createCatalog(JSON.parse(raw),JSON.parse(censo),JSON.parse(config),extra,valid,JSON.parse(fiscalRaw),{areas,estatisticas},perimetrosValidos);
 }
 class RequestError extends Error{constructor(status,message){super(message);this.status=status;}}
 async function readBody(req){
@@ -30,8 +37,9 @@ async function readBody(req){
  if(!Array.isArray(history)||history.length>6||history.some(item=>!item||typeof item!=='object'||!['user','assistant'].includes(item.role)||typeof item.content!=='string'||item.content.length>3000||Object.keys(item).some(k=>!['role','content'].includes(k))))throw new RequestError(400,'Histórico inválido.');
  if(typeof body.versao!=='string'||!/^[a-f0-9]{64}$/.test(body.versao))throw new RequestError(400,'Recarregue a página antes de consultar os dados.');
  const context=body.contexto??{};
- if(!context||typeof context!=='object'||Array.isArray(context)||Object.keys(context).some(k=>!['camada','municipio','faixa_etaria','pagina'].includes(k))||Object.values(context).some(v=>typeof v!=='string'||v.length>180))throw new RequestError(400,'Contexto de seleção inválido.');
+ if(!context||typeof context!=='object'||Array.isArray(context)||Object.keys(context).some(k=>!['camada','municipio','faixa_etaria','pagina','perimetro'].includes(k))||Object.values(context).some(v=>typeof v!=='string'||v.length>180))throw new RequestError(400,'Contexto de seleção inválido.');
  if(context.municipio&&!['todos','1505536','1504208'].includes(context.municipio))throw new RequestError(400,'Município inválido.');
+ if(context.perimetro&&!Object.hasOwn(PERIMETROS,context.perimetro))throw new RequestError(400,'Perímetro inválido.');
  return {question:body.pergunta.trim(),history,version:body.versao,context};
 }
 export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch,env=process.env}={}){
@@ -78,7 +86,7 @@ export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch
     const text=candidate.content?.parts?.filter(p=>typeof p.text==='string'&&!p.thought).map(p=>p.text).join('')||'';
     return JSON.parse(text);
    }
-   const plan=validatePlan(overviewPlan(question)||await generate(modelRequest(question,history,catalog,context)),catalog);
+   const plan=validatePlan(perimeterPlan(question,history,context)||overviewPlan(question)||await generate(modelRequest(question,history,catalog,context)),catalog);
    const facts=buildFacts(plan,question,history,catalog,context);
    let answer=fallbackNarrative(facts),mode=facts.length?'dados_validados':'sem_dados';
    if(facts.length&&answer.length<40000){
