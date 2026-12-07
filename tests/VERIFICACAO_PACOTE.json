@@ -1,0 +1,31 @@
+{
+  "atualizacao": "Respostas em parágrafos; dimensões em negrito dentro das frases",
+  "redacao": "prosa-inline-20261207-3",
+  "testes_node": 71,
+  "build": "ok",
+  "verificacao_http": "quatro páginas, nove módulos e versão da API",
+  "arquivos": {
+    "api/assistente.js": "2e8a752fb050466842ece2fc201697384f015011dc06a5fdc57b4e5d1143f855",
+    "server/assistente-core.js": "20b572f55b727520dd09892e46f196ab51f1d7ddf2274b8d3357bb30c57e01d8",
+    "server/assistente-perimetros.js": "fd546bfe6a5e60a8545e9a625e68b52d0d351f744423439096198ce003868dc9",
+    "server/redacao-furnas.js": "157ca7c2064910f3aaa9ff6f640089952a71867dc0b12bf6d93497aa3d6081af",
+    "site/assets/app.js": "b670f4cca7e0d11a6e028e7b769079668440618dbf6e826070b9842218ceac57",
+    "site/assets/assistente.js": "f2f1373f1ca516de5ef93183a24fd088c921a1e053a5758a5d5abb9149c16d85",
+    "site/assets/perimetros.js": "3bf02cce48bc732a8aa43148499ef928497a164584f97ac0f93cdf2e6a3a3c8b",
+    "site/assets/redacao-furnas.js": "3e9b94ee5c467ad478c1f5ec0fd424ebd586e91a574790677ec2356bddb81cc0",
+    "site/assets/texto-assistente.js": "b552fdf47e9fa0e28511c26efcda76378019e8df60079a0f6557ce415d88c97d",
+    "site/index.html": "a537ad37aa7e4f736a08d9e732f199a536c7d14aaa637eb5d7be6fd3acb6f811",
+    "site/comparacao.html": "48663c19f44038d2eee61abe4ba2b9c9720e93b8461ed5f1e55a59a7a27c5ba5",
+    "site/indicadores.html": "c2c1ff29db9309bc1215fdc6ac09be4153f8106709574999cb6fbeddea07d9d9",
+    "site/dados.html": "904831985c0253a5d8085ec43f43a6477d6ee1355e21d9ae2091c889e5f059de",
+    "tests/adas.test.js": "a056f18437052faf0e99312a8e6d2974f82e88f5b017f799d741af646d158782",
+    "tests/assistente.test.js": "b6de7fc65802874a8636ce54263e271bfd0474cafb8c992b1b4b15174cddbf67",
+    "tests/finbra.test.js": "ba3d5b11d532d12536fd99a6a6452cdf1a5dc5f6ccf1828e53021ac297f1f05a",
+    "tests/perimetros.test.js": "d28e2e6bc9c0605c44614a5a6950954e1e28a1ca93d55349000241718f5ec6e0",
+    "tests/redacao.test.js": "e9405b4e65b5140bf2ce5f2902a1b5a0a86095f465cc13e04f88789ed5cf77a8",
+    "tests/texto-assistente.test.js": "721e80c03c60ad727fd7c4b0840b7d2e518cc9f503d0d11790cba664e4297205",
+    "APLICAR_ATUALIZACAO.cmd": "3ab406d4fbffb839c8743806dd1327af06915233e0d0eed6a4f62e171141a864",
+    "ATUALIZACAO_PROSA_INLINE.md": "d6f210273021e2810e50d48e11cc72b786f416ae14683a2f5b287a6b675dc0aa",
+    "EXEMPLO_PROSA_INLINE.md": "a848e8d407f83a37af5ccba10f0d3ecc5020c6625a0e2218c9b8471640cbc1be"
+  }
+}

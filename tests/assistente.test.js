@@ -58,7 +58,7 @@ test('perguntas gerais acionam panorama e perguntas temáticas ou territórios d
 });
 test('panorama cobre dimensões e temas independentemente da camada selecionada e não injeta o outro município',()=>{
  const c=spatialFixture(),facts=buildFacts(overviewPlan('Fale de Marabá'),'Fale de Marabá',[],c,{camada:'bio_01',municipio:'1505536'}),text=fallbackNarrative(facts);
- assert.match(text,/Dimensão socioeconômica/);assert.match(text,/Dimensão demográfica/);assert.match(text,/Dimensão bioclimática/);assert.match(text,/266\.533 pessoas/);assert.match(text,/28 ± 4 °C/);assert.match(text,/Floresta/);assert.doesNotMatch(text,/Parauapebas/);
+ assert.match(text,/dados \*\*socioeconômicos\*\*/);assert.match(text,/dados \*\*demográficos\*\*/);assert.match(text,/dados \*\*bioclimáticos\*\*/);assert.match(text,/266\.533 pessoas/);assert.match(text,/28 ± 4 °C/);assert.match(text,/Floresta/);assert.doesNotMatch(text,/Parauapebas/);
 });
 test('panorama não tem o limite de oito indicadores das consultas pontuais',()=>{
  const c=spatialFixture(),template=c.catalogo.camadas[0];
@@ -72,7 +72,7 @@ test('redação não pode citar uma fonte e omitir seu par espacial ou seu valor
 });
 test('redação de panorama preserva seções e rejeita mistura entre dimensões no mesmo parágrafo',()=>{
  const facts=buildFacts(overviewPlan('Marabá: panorama'),'Marabá: panorama',[],spatialFixture()),e=writerEvidence(facts);
- assert.match(validateNarrative({paragrafos:e.fatos.map(f=>({texto:f.texto,fatos:[f.id]}))},facts,e),/\*\*Dimensão bioclimática\*\*/);
+ assert.match(validateNarrative({paragrafos:e.fatos.map(f=>({texto:f.texto,fatos:[f.id]}))},facts,e),/dados \*\*bioclimáticos\*\*/);
  assert.throws(()=>validateNarrative({paragrafos:[{texto:e.fatos.map(f=>f.texto).join(' '),fatos:e.fatos.map(f=>f.id)}]},facts,e),/Mixed overview sections/);
 });
 test('API ignora a camada aberta em Fale de Marabá e usa apenas uma consulta de redação',async()=>{
@@ -81,7 +81,7 @@ test('API ignora a camada aberta em Fale de Marabá e usa apenas uma consulta de
   calls++;const request=JSON.parse(options.body);assert(!request.generationConfig.responseJsonSchema.properties.variaveis);
   const data=JSON.parse(request.contents[0].parts[0].text);return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify({paragrafos:data.fatos.map(f=>({texto:f.texto,fatos:[f.id]}))})}]}}]});
  }}),res=response();await handler(request(c,{pergunta:'Fale de Marabá',contexto:{camada:'bio_01',municipio:'1505536'}}),res);
- assert.equal(res.statusCode,200);assert.equal(calls,1);assert.equal(res.payload.modo,'narrativo_validado');assert.match(res.payload.resposta,/Dimensão socioeconômica/);assert.match(res.payload.resposta,/28 ± 4 °C/);assert.doesNotMatch(res.payload.resposta,/Parauapebas/);
+ assert.equal(res.statusCode,200);assert.equal(calls,1);assert.equal(res.payload.modo,'narrativo_validado');assert.match(res.payload.resposta,/dados \*\*socioeconômicos\*\*/);assert.match(res.payload.resposta,/28 ± 4 °C/);assert.doesNotMatch(res.payload.resposta,/Parauapebas/);
 });
 test('panorama resume a pirâmide completa em grupos etários sem usar a faixa selecionada como população total',()=>{
  const c=spatialFixture(),layer={id:'idade_feminina',nome:'População feminina por idade',tipo:'faixa_etaria',familia:'socioeconomica',tema:'demografia',sexo:'feminina',periodo:'2022',fonte:'Censo',unidade:'pessoas'};
@@ -104,5 +104,5 @@ test('um erro de redação em um tema não apaga os demais nem permite dados inv
  const facts=buildFacts(overviewPlan('Fale de Marabá'),'Fale de Marabá',[],spatialFixture()),e=writerEvidence(facts),draft={paragrafos:e.fatos.map(f=>({texto:f.texto,fatos:[f.id]}))};
  const paragraph=draft.paragrafos.find(p=>p.fatos.some(id=>id.includes('bio_01')));paragraph.texto='A temperatura foi {{v999999}} °C.';
  assert.throws(()=>validateNarrative(draft,facts,e));const recovered=recoverOverviewNarrative(draft,facts,e);
- assert.equal(recovered.temas_diretos,1);assert(recovered.temas_redigidos>=2);assert.match(recovered.texto,/28 ± 4 °C/);assert.match(recovered.texto,/266\.533 pessoas/);assert.doesNotMatch(recovered.texto,/999999/);assert.match(recovered.texto,/Dimensão bioclimática/);
+ assert.equal(recovered.temas_diretos,1);assert(recovered.temas_redigidos>=2);assert.match(recovered.texto,/28 ± 4 °C/);assert.match(recovered.texto,/266\.533 pessoas/);assert.doesNotMatch(recovered.texto,/999999/);assert.match(recovered.texto,/dados \*\*bioclimáticos\*\*/);
 });

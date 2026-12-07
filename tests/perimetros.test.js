@@ -44,7 +44,7 @@ test('perguntas gerais por ADA ignoram a camada selecionada; perguntas de variá
  assert.equal(perimeterPlan('Qual a área da ADA da LP?').acao,'perimetro');
  const facts=buildFacts(perimeterPlan('Fale da ADA da pesquisa mineral'),'Fale da ADA da pesquisa mineral',[],fixture(),{camada:'populacao_2022_pessoas'});
  const text=fallbackNarrative(facts);assert.match(text,/24 ± 1 °C/);assert.match(text,/Formação Florestal/);assert.doesNotMatch(text,/267\.836|266\.533|99 ±|População 2022/);
- assert.match(text,/pixels válidos cujos centros estão dentro/);
+ assert.match(text,/pixels válidos dentro de cada ADA/);
 });
 test('uma ADA usa sua média e DP dos pixels nativos, preservando período e climatologia',()=>{
  const f=buildFacts(plan('bio_01'),'Temperatura da ADA pesquisa mineral',[],fixture())[0];
