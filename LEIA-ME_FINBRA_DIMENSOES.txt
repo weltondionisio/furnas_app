@@ -1,0 +1,55 @@
+﻿ATUALIZAÇÃO FURNAS — FINBRA/SICONFI E GRUPOS DE DADOS
+
+INSTALAÇÃO
+Extraia o ZIP dentro da pasta abaixo, preservando as subpastas e aceitando
+substituir os arquivos existentes:
+C:\Users\Welton Dionisio\Desktop\Base de Dados\Projeto Furnas\furnas_app
+
+As pastas api, server, site, scripts e tests do ZIP correspondem às pastas
+com esses mesmos nomes dentro de furnas_app.
+
+Envie todos os arquivos novos e alterados ao GitHub e aguarde o novo deploy
+na Vercel. Recarregue a página com Ctrl+F5. Para uso local, reinicie npm run dev.
+Os dados fiscais já estão preparados no pacote; não é necessário executar
+novamente a preparação dos rasters ou dos desvios padrão.
+
+DADOS INCLUÍDOS
+- FINBRA/SICONFI, DCA, Anexo I-C: receitas orçamentárias de 2025.
+- 198 combinações de conta e tipo de receita/dedução preservadas em
+  site/data/finbra.json e site/data/finbra_municipios.csv.
+- 98 indicadores declarados nos dois municípios aparecem nos filtros,
+  mapas, gráficos, exportação e assistente de IA.
+- Contas declaradas em apenas um município permanecem no arquivo da fonte,
+  com o valor do outro município nulo, e ficam fora dos filtros para evitar
+  seleções parcialmente indisponíveis. Um dado ausente não virou zero.
+- A fonte fornecida contém receitas e deduções; não contém despesas.
+- Os valores são nominais, referentes a 2025. Contas agregadas já contêm
+  subcontas e não devem ser somadas entre si.
+- Valores repetidos por faixa etária na planilha foram usados uma única vez
+  por município. Foram conferidos com as linhas do CSV FINBRA original.
+
+GRUPOS
+Bioclimáticos: WorldClim e MapBiomas (clima, cobertura, fogo, água e vegetação).
+Socioeconômicos: finanças públicas, educação, serviços e condições de vida.
+Demográficos: população, estrutura etária e composição domiciliar/populacional.
+
+As classificações e os dados fiscais são integrados na leitura da aplicação.
+O catálogo raster original, os recortes e o índice com os DPs são preservados.
+O teste com os dados publicados manteve as 103 variáveis existentes e adicionou
+98 fiscais: total de 201 variáveis ativas, sendo 39 bioclimáticas, 135
+socioeconômicas e 27 demográficas.
+
+MAPA DOS ARQUIVOS
+site/*.html: nomes dos grupos e fonte fiscal.
+site/assets/app.js: integração dos dados nos filtros e exportações.
+site/assets/assistente.js: apresentação dos novos grupos no assistente.
+site/assets/dimensoes.js: classificação compartilhada e integração do catálogo.
+site/data/finbra.json: dados fiscais com dicionário e proveniência.
+site/data/finbra_municipios.csv: dados fiscais da fonte para download.
+api/assistente.js: leitura do conjunto fiscal pelo assistente.
+server/assistente-core.js: classificação, fontes e interpretação dos dados fiscais.
+scripts/importar_finbra.py: exportação reproduzível da planilha fiscal unificada.
+tests/*.test.js: verificações do assistente e da integração FINBRA.
+
+Validação: 38 testes aprovados, build aprovado, valores fiscais conferidos com
+o CSV de origem e índice espacial validado com os dados atualmente publicados.

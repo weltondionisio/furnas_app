@@ -8,9 +8,10 @@ function fixture(){
  const cover={id:'mb_cobertura_30m',origem_id:'cobertura_30m',nome:'Cobertura',familia:'ambiental',tema:'cobertura',fonte:'MapBiomas',periodo:'2025',tipo:'raster_categorico',unidade:'classe',legenda:{'1':{rotulo:'Água',cor:'#0000ff'},'2':{rotulo:'Floresta',cor:'#00ff00'}},territorios:Object.fromEntries(codes.map((c,i)=>[c,{status:'disponivel',imagem:`data/camadas/${c}.png`,bounds:[[-7,-52],[-4,-48]],estatisticas:{n_pixels:100,classes:[{codigo:1,n_pixels:i?25:75},{codigo:2,n_pixels:i?75:25}]}}]))};
  const temp={id:'bio_01',nome:'BIO1 · Temperatura média anual',fonte:'WorldClim',periodo:'1970–2000',familia:'climatica',tema:'clima',tipo:'raster_continuo',unidade:'°C',escala:{min:20,max:30},territorios:Object.fromEntries(codes.map((c,i)=>[c,{status:'disponivel',imagem:`data/${c}.png`,bounds:[[-7,-52],[-4,-48]],estatisticas:{n_pixels:10,media:i?28:26,minimo:20,maximo:30}}]))};
  const old={...pop,id:'populacao_1970_pessoas',periodo:'1970'};
+ const education={id:'alfabetizacao_alfabetizados_pct',nome:'Alfabetizados',tipo:'municipal',familia:'socioeconomica',tema:'educacao',fonte:'IBGE · Censo',periodo:'2022',unidade:'%',valores:{'1505536':95,'1504208':92}};
  const years=[1991,2000,2010].map((year,i)=>({...pop,id:`populacao_${year}_pessoas`,periodo:String(year),valores:{'1505536':100000+i*30000,'1504208':130000+i*25000}}));
  const censo={qualidade:{arquivo_origem:'Censo.xlsx'},piramides:Object.fromEntries(codes.map((c,i)=>[c,[{grupo_idade:'0 a 4 anos',feminina:100+i*20,masculina:110+i*20}]]))};
- const cat={municipios:cities,temas:{demografia:{nome:'Demografia'}},camadas:[pop,cover,temp,old,...years]},cfg={camadas_excluidas:['populacao_1970_pessoas'],anos_populacao:[1991,2000,2010,2022]},extra={rasters:{mb_cobertura_30m:Object.fromEntries(codes.map((c,i)=>[c,{arquivo:'cobertura_30m_2025.tif',area_ha_disponivel:true,classes:[{codigo:1,area_ha:i?2:6},{codigo:2,area_ha:i?6:2}]}]))}};
+ const cat={municipios:cities,temas:{demografia:{nome:'Demografia'},educacao:{nome:'Educação'}},camadas:[pop,cover,temp,old,...years,education]},cfg={camadas_excluidas:['populacao_1970_pessoas'],anos_populacao:[1991,2000,2010,2022]},extra={rasters:{mb_cobertura_30m:Object.fromEntries(codes.map((c,i)=>[c,{arquivo:'cobertura_30m_2025.tif',area_ha_disponivel:true,classes:[{codigo:1,area_ha:i?2:6},{codigo:2,area_ha:i?6:2}]}]))}};
  return createCatalog(cat,censo,cfg,extra,true);
 }
 const plan=(id,acao='resumo',categorias=[])=>({status:'ok',variaveis:id?[id]:[],acao,faixa_etaria:'',categorias});
@@ -57,7 +58,7 @@ test('perguntas gerais acionam panorama e perguntas temáticas ou territórios d
 });
 test('panorama cobre dimensões e temas independentemente da camada selecionada e não injeta o outro município',()=>{
  const c=spatialFixture(),facts=buildFacts(overviewPlan('Fale de Marabá'),'Fale de Marabá',[],c,{camada:'bio_01',municipio:'1505536'}),text=fallbackNarrative(facts);
- assert.match(text,/Dimensão socioeconômica/);assert.match(text,/Dimensão climática/);assert.match(text,/Dimensão ambiental/);assert.match(text,/266\.533 pessoas/);assert.match(text,/28 ± 4 °C/);assert.match(text,/Floresta/);assert.doesNotMatch(text,/Parauapebas/);
+ assert.match(text,/Dimensão socioeconômica/);assert.match(text,/Dimensão demográfica/);assert.match(text,/Dimensão bioclimática/);assert.match(text,/266\.533 pessoas/);assert.match(text,/28 ± 4 °C/);assert.match(text,/Floresta/);assert.doesNotMatch(text,/Parauapebas/);
 });
 test('panorama não tem o limite de oito indicadores das consultas pontuais',()=>{
  const c=spatialFixture(),template=c.catalogo.camadas[0];
@@ -71,7 +72,7 @@ test('redação não pode citar uma fonte e omitir seu par espacial ou seu valor
 });
 test('redação de panorama preserva seções e rejeita mistura entre dimensões no mesmo parágrafo',()=>{
  const facts=buildFacts(overviewPlan('Marabá: panorama'),'Marabá: panorama',[],spatialFixture()),e=writerEvidence(facts);
- assert.match(validateNarrative({paragrafos:e.fatos.map(f=>({texto:f.texto,fatos:[f.id]}))},facts,e),/\*\*Dimensão ambiental\*\*/);
+ assert.match(validateNarrative({paragrafos:e.fatos.map(f=>({texto:f.texto,fatos:[f.id]}))},facts,e),/\*\*Dimensão bioclimática\*\*/);
  assert.throws(()=>validateNarrative({paragrafos:[{texto:e.fatos.map(f=>f.texto).join(' '),fatos:e.fatos.map(f=>f.id)}]},facts,e),/Mixed overview sections/);
 });
 test('API ignora a camada aberta em Fale de Marabá e usa apenas uma consulta de redação',async()=>{
@@ -103,5 +104,5 @@ test('um erro de redação em um tema não apaga os demais nem permite dados inv
  const facts=buildFacts(overviewPlan('Fale de Marabá'),'Fale de Marabá',[],spatialFixture()),e=writerEvidence(facts),draft={paragrafos:e.fatos.map(f=>({texto:f.texto,fatos:[f.id]}))};
  const paragraph=draft.paragrafos.find(p=>p.fatos.some(id=>id.includes('bio_01')));paragraph.texto='A temperatura foi {{v999999}} °C.';
  assert.throws(()=>validateNarrative(draft,facts,e));const recovered=recoverOverviewNarrative(draft,facts,e);
- assert.equal(recovered.temas_diretos,1);assert(recovered.temas_redigidos>=2);assert.match(recovered.texto,/28 ± 4 °C/);assert.match(recovered.texto,/266\.533 pessoas/);assert.doesNotMatch(recovered.texto,/999999/);assert.match(recovered.texto,/Dimensão ambiental/);
+ assert.equal(recovered.temas_diretos,1);assert(recovered.temas_redigidos>=2);assert.match(recovered.texto,/28 ± 4 °C/);assert.match(recovered.texto,/266\.533 pessoas/);assert.doesNotMatch(recovered.texto,/999999/);assert.match(recovered.texto,/Dimensão bioclimática/);
 });

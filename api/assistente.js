@@ -9,12 +9,13 @@ const root=existsSync(resolve(process.cwd(),'site/data/catalogo.json'))?process.
 // Fixo aqui para evitar que uma GEMINI_MODEL antiga do Windows altere o modelo.
 const GEMINI_MODEL_REGENERA='gemini-3.5-flash-lite';
 export async function loadCatalog(dataDir=resolve(root,'site/data')){
- const [raw,censo,config,extraRaw]=await Promise.all([
+ const [raw,censo,config,extraRaw,fiscalRaw]=await Promise.all([
   readFile(resolve(dataDir,'catalogo.json'),'utf8'),readFile(resolve(dataDir,'censo.json'),'utf8'),readFile(resolve(dataDir,'configuracao_app.json'),'utf8'),
-  readFile(resolve(dataDir,'assistente_extra.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;})
+  readFile(resolve(dataDir,'assistente_extra.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;}),
+  readFile(resolve(dataDir,'finbra.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;})
  ]);
  const extra=JSON.parse(extraRaw),valid=extra.catalogo_sha256===createHash('sha256').update(raw).digest('hex');
- return createCatalog(JSON.parse(raw),JSON.parse(censo),JSON.parse(config),extra,valid);
+ return createCatalog(JSON.parse(raw),JSON.parse(censo),JSON.parse(config),extra,valid,JSON.parse(fiscalRaw));
 }
 class RequestError extends Error{constructor(status,message){super(message);this.status=status;}}
 async function readBody(req){

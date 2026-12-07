@@ -1,5 +1,6 @@
 import {camadaVisivel, statusCamada} from './disponibilidade.js?v=20261205-mapa3';
-import {assistenteFurnas} from './assistente.js?v=20261205-assistente1';
+import {assistenteFurnas} from './assistente.js?v=20261206-finbra1';
+import {integrarCatalogo} from './dimensoes.js';
 const ROOT = new URL('../', import.meta.url);
 const $ = (s, p = document) => p.querySelector(s);
 const $$ = (s, p = document) => [...p.querySelectorAll(s)];
@@ -300,7 +301,7 @@ function exportSelection() {
 function renderKPIs() {
   const codes=townCodes(), total=codes.reduce((n,c)=>n+censo.municipios[c].populacao_2022_pessoas,0);
   $$('[data-kpi="populacao"]').forEach(n=>n.textContent=format(total));
-  $$('[data-kpi="censo"]').forEach(n=>n.textContent=catalog.camadas.filter(l=>l.familia==='socioeconomica').length);
+  $$('[data-kpi="censo"]').forEach(n=>n.textContent=catalog.camadas.filter(l=>l.fonte==='IBGE · Censo').length);
   $$('[data-kpi="camadas"]').forEach(n=>n.textContent=catalog.camadas.filter(l=>l.tipo.startsWith('raster')).length);
   $$('[data-kpi="municipios"]').forEach(n=>n.textContent=codes.length);
   $$('[data-family-count]').forEach(n=>n.textContent=catalog.camadas.filter(l=>l.familia===n.dataset.familyCount).length);
@@ -343,6 +344,12 @@ function heatChart() {
 }
 function setupDataPage() {
   const search=$('#catalog-search'),family=$('#catalog-family');
+  $('a[href="./data/catalogo.json"]')?.addEventListener('click',event=>{event.preventDefault();download('furnas_catalogo.json',JSON.stringify(catalog,null,2),'application/json;charset=utf-8');});
+  $('a[href="./data/censo_municipios.csv"]')?.addEventListener('click',event=>{
+    event.preventDefault();const layers=catalog.camadas.filter(l=>l.tipo==='municipal');
+    const rows=[['codigo_municipio','nome_municipio',...layers.map(l=>l.id)],...townCodes().map(code=>[code,townName(code),...layers.map(l=>l.valores?.[code]??null)])];
+    download('furnas_indicadores_municipais.csv','\ufeff'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n'));
+  });
   function draw(){const q=search.value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();const rows=catalog.camadas.filter(l=>(family.value==='todos'||l.familia===family.value)&&(l.nome+' '+l.fonte+' '+catalog.temas[l.tema].nome).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().includes(q));
     $('#catalog-count').textContent=`${rows.length} variáveis`;
     $('#catalog-body').innerHTML=rows.map(l=>`<tr><td><a href="./index.html?camada=${encodeURIComponent(l.id)}">${esc(l.nome)}</a><small>${esc(l.unidade)} · ${l.tipo==='municipal'?'Município':l.tipo==='faixa_etaria'?'Município e faixa etária':'Raster'}</small></td><td>${esc(catalog.temas[l.tema].nome)}</td><td>${esc(l.fonte)}</td><td>${esc(l.periodo)}</td><td>${availability(l)}</td></tr>`).join('') || '<tr><td colspan="5">Nenhuma variável encontrada.</td></tr>';
@@ -353,9 +360,10 @@ function setupDataPage() {
 }
 
 async function init() {
-  const responses=await Promise.all(['catalogo.json','censo.json','municipios.geojson','configuracao_app.json','assistente_extra.json'].map(async file=>{const r=await fetch(url('data/'+file),{cache:'no-store'});if(!r.ok)throw new Error(`Falha ao carregar ${file} (${r.status})`);return r.json();}));
-  let extras;
-  [catalog,censo,geo,configApp,extras]=responses;
+  const responses=await Promise.all(['catalogo.json','censo.json','municipios.geojson','configuracao_app.json','assistente_extra.json','finbra.json'].map(async file=>{const r=await fetch(url('data/'+file),{cache:'no-store'});if(file==='finbra.json'&&r.status===404)return {};if(!r.ok)throw new Error(`Falha ao carregar ${file} (${r.status})`);return r.json();}));
+  let extras,fiscal;
+  [catalog,censo,geo,configApp,extras,fiscal]=responses;
+  catalog=integrarCatalogo(catalog,fiscal);
   if(geo.features.some(f=>!catalog.municipios[f.properties.codigo_municipio]))throw new Error('Limite geográfico sem código IBGE correspondente aos municípios do catálogo.');
   const before=catalog.camadas.length;
   const originalCatalog=catalog;
