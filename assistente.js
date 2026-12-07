@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {createCatalog,overviewPlan,modelRequest,validatePlan,buildFacts,writerEvidence,writerRequest,validateNarrative,recoverOverviewNarrative,fallbackNarrative} from '../server/assistente-core.js';
 import {PERIMETROS,perimeterPlan} from '../site/assets/perimetros.js';
 import {validarAreas} from '../site/assets/areas-furnas.js';
-import {dimensionOf} from '../server/redacao-furnas.js';
+import {dimensionOf,REDACAO_VERSION} from '../server/redacao-furnas.js';
 
 const root=existsSync(resolve(process.cwd(),'site/data/catalogo.json'))?process.cwd():resolve(import.meta.dirname,'..');
 // Mesmo modelo declarado em api/assistente.js e .env.example do Regenera (branch main).
@@ -48,7 +48,7 @@ export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch
  return async function handler(req,res){
   const deadline=Date.now()+52000;
   const send=(status,data)=>{res.statusCode=status;res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(data));};
-  res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
+  res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Furnas-Redacao',REDACAO_VERSION);
   if(req.method!=='POST'){res.setHeader('Allow','POST');return send(405,{erro:'Método não permitido.'});}
   try{
    const origin=req.headers.origin,host=String(req.headers['x-forwarded-host']||req.headers.host||'').split(',')[0].trim();
@@ -114,7 +114,7 @@ export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch
     }
     catch(error){console.warn('Assistente Furnas: texto dos dados utilizado;',error.name);}
    }
-   return send(200,{resposta:answer,fatos:facts,versao:catalog.versao,modo:mode,escopo:facts[0]?.estatistica?.escopo||facts[0]?.escopo||null,pesquisa_web:false});
+   return send(200,{resposta:answer,fatos:facts,versao:catalog.versao,redacao:REDACAO_VERSION,modo:mode,escopo:facts[0]?.estatistica?.escopo||facts[0]?.escopo||null,pesquisa_web:false});
   }catch(error){
    if(error instanceof RequestError)return send(error.status,{erro:error.message});
    if(['TimeoutError','AbortError'].includes(error.name))return send(504,{erro:'A consulta demorou mais que o esperado. Tente novamente.'});

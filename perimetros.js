@@ -10,7 +10,7 @@ export const isOverviewFollowup=text=>{
 };
 function nomes(text){
  const q=normalizar(text),ids=[];
- if(/ada_pesquisa_mineral|\bpesquisa\s+mineral\b|\b(?:ada|perimetro|poligono)\s+(?:(?:da|de|do|para a)\s+)?pesquisa\b|\blopm\b|\b(?:investigacion|exploracion)\s+mineral\b/.test(q))ids.push('ada_pesquisa_mineral');
+ if(/ada_pesquisa_mineral|\bpesquisa\s+mineral\b|\bada\s+mineral\b|\b(?:ada|perimetro|poligono)\s+(?:(?:da|de|do|para a)\s+)?pesquisa\b|\blopm\b|\b(?:investigacion|exploracion)\s+mineral\b/.test(q))ids.push('ada_pesquisa_mineral');
  if(/ada_lp_eia_rima|\blp\b|\beia\s*[/ -]?\s*rima\b|\blicen[çc]a\s+previa\b|\blicencia\s+previa\b/.test(q))ids.push('ada_lp_eia_rima');
  return ids;
 }
@@ -28,7 +28,7 @@ export function perimeterScopeFor(question,history=[],context={}){
   }
   if(Object.hasOwn(PERIMETROS,context.perimetro||''))return context.perimetro;
  }
- if(hasArea&&/\b(ambos|ambas|dois|duas|dos|as duas|os dois|cada|comparar|compare|comparacion)\b/.test(q))return 'ambas_adas';
+ if(hasArea&&(/\b(ambos|ambas|dois|duas|as duas|os dois|cada|comparar|compare|comparacion)\b/.test(q)||/\bdos\s+(?:adas|perimetros|poligonos)\b/.test(q)))return 'ambas_adas';
  const reference=/\b(nesta|nessa|neste|nesse|desta|dessa|deste|desse|esta|essa|este|esse|dentro da|en esta|en este|dicha|dicho)\s+(?:mesma?\s+)?(?:area|ada|perimetro|poligono)\b/.test(q)||/\barea selecionada\b|\barea seleccionada\b/.test(q);
  if(hasArea||reference){
   if(Object.hasOwn(PERIMETROS,context.perimetro||''))return context.perimetro;
@@ -49,7 +49,7 @@ export function perimeterPlan(question,history=[],context={}){
  if(scope==='especificar_ada')return plan('perimetro');
  if(isOverviewFollowup(question))return plan('panorama');
  const rest=q.replace(/ada_pesquisa_mineral|ada_lp_eia_rima|\b(pesquisa|mineral|investigacion|exploracion|lopm|lp|eia|rima|licenca|licencia|previa|proposta|proposto|protocolada|adas?|perimetros?|poligonos?)\b/g,' ')
-  .replace(/\b(fale|falar|conte|diga|apresente|resuma|resumo|panorama|caracterize|caracterizacao|perfil|visao|geral|gerais|completo|completa|detalhado|detalhada|abrangente|integrado|integrada|conhecer|compare|comparativo|comparativa|faca|como|sao|me|nos|quero|gostaria|saber|entender|melhor|um|uma|os|as|o|a|de|do|da|dos|das|sobre|acerca|e|com|por|favor|para|mim|ambos|ambas|dois|duas|esse|essa|esses|essas|este|esta|estes|estas|nesse|nessa|neste|nesta|selecionado|selecionada|selecionados|selecionadas|projeto|furnas|dentro|en|esta|este|las|los|el|la|del|resumen|general|compara|describa|describe|habla|hable|un|una|y|ambas|ambos)\b/g,' ').trim();
+  .replace(/\b(fale|falar|conte|diga|apresente|resuma|resumo|panorama|caracterize|caracterizacao|perfil|visao|geral|gerais|completo|completa|detalhado|detalhada|abrangente|integrado|integrada|conhecer|compare|comparativo|comparativa|faca|como|sao|me|nos|quero|gostaria|saber|entender|melhor|um|uma|os|as|o|a|de|do|da|dos|das|sobre|acerca|e|com|por|favor|para|mim|ambos|ambas|dois|duas|esse|essa|esses|essas|este|esta|estes|estas|nesse|nessa|neste|nesta|selecionado|selecionada|selecionados|selecionadas|projeto|furnas|dentro|dados|informacoes|en|esta|este|las|los|el|la|del|resumen|general|compara|describa|describe|habla|hable|un|una|y|ambas|ambos)\b/g,' ').trim();
  if(!rest)return plan('panorama');
  if(/^(qual|cual|quanto|cuanto|informe|informa|mostre|muestra|diga|me|e|a|o|es|e|sao|ainda|area|tamanho|extensao|superficie|hectares|ha|dimensao|territorio|fase|situacao|da|do|de|em|en|o|as|os|las|los|el|la|tem|tiene|total|projeto|furnas|\s)+$/.test(rest))return plan('perimetro');
  return null;
