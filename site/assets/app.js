@@ -1,11 +1,12 @@
 import {camadaVisivel, statusCamada} from './disponibilidade.js?v=mapa-tematico';
-import {assistenteFurnas} from './assistente.js?v=sete-dimensoes-comparacao';
+import {assistenteFurnas} from './assistente.js?v=sete-dimensoes-cabecalho';
 import {FAMILIAS,integrarCatalogo} from './dimensoes.js?v=mapa-tematico';
+import {exibirReferencias} from './referencias.js';
 import {iniciarMosler} from './mosler.js';
 import {PERIMETROS} from './perimetros.js?v=prosa-objetiva4';
-import {adicionarAreasFurnas} from './areas-furnas.js?v=fundos1';
+import {adicionarAreasFurnas} from './areas-furnas.js?v=cabecalho';
 import {MUNICIPAL_STYLES,limitesProjeto,opcoesEnquadramento,adicionarLocalizador} from './mapa-projeto.js?v=fundos1';
-import {FUNDOS_MAPA,normalizarFundo,criarControleFundos,adicionarSeletorFundo} from './fundos-mapa.js?v=mapa-tematico';
+import {FUNDOS_MAPA,normalizarFundo,criarControleFundos,adicionarSeletorFundo} from './fundos-mapa.js?v=cabecalho';
 const ROOT = new URL('../', import.meta.url);
 /** Encontra o primeiro elemento que atende ao seletor. */
 const $ = (s, p = document) => p.querySelector(s);
@@ -48,7 +49,8 @@ const params = new URLSearchParams(location.search);
 const loadSaved = () => {try {return JSON.parse(localStorage.getItem('furnas-filtros') || '{}');} catch {return {};}};
 const saved = loadSaved();
 const state = {layer: params.get('camada') || saved.layer || 'populacao_2022_pessoas', city: params.get('municipio') || saved.city || 'todos', age: saved.age || '0 a 4 anos', opacity: saved.opacity ?? 72, basemap: normalizarFundo(saved.basemap), showVariable: saved.showVariable!==false, perimetro: Object.hasOwn(PERIMETROS,params.get('perimetro')||'')?params.get('perimetro'):''};
-const page = document.body.dataset.page;
+let page = document.body.dataset.page;
+let cicloPagina;
 const CITY_COLORS=Object.fromEntries(Object.entries(MUNICIPAL_STYLES).map(([code,style])=>[code,style.color]));
 /** Lista os códigos dos dois municípios presentes no catálogo. */
 const townCodes = () => ['1505536','1504208'].filter(code => catalog.municipios[code]);
@@ -238,6 +240,7 @@ class TerritoryMap {
     this.basemapController=criarControleFundos(this.map,{onError:toast});
     this.basemapSelector=adicionarSeletorFundo($('.map-canvas',element),{
       fundo:state.basemap,
+      signal:cicloPagina.signal,
       mostrarVariavel:state.showVariable,
       onChange:id=>{
         state.basemap=id;
@@ -253,11 +256,12 @@ class TerritoryMap {
       }
     });
     this.setBasemap();
-    adicionarAreasFurnas(this.map,legend,url('data/areas_furnas.geojson'),{onSelect:id=>{state.perimetro=id;}}).then(areas=>{this.areasFurnas=areas;if(state.perimetro)areas.focus(state.perimetro);else this.fit();}).catch(error=>{console.warn('Áreas Furnas:',error);toast('As demarcações das ADAs não carregaram. Confira o arquivo de áreas Furnas.');});
+    const signal=cicloPagina.signal;
+    adicionarAreasFurnas(this.map,legend,url('data/areas_furnas.geojson'),{signal,onSelect:id=>{state.perimetro=id;}}).then(areas=>{if(signal.aborted)return;this.areasFurnas=areas;if(state.perimetro)areas.focus(state.perimetro);else this.fit();}).catch(error=>{if(signal.aborted)return;console.warn('Áreas Furnas:',error);toast('As demarcações das ADAs não carregaram. Confira o arquivo de áreas Furnas.');});
     this.overlays=[];this.drawn=false;
     $('[data-recenter]',element)?.addEventListener('click',()=>this.fit());
     $('[data-fullscreen]',element)?.addEventListener('click',async()=>{try{await $('.map-canvas',element).requestFullscreen();this.map.invalidateSize();}catch{toast('Use o botão de tela cheia do seu navegador.');}});
-    document.addEventListener('fullscreenchange',()=>this.map.invalidateSize());
+    document.addEventListener('fullscreenchange',()=>this.map.invalidateSize(),{signal});
   }
   /** Troca o mapa de fundo e conserva as sobreposições. */
   async setBasemap() {
@@ -267,6 +271,11 @@ class TerritoryMap {
       $('.leaflet-map',this.element).classList.toggle('modo-calor',selected==='calor');
       $('.panel-title p',this.element).textContent=FUNDOS_MAPA.find(f=>f.id===selected).legenda;
     }
+  }
+  /** Libera os recursos do mapa quando a aba perde o conteúdo. */
+  destroy() {
+    this.basemapController.dispose();
+    this.map.remove();
   }
   /** Enquadra os limites relevantes no mapa. */
   fit() {
@@ -491,16 +500,9 @@ async function init() {
   const originalCatalog=catalog;
   catalog={...catalog,camadas:catalog.camadas.filter(layer=>camadaVisivel(layer,townCodes(),censo,configApp.camadas_excluidas))};
   console.info(`${catalog.camadas.length} variáveis disponíveis; ${before-catalog.camadas.length} retiradas por configuração ou disponibilidade.`);
-  const destino=$('#assistente-territorial');
-  const assistente=assistenteFurnas(originalCatalog,censo,configApp,extras,()=>({camada:current?.id||state.layer,municipio:state.city,faixa_etaria:state.age,pagina:page,perimetro:state.perimetro}),{areas,estatisticas},destino);
-  if(!destino)document.body.append(assistente);
-  prepararDimensoes();
-  iniciarMosler($('#mosler'),catalog);
-  renderKPIs();
-  if(page==='dados'){setupDataPage();return;}
-  if(!window.L)throw new Error('A biblioteca de mapas não foi carregada. Verifique os arquivos em assets/vendor.');
-  maps=$$('[data-map]').map(node=>new TerritoryMap(node,node.dataset.city||null,areas));
-  setupControls();
+  const dadosAssistente={originalCatalog,extras,areas,estatisticas};
+  montarPagina(dadosAssistente);
+  prepararNavegacao(dadosAssistente);
   window.addEventListener('furnas-selecionar-camada',event=>{
     if(page!=='territorio')return;
     const perimetro=event.detail?.perimetro,layer=catalog.camadas.find(l=>l.id===event.detail?.id);
@@ -509,8 +511,89 @@ async function init() {
     $('#familia').value=layer.familia;fillThemes(layer.tema);$('#municipio').value=state.city;updateLayerList(false);render(true);
     if(Object.hasOwn(PERIMETROS,perimetro||''))maps.forEach(map=>map.areasFurnas?.focus(perimetro));
   });
+}
+
+/** Monta os controles do conteúdo atual sem recriar o cabeçalho e o rodapé. */
+function montarPagina({originalCatalog,extras,areas,estatisticas}) {
+  cicloPagina=new AbortController();
+  const destino=$('#assistente-territorial');
+  const assistente=assistenteFurnas(originalCatalog,censo,configApp,extras,()=>({camada:current?.id||state.layer,municipio:state.city,faixa_etaria:state.age,pagina:page,perimetro:state.perimetro}),{areas,estatisticas},destino,cicloPagina.signal);
+  if(!destino)$('[data-conteudo-pagina]').append(assistente);
+  prepararDimensoes();
+  iniciarMosler($('#mosler'),catalog);
+  renderKPIs();
+  if(page==='dados'){exibirReferencias($('[data-referencias]'));setupDataPage();return;}
+  if(!window.L)throw new Error('A biblioteca de mapas não foi carregada. Verifique os arquivos em assets/vendor.');
+  maps=$$('[data-map]').map(node=>new TerritoryMap(node,node.dataset.city||null,areas));
+  setupControls();
   if(page==='indicadores'){
     growthChart();heatChart();pyramidChart();$('#pyramid-city').addEventListener('change',pyramidChart);
   }
 }
+/** Troca apenas o conteúdo da aba, com suporte aos links diretos e ao botão Voltar. */
+function prepararNavegacao(dadosAssistente) {
+  const cabecalho=$('.site-header'), links=$$('.nav a',cabecalho);
+  let navegacao;
+
+  /** Busca o painel solicitado e aplica a troca se for a navegação mais recente. */
+  async function visitar(destino, registrar, moverFoco=true) {
+    navegacao?.abort();
+    const pedido=new AbortController();
+    navegacao=pedido;
+    const conteudo=$('[data-conteudo-pagina]');
+    conteudo.setAttribute('aria-busy','true');
+    try{
+      const resposta=await fetch(destino,{signal:pedido.signal});
+      if(!resposta.ok)throw new Error('Aba indisponível');
+      const doc=new DOMParser().parseFromString(await resposta.text(),'text/html');
+      const painel=doc.querySelector('[data-conteudo-pagina]');
+      if(pedido.signal.aborted)return;
+      if(!painel||!doc.body.dataset.page)throw new Error('Aba inválida');
+      cicloPagina.abort();
+      maps.forEach(mapa=>mapa.destroy());
+      maps=[];
+      if(registrar)history.pushState(null,'',destino);
+      page=doc.body.dataset.page;
+      document.body.dataset.page=page;
+      document.title=doc.title;
+      const selecao=new URL(destino).searchParams;
+      if(selecao.has('camada'))state.layer=selecao.get('camada');
+      if(selecao.has('municipio'))state.city=selecao.get('municipio');
+      if(Object.hasOwn(PERIMETROS,selecao.get('perimetro')||''))state.perimetro=selecao.get('perimetro');
+      conteudo.replaceChildren(...painel.childNodes);
+      links.forEach((link,i)=>{
+        const ativo=['territorio','comparacao','indicadores','dados'][i]===page;
+        link.classList.toggle('active',ativo);
+        if(ativo)link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      });
+      $$('[data-icon]',conteudo).forEach(node=>node.innerHTML=icon(node.dataset.icon));
+      montarPagina(dadosAssistente);
+      const ancora=destino.hash?document.getElementById(destino.hash.slice(1)):null;
+      if(ancora)ancora.scrollIntoView();
+      else window.scrollTo(0,0);
+      if(moverFoco&&!ancora){
+        const principal=$('#conteudo');
+        principal.tabIndex=-1;
+        principal.focus({preventScroll:true});
+      }
+    }catch(error){
+      if(!pedido.signal.aborted)window.location.assign(destino);
+    }finally{
+      if(!pedido.signal.aborted)conteudo.removeAttribute('aria-busy');
+    }
+  }
+
+  const abas='a[href="#conteudo"], .site-header a[href], .footer a[href="./dados.html#referencias"]';
+  document.addEventListener('click',evento=>{
+    const link=evento.target.closest(abas);
+    if(!link||evento.defaultPrevented||evento.button!==0||evento.metaKey||evento.ctrlKey||evento.shiftKey||evento.altKey||link.target)return;
+    const destino=new URL(link.href,location.href);
+    if(destino.origin!==location.origin||!/^\/(?:index|comparacao|indicadores|dados)(?:\.html)?$/.test(destino.pathname))return;
+    evento.preventDefault();
+    visitar(destino,true);
+  });
+  window.addEventListener('popstate',()=>visitar(new URL(location.href),false,false));
+}
+
 init().catch(error=>{console.error(error);const alert=document.createElement('div');alert.className='boot-error';alert.setAttribute('role','alert');alert.textContent='Não foi possível carregar o observatório. Abra o projeto por um servidor HTTP (npm run dev), e confira os arquivos de dados. Detalhe: '+error.message;$('.main').prepend(alert);});

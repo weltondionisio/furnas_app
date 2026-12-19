@@ -38,8 +38,9 @@ export function carregarAreas(sourceUrl,fetchImpl=globalThis.fetch){
  return requests.get(key);
 }
 /** Instala as áreas do projeto como sobreposição no mapa. */
-export async function adicionarAreasFurnas(map,legend,sourceUrl,{leaflet=globalThis.L,fetchImpl=globalThis.fetch,onSelect=()=>{}}={}){
+export async function adicionarAreasFurnas(map,legend,sourceUrl,{leaflet=globalThis.L,fetchImpl=globalThis.fetch,signal,onSelect=()=>{}}={}){
  const data=await carregarAreas(sourceUrl,fetchImpl);
+ if(signal?.aborted)return null;
  for(const [name,z] of [['furnasAreaCasing',440],['furnasAreas',450]]){
   const pane=map.getPane(name)||map.createPane(name);pane.style.zIndex=z;pane.style.pointerEvents='none';
  }
