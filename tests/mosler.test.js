@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {calcularMosler, padronizarNota} from '../site/assets/mosler.js';
+import {calcularMosler, padronizarNota, referencia4G} from '../site/assets/mosler.js';
 import {createHandler,loadCatalog} from '../api/assistente.js';
 import {buildFacts,fallbackNarrative} from '../server/assistente-core.js';
 
@@ -76,4 +76,14 @@ test('Zero constatado permanece disponível e preenchimento marcado como ausente
 
   area.disponibilidade_app['1505536']={status:'sem_informacao'};
   assert.equal(camadaVisivel(area,catalogo.codes,catalogo.censo),false);
+});
+
+test('Referência 4G conjunta preserva os valores municipais e usa a maior nota disponível para ambos', () => {
+  const camada = {tipo:'municipal',valores:{1505536:95,1504208:60}};
+  assert.deepEqual(referencia4G(camada,'todos'),{
+    municipios:[{codigo:'1505536',valor:95,nota:1},{codigo:'1504208',valor:60,nota:3}],nota:3
+  });
+  assert.equal(referencia4G(camada,'1505536').nota,1);
+  camada.disponibilidade_app={1504208:{status:'sem_informacao'}};
+  assert.equal(referencia4G(camada,'todos').nota,null);
 });

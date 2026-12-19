@@ -1,3 +1,5 @@
+import {statusCamada} from './disponibilidade.js';
+
 // Os critérios avaliam um cenário de risco de um ativo ou processo.
 export const CRITERIOS = {
   F: ['Função', 'Gravidade da interrupção da atividade'],
@@ -29,6 +31,17 @@ export function calcularMosler(notas) {
   return {magnitude, possibilidade, indice, classe};
 }
 
+/** Mantém as coberturas por município e usa a maior nota quando o recorte abrange ambos. */
+export function referencia4G(camada, selecao) {
+  const codigos = selecao === 'todos' ? ['1505536', '1504208'] : [selecao];
+  const municipios = codigos.map(codigo => {
+    const valor = camada && statusCamada(camada, codigo) === 'disponivel' ? camada.valores[codigo] : null;
+    return {codigo, valor, nota: padronizarNota(valor, 0, 100, true)};
+  });
+  const nota = municipios.every(item => item.nota !== null) ? Math.max(...municipios.map(item => item.nota)) : null;
+  return {municipios, nota};
+}
+
 /** Liga o formulário ao cálculo e mostra a referência de 4G na unidade publicada. */
 export function iniciarMosler(painel, catalogo) {
   if (!painel) return;
@@ -46,12 +59,20 @@ export function iniciarMosler(painel, catalogo) {
 
   /** Atualiza a referência territorial sem alterar as notas do avaliador. */
   function atualizarReferencia() {
-    const codigo = form.elements.municipio.value;
-    const valor = cobertura?.valores[codigo];
-    const nota = padronizarNota(valor, 0, 100, true);
+    const selecao = form.elements.municipio.value;
+    const {municipios, nota} = referencia4G(cobertura, selecao);
     btnReferencia.disabled = nota === null;
-    referencia.textContent = nota === null ? 'Cobertura 4G municipal indisponível.'
-      : `Referência Anatel · 09/2026: ${valor.toLocaleString('pt-BR', {maximumFractionDigits: 2})}% dos moradores em área com sinal 4G. Nota V indicativa: ${nota}.`;
+    const formatar = valor => valor.toLocaleString('pt-BR', {maximumFractionDigits: 2});
+    const periodo = cobertura?.periodo || '09/2026';
+    if (selecao === 'todos') {
+      const valores = municipios.map(({codigo, valor}) =>
+        `${catalogo.municipios[codigo]}: ${valor === null ? 'sem dados' : formatar(valor) + '%'}`);
+      const sugestao = nota === null ? 'Sugestão conjunta indisponível.' : `Nota V indicativa: ${nota} (a maior entre os municípios).`;
+      referencia.textContent = `Referência Anatel · ${periodo} · moradores em área com sinal 4G. ${valores.join(' · ')}. ${sugestao}`;
+    } else {
+      referencia.textContent = nota === null ? 'Cobertura 4G municipal indisponível.'
+        : `Referência Anatel · ${periodo}: ${formatar(municipios[0].valor)}% dos moradores em área com sinal 4G. Nota V indicativa: ${nota}.`;
+    }
     return nota;
   }
 
