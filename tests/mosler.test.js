@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {calcularMosler, padronizarNota, avaliarTerritorio} from '../site/assets/mosler.js';
+import {nivelER, calcularMosler, padronizarNota, avaliarTerritorio} from '../site/assets/mosler.js';
 import {createHandler,loadCatalog} from '../api/assistente.js';
 import {buildFacts,fallbackNarrative} from '../server/assistente-core.js';
 
@@ -9,7 +9,7 @@ test('Mosler exige seis notas válidas e calcula os limites da escala', () => {
   assert.equal(calcularMosler({F: 1, S: 1, P: 1, E: 1, A: 1, V: 1}).indice, 2);
   assert.equal(calcularMosler({F: 5, S: 5, P: 5, E: 5, A: 5, V: 5}).indice, 1250);
   assert.deepEqual(calcularMosler({F: 5, S: 4, P: 3, E: 2, A: 3, V: 4}),
-    {magnitude: 26, possibilidade: 12, indice: 312, classe: 'Pequeno'});
+    {magnitude: 26, possibilidade: 12, indice: 312, classe: 'Baixo'});
 });
 
 test('Padronização mantém a direção do risco e os limites absolutos do indicador', () => {
@@ -78,10 +78,10 @@ test('Zero constatado permanece disponível e preenchimento marcado como ausente
   assert.equal(camadaVisivel(area,catalogo.codes,catalogo.censo),false);
 });
 
-test('A triagem municipal preserva os quatro cenários e o recorte individual',async()=>{
+test('A triagem municipal preserva os seis cenários e o recorte individual',async()=>{
   const {byId,configuracao}=await loadCatalog();
   const resultados=avaliarTerritorio(byId,configuracao.mosler);
-  assert.deepEqual(resultados.map(r=>r.risco.indice),[555,222,320,180]);
+  assert.deepEqual(resultados.map(r=>r.risco.indice),[555,222,370,496,320,240,320,180,480,320,540,675]);
   assert.deepEqual(resultados[0].notas,{F:5,S:5,P:4,E:3,A:5,V:3});
   for(const codigo of ['1504208','1505536']){
     assert.deepEqual(avaliarTerritorio(byId,configuracao.mosler,codigo),resultados.filter(r=>r.codigo===codigo));
@@ -94,7 +94,7 @@ test('Cada ausência invalida apenas os cenários que dependem dela',async()=>{
   const config=configuracao.mosler;
   config.municipios['1504208']['184']=null;
   byId.get('mb_mes_fogo').territorios['1505536'].status='sem_pixels_validos';
-  assert.deepEqual(avaliarTerritorio(byId,config).map(r=>r.risco?.indice??null),[555,null,null,180]);
+  assert.deepEqual(avaliarTerritorio(byId,config).map(r=>r.risco?.indice??null),[555,null,370,496,320,240,null,180,480,320,540,675]);
   byId.delete('anatel_rod_est__malha_referencia_km');
   assert.ok(avaliarTerritorio(byId,config).every(r=>r.risco===null));
   assert.ok(avaliarTerritorio(byId,undefined).every(r=>r.risco===null));
@@ -121,4 +121,19 @@ test('A API informa o mesmo ER do painel para o cenário e o município solicita
   assert.match(resposta.payload.resposta,/180 pontos/);
   assert.doesNotMatch(resposta.payload.resposta,/Parauapebas|320 pontos/);
   assert.equal(resposta.payload.fatos.length,1);
+});
+
+test('A escala de risco mantém os cinco intervalos e rejeita valores externos',()=>{
+  assert.deepEqual([1,2,250,251,500,501,750,751,1000,1001,1250,1251].map(nivelER),
+    [0,1,1,2,2,3,3,4,4,5,5,0]);
+});
+
+test('Ausências nos novos cenários não afetam cheias, queimadas ou o outro município',async()=>{
+  const {byId,configuracao}=await loadCatalog();
+  const municipio=configuracao.mosler.municipios['1504208'];
+  municipio['05']=null;
+  municipio['204']=null;
+  municipio.populacao=null;
+  const dados=avaliarTerritorio(byId,configuracao.mosler);
+  assert.deepEqual(dados.filter(r=>!r.risco).map(r=>r.id),['encostas','seca','transito','violencia']);
 });

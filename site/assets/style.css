@@ -194,3 +194,24 @@ main:focus{outline:none}
 #mosler .er-escopo{margin:0 18px 14px}
 @media(max-width:1300px){.er-grade dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:540px){#mosler [data-resultados]{padding:12px 10px 0}.er-grade article{padding:10px}.er-grade dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* A legenda e os resultados usam os mesmos níveis, também identificados por números. */
+#mosler [data-nivel="1"]{--er:#24735a}
+#mosler [data-nivel="2"]{--er:#527226}
+#mosler [data-nivel="3"]{--er:#946000}
+#mosler [data-nivel="4"]{--er:#b44b18}
+#mosler [data-nivel="5"]{--er:#a12a3b}
+.er-legenda{padding:16px 18px 4px;font-size:.9rem}
+.er-legenda ol{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:0;list-style:none;margin:10px 0}
+.er-legenda li{border-top:5px solid var(--er);padding:6px 8px;background:#f6f8f7}
+.er-legenda li b,.er-cidade span{color:var(--er)}
+.er-legenda li span{display:block;font-size:.82rem}
+.er-legenda p{margin:10px 0 3px;font-weight:800}
+.er-legenda small{font-size:.8rem;color:#425e56}
+.er-cidade span{background:#fff;border:1px solid var(--er)}
+.er-grade meter::-webkit-meter-optimum-value{background:var(--er)}
+.er-grade meter::-moz-meter-bar{background:var(--er)}
+@media(max-width:720px){
+ .er-legenda ol{grid-template-columns:1fr;gap:3px}
+ .er-legenda li{border-top:0;border-left:5px solid var(--er);display:flex;justify-content:space-between;padding:4px 8px}
+}

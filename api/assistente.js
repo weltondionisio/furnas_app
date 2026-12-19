@@ -1,4 +1,4 @@
-import {EXPLICACAO_MOSLER,avaliarTerritorio} from '../site/assets/mosler.js';
+import {EXPLICACAO_MOSLER,avaliarTerritorio,CENARIOS,ESCALA,nivelER} from '../site/assets/mosler.js';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {existsSync} from 'node:fs';
@@ -55,22 +55,25 @@ function consultaMosler(question,history,context,catalog) {
  const q=question.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
  const escopo=scopeFor(question,history,context);
  const selecao=escopo==='ambos'?'todos':escopo;
- const cheias=/cheia|enchente|alagamento|inunda/.test(q);
- const fogo=/queimada|fogo|incendio/.test(q);
+ const ids=Object.keys(CENARIOS).filter(id=>CENARIOS[id].busca.test(q));
  const itens=avaliarTerritorio(catalog.byId,catalog.configuracao.mosler,selecao)
-   .filter(r=>cheias===fogo||r.id===(cheias?'cheias':'fogo'));
+   .filter(r=>!ids.length||ids.includes(r.id));
  const metodo=/como|metodo|formula|criterios|calculad/.test(q);
  const texto=[metodo?EXPLICACAO_MOSLER:'A triagem municipal de Furnas considera possíveis interrupções de acesso e das atividades de campo durante a implantação.'];
- for (const id of ['cheias','fogo']) {
+ if(metodo||/escala|faixa|classifica|nivel|pequeno/.test(q)){
+  texto.push('Do menor para o maior risco, '+ESCALA.map((f,i)=>(i+1)+' de 5, '+f.nome.toLowerCase()+' ('+f.min+' a '+f.max+')').join(' · ')+'.');
+ }
+ for (const id of Object.keys(CENARIOS)) {
   const grupo=itens.filter(r=>r.id===id);
   if(!grupo.length)continue;
-  const valores=grupo.map(r=>r.risco? r.risco.indice+' pontos ('+r.risco.classe.toLowerCase()+') em '+r.cidade:'sem dados em '+r.cidade);
-  texto.push((id==='cheias'?'Para enchentes e alagamentos':'Para queimadas')+', o resultado foi de '+valores.join(' e ')+'.');
+  const valores=grupo.map(r=>r.risco? r.risco.indice+' pontos ('+r.risco.classe.toLowerCase()+', nível '+nivelER(r.risco.indice)+' de 5) em '+r.cidade:'sem dados em '+r.cidade);
+  texto.push('Para '+CENARIOS[id].nome.toLowerCase()+', o resultado foi de '+valores.join(' e ')+'.');
  }
+ if(itens.some(r=>CENARIOS[r.id].campo))texto.push('As taxas municipais representam o contexto dos deslocamentos. A gravidade 5 pressupõe uma ocorrência fatal no cenário analisado.');
  if(!metodo)texto.push('As notas usam indicadores municipais e aguardam validação operacional pela equipe de Furnas.');
  const fatos=itens.map(r=>({id:'mosler.'+r.codigo+'.'+r.id,
    texto:r.cidade+' · '+r.nome+' · '+Object.entries(r.notas).map(([k,v])=>k+' = '+(v??'sem dados')).join(', '),
-   fonte:'Mosler adaptado · IBGE, Novo Caged, Anatel'+(r.id==='fogo'?' e MapBiomas':''),
+   fonte:'Mosler adaptado · IBGE, Novo Caged, Anatel'+(r.id==='fogo'?' e MapBiomas':r.id==='seca'?' e WorldClim':CENARIOS[r.id].campo?' e Sinesp':''),
    links:[{rotulo:'Ver dados e cálculo',href:'/index.html?municipio='+selecao+'#mosler'}]}));
  return {resposta:texto.join('\n\n'),fatos,redacao:REDACAO_VERSION};
 }

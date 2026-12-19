@@ -48,12 +48,31 @@ Um zero confirmado permanece disponível. Quando falta uma observação, o paine
 
 ## Triagem de risco pelo método Mosler adaptado
 
-O painel aplica a fórmula `ER = [(F × S) + (P × E)] × (A × V)` a dois cenários de interrupção de acesso e trabalho de campo durante a implantação. Enchentes e queimadas são avaliadas separadamente por município. O destaque é o maior ER completo do recorte. A equipe precisa validar os indicadores indiretos e os cortes desta triagem antes de usá-los para uma decisão de viabilidade. Os controles observados são municipais.
+O painel aplica a fórmula `ER = [(F × S) + (P × E)] × (A × V)` a seis cenários de interrupção de acesso e trabalho de campo durante a implantação. Cada cenário tem um cálculo independente para Marabá e Parauapebas. O destaque é o maior ER completo do recorte. A equipe precisa validar os indicadores indiretos e os cortes desta triagem antes de usá-los para uma decisão de viabilidade. Os controles observados são municipais.
 
 O painel e o assistente compartilham a [rotina de cálculo](site/assets/mosler.js). Cada critério recebe uma nota de 1 a 5. Em **Ver dados e cálculo**, é possível conferir as evidências e as operações que produziram o índice. Se faltar um critério, o cenário fica sem pontuação.
 
+| Nível | Índice ER | Classificação |
+| --- | --- | --- |
+| 1 | 2–250 | Muito baixo |
+| 2 | 251–500 | Baixo |
+| 3 | 501–750 | Moderado |
+| 4 | 751–1.000 | Alto |
+| 5 | 1.001–1.250 | Muito alto |
+
+As classes têm nomes simplificados e preservam os cortes anteriores. O painel mostra separadamente os temas que exigem evidências locais, como bloqueios, conflitos, licenciamento e falhas de infraestrutura.
+
+**Cenários e hipóteses de triagem**
+
+- **Enchentes e queimadas** usam as consequências e medidas da MUNIC, com a distribuição mensal de fogo do MapBiomas para queimadas.
+- **Deslizamentos** usam a maior consequência declarada, os tipos de área atingidos (MGRD1621 a 1626) e as medidas de estabilização, contenção, contingência e alerta. O recorte municipal não substitui a avaliação geotécnica da mina.
+- **Seca** utiliza a parcela dos domicílios fora da rede geral como aproximação de dependência de outras fontes. A sazonalidade é medida pelo déficit relativo da chuva do trimestre seco em relação à média trimestral histórica. Os planos de seca e redução de riscos e a cobertura rodoviária compõem a vulnerabilidade.
+- **Acidente fatal de trânsito e violência letal** pressupõem gravidade máxima (P = 5) pela definição dos cenários. A usa quintis de taxas municipais de mortes no trânsito e vítimas de homicídio doloso do Sinesp em 2025 por 100 mil habitantes, com população da MUNIC e referência de municípios com ao menos 100 mil habitantes. V usa a lacuna rodoviária de 4G como aproximação da dificuldade de pedir socorro. Não se inferem ocorrências da empresa a partir dos totais municipais.
+
+A seleção é específica de Furnas. As referências temáticas incluem [gestão de riscos na mineração](https://vale.com/pt/esg/metodologias-e-mapeamentos-de-analise-de-risco), [gestão da água](https://www.vale.com/documents/d/guest/pol-0032-g_agua-e-recursos-hidricos_p) e [gestão estratégica de risco](https://grupoatenealatam.com/). Os indicadores e pesos são hipóteses do painel, sujeitos a validação em campo.
+
 <details>
-<summary>Indicadores e regras de pontuação dos seis critérios</summary>
+<summary>Regras de referência para cheias e queimadas</summary>
 
 | Critério | Referência para a nota |
 | --- | --- |
@@ -64,7 +83,7 @@ O painel e o assistente compartilham a [rotina de cálculo](site/assets/mosler.j
 | Agressão | Variedade de eventos hídricos na MUNIC (MGRD06, 08, 11) ou parcela dos meses com ao menos 1% dos pixels queimados no ano (MapBiomas 2025). |
 | Vulnerabilidade | Média entre o percentual de extensão rodoviária sem 4G estimado pela Anatel e o percentual de medidas ausentes na MUNIC (MGRD177 e 181, 184, 186 para cheias ou 177 e 16E1, 16E2, 16E6 para queimadas). |
 
-Os critérios A e V sobem uma nota a cada 20 pontos percentuais. Os dois cenários usam medidas de ocorrência diferentes e servem à priorização inicial. Os índices não são probabilidades. A avaliação de uma rota ou ativo específico requer dados locais de exposição, alternativas de acesso, efeitos da interrupção e controles operacionais.
+Os critérios A e V sobem uma nota a cada 20 pontos percentuais. Os cenários usam medidas de ocorrência diferentes e servem à priorização inicial. Os índices não são probabilidades. A avaliação de uma rota ou ativo específico requer dados locais de exposição, alternativas de acesso, efeitos da interrupção e controles operacionais.
 
 A [memória de cálculo](https://www.nppg.org.br/patorreb/files/artigos/80659.pdf) e as [faixas de classificação](https://www.bdm.unb.br/bitstream/10483/1585/1/2008_GabrieladeCastroGilbertoPenha.pdf#page=55) são referências para a implementação.
 

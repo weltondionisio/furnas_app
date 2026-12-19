@@ -2,7 +2,7 @@ import {camadaVisivel, statusCamada} from './disponibilidade.js?v=mapa-tematico'
 import {assistenteFurnas} from './assistente.js?v=sete-dimensoes-cabecalho';
 import {FAMILIAS,integrarCatalogo} from './dimensoes.js?v=mapa-tematico';
 import {exibirReferencias} from './referencias.js';
-import {iniciarMosler} from './mosler.js?v=territorial-1';
+import {iniciarMosler} from './mosler.js?v=territorial-2';
 import {PERIMETROS} from './perimetros.js?v=prosa-objetiva4';
 import {adicionarAreasFurnas} from './areas-furnas.js?v=cabecalho';
 import {MUNICIPAL_STYLES,limitesProjeto,opcoesEnquadramento,adicionarLocalizador} from './mapa-projeto.js?v=fundos1';
