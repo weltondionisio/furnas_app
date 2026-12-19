@@ -2,7 +2,7 @@ import {camadaVisivel, statusCamada} from './disponibilidade.js?v=mapa-tematico'
 import {assistenteFurnas} from './assistente.js?v=sete-dimensoes-cabecalho';
 import {FAMILIAS,integrarCatalogo} from './dimensoes.js?v=mapa-tematico';
 import {exibirReferencias} from './referencias.js';
-import {iniciarMosler} from './mosler.js?v=ambos';
+import {iniciarMosler} from './mosler.js?v=territorial-1';
 import {PERIMETROS} from './perimetros.js?v=prosa-objetiva4';
 import {adicionarAreasFurnas} from './areas-furnas.js?v=cabecalho';
 import {MUNICIPAL_STYLES,limitesProjeto,opcoesEnquadramento,adicionarLocalizador} from './mapa-projeto.js?v=fundos1';
@@ -44,6 +44,7 @@ $$('[data-icon]').forEach(node => node.innerHTML = icon(node.dataset.icon));
 
 let catalog, censo, geo, current, configApp;
 let maps = [];
+let atualizarMosler;
 const params = new URLSearchParams(location.search);
 /** Lê as preferências de mapa registradas neste navegador. */
 const loadSaved = () => {try {return JSON.parse(localStorage.getItem('furnas-filtros') || '{}');} catch {return {};}};
@@ -344,6 +345,7 @@ function render(fit=false) {
   if(state.basemap==='calor')state.opacity=Math.max(35,state.opacity);
   current=catalog.camadas.find(l=>l.id===state.layer);if(!current)return;
   atualizarDimensoes();
+  atualizarMosler?.(state.city);
   persist();
   if($('#faixa-field'))$('#faixa-field').hidden=current.tipo!=='faixa_etaria';
   if($('#fonte-atual'))$('#fonte-atual').textContent=current.fonte;
@@ -520,7 +522,7 @@ function montarPagina({originalCatalog,extras,areas,estatisticas}) {
   const assistente=assistenteFurnas(originalCatalog,censo,configApp,extras,()=>({camada:current?.id||state.layer,municipio:state.city,faixa_etaria:state.age,pagina:page,perimetro:state.perimetro}),{areas,estatisticas},destino,cicloPagina.signal);
   if(!destino)$('[data-conteudo-pagina]').append(assistente);
   prepararDimensoes();
-  iniciarMosler($('#mosler'),catalog);
+  atualizarMosler = iniciarMosler($('#mosler'),catalog,configApp.mosler);
   renderKPIs();
   if(page==='dados'){exibirReferencias($('[data-referencias]'));setupDataPage();return;}
   if(!window.L)throw new Error('A biblioteca de mapas não foi carregada. Verifique os arquivos em assets/vendor.');

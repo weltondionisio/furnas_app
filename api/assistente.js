@@ -1,9 +1,9 @@
-import {EXPLICACAO_MOSLER} from '../site/assets/mosler.js';
+import {EXPLICACAO_MOSLER,avaliarTerritorio} from '../site/assets/mosler.js';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {createCatalog,coveragePlan,overviewPlan,modelRequest,validatePlan,buildFacts,writerEvidence,writerRequest,validateNarrative,recoverOverviewNarrative,fallbackNarrative} from '../server/assistente-core.js';
+import {scopeFor,createCatalog,coveragePlan,overviewPlan,modelRequest,validatePlan,buildFacts,writerEvidence,writerRequest,validateNarrative,recoverOverviewNarrative,fallbackNarrative} from '../server/assistente-core.js';
 import {integrarCatalogo} from '../site/assets/dimensoes.js';
 import {PERIMETROS,perimeterPlan} from '../site/assets/perimetros.js';
 import {validarAreas} from '../site/assets/areas-furnas.js';
@@ -50,6 +50,30 @@ async function readBody(req){
  if(context.perimetro&&!Object.hasOwn(PERIMETROS,context.perimetro))throw new RequestError(400,'Perímetro inválido.');
  return {question:body.pergunta.trim(),history,version:body.versao,context};
 }
+/** Consulta a mesma triagem municipal exibida no painel, inclusive sem o redator externo. */
+function consultaMosler(question,history,context,catalog) {
+ const q=question.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+ const escopo=scopeFor(question,history,context);
+ const selecao=escopo==='ambos'?'todos':escopo;
+ const cheias=/cheia|enchente|alagamento|inunda/.test(q);
+ const fogo=/queimada|fogo|incendio/.test(q);
+ const itens=avaliarTerritorio(catalog.byId,catalog.configuracao.mosler,selecao)
+   .filter(r=>cheias===fogo||r.id===(cheias?'cheias':'fogo'));
+ const metodo=/como|metodo|formula|criterios|calculad/.test(q);
+ const texto=[metodo?EXPLICACAO_MOSLER:'A triagem municipal de Furnas considera possíveis interrupções de acesso e das atividades de campo durante a implantação.'];
+ for (const id of ['cheias','fogo']) {
+  const grupo=itens.filter(r=>r.id===id);
+  if(!grupo.length)continue;
+  const valores=grupo.map(r=>r.risco? r.risco.indice+' pontos ('+r.risco.classe.toLowerCase()+') em '+r.cidade:'sem dados em '+r.cidade);
+  texto.push((id==='cheias'?'Para enchentes e alagamentos':'Para queimadas')+', o resultado foi de '+valores.join(' e ')+'.');
+ }
+ if(!metodo)texto.push('As notas usam indicadores municipais e aguardam validação operacional pela equipe de Furnas.');
+ const fatos=itens.map(r=>({id:'mosler.'+r.codigo+'.'+r.id,
+   texto:r.cidade+' · '+r.nome+' · '+Object.entries(r.notas).map(([k,v])=>k+' = '+(v??'sem dados')).join(', '),
+   fonte:'Mosler adaptado · IBGE, Novo Caged, Anatel'+(r.id==='fogo'?' e MapBiomas':''),
+   links:[{rotulo:'Ver dados e cálculo',href:'/index.html?municipio='+selecao+'#mosler'}]}));
+ return {resposta:texto.join('\n\n'),fatos,redacao:REDACAO_VERSION};
+}
 /** Configura o atendimento HTTP, a recuperação de fatos e a geração de respostas. */
 export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch,env=process.env}={}){
  const requests=new Map();
@@ -64,9 +88,8 @@ export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch
    if(origin){let o;try{o=new URL(origin);}catch{return send(403,{erro:'Origem não permitida.'});}if(o.host!==host)return send(403,{erro:'Origem não permitida.'});}
    const {question,history,version,context}=await readBody(req),catalog=await getCatalog();
    if(version!==catalog.versao)return send(409,{erro:'Os dados foram atualizados. Recarregue a página para consultar a mesma versão.'});
-   if(/\bmosler\b/i.test(question)&&/como|metodo|método|formula|fórmula/i.test(question)){
-    const fato={id:'mosler',texto:EXPLICACAO_MOSLER,fonte:'Método Mosler · parâmetros do aplicativo',links:[{rotulo:'Avaliar cenário',href:'/index.html#mosler'}]};
-    return send(200,{resposta:EXPLICACAO_MOSLER,fatos:[fato],redacao:REDACAO_VERSION});
+   if(/\bmosler\b|risco (?:de viabilidade|territorial calculado)/i.test(question)){
+    return send(200,consultaMosler(question,history,context,catalog));
    }
    const key=env.GEMINI_API_KEY?.trim();
    if(!key||key.startsWith('COLOQUE_'))return send(503,{erro:'O serviço de IA ainda não foi configurado pelo responsável pelo projeto.',codigo:'IA_NAO_CONFIGURADA'});

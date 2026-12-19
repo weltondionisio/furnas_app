@@ -80,16 +80,8 @@
 .dimensao-card small {font-size:.69rem;color:#435e56;line-height:1.25}
 #assistente-territorial {margin-block:16px;scroll-margin-top:18px}
 #mosler {margin-block:16px;scroll-margin-top:18px}
-.mosler-form {display:grid;gap:14px;padding:16px}
-.mosler-fields {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.mosler-notas {grid-template-columns:repeat(6,minmax(0,1fr))}
-.mosler-fields label {display:grid;align-content:start;gap:5px;font-weight:800;font-size:.86rem}
-.mosler-fields input,.mosler-fields select {width:100%;padding:.63rem;background:#fafcfb;border:1px solid #cbdad5;border-radius:7px;font:inherit;color:inherit}
-.mosler-fields small {font-size:.73rem;font-weight:normal;line-height:1.3;color:#4c665e}
-.mosler-result {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-.mosler-result output {font-weight:800}
-@media(max-width:1050px){.dimensoes-grade{grid-template-columns:repeat(4,minmax(0,1fr))}.mosler-notas{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){.dimensoes-grade,.mosler-fields{grid-template-columns:repeat(2,minmax(0,1fr))}[data-page="territorio"] .hero-inner{align-items:flex-start;flex-direction:column}.dimensoes-cabecalho{align-items:flex-start}}
+@media(max-width:1050px){.dimensoes-grade{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.dimensoes-grade{grid-template-columns:repeat(2,minmax(0,1fr))}[data-page="territorio"] .hero-inner{align-items:flex-start;flex-direction:column}.dimensoes-cabecalho{align-items:flex-start}}
 
 .dimensao-municipio {display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 5px;margin-block:2px;font-size:.79rem}
 .dimensao-municipio > span {font-weight:600}
@@ -175,3 +167,30 @@ main:focus{outline:none}
  .territorio-grade .map-panel .panel-title h2{font-size:.83rem}
  .territorio-grade .map-panel .map-bottom{font-size:.61rem}
 }
+
+/* O recorte do mapa e a triagem municipal usam a mesma seleção. */
+#mosler .panel-title{flex-wrap:wrap;gap:10px}
+#mosler label{display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:700}
+#mosler select{padding:7px 12px;color:inherit;background:white;border:1px solid #cbdad5;border-radius:8px;font:inherit}
+#mosler [data-resultados]{padding:14px 18px 0}
+#mosler h3{font-size:1rem;margin:0 0 8px}
+.er-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,450px),1fr));gap:12px;margin-bottom:18px;align-items:start}
+.er-grade article{border:1px solid #dae5e1;border-radius:12px;padding:14px;background:#fbfdfc;min-width:0}
+.er-cidade{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#mosler .er-cidade h3{margin:0;color:#116155}
+.er-cidade span{border-radius:6px;background:#e5efed;color:#174c41;font-size:.84rem;font-weight:800;padding:3px 9px}
+.er-valor{font-size:.8rem;color:#50655f}
+.er-valor strong{font-size:1.6rem;color:#133f39}
+.er-grade meter{display:block;width:100%;height:12px;accent-color:#08776e}
+.er-grade meter::-webkit-meter-bar{background:#e0ebe7;border:none}
+.er-grade meter::-webkit-meter-optimum-value{background:#08776e}
+.er-grade dl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;text-align:center;margin:10px 0}
+.er-grade dt{font-size:.73rem;color:#4a625e;overflow-wrap:anywhere}
+.er-grade dd{margin:0;font-size:1.03rem;font-weight:800}
+#mosler details{border-top:1px solid #dae5e1;padding-top:9px}
+#mosler summary{cursor:pointer;color:#076e62;font-size:.86rem;font-weight:800}
+#mosler details p,.er-escopo{font-size:.84rem;line-height:1.55;color:#405752;margin:10px 0 0}
+#mosler .er-metodo{padding:13px 18px}
+#mosler .er-escopo{margin:0 18px 14px}
+@media(max-width:1300px){.er-grade dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:540px){#mosler [data-resultados]{padding:12px 10px 0}.er-grade article{padding:10px}.er-grade dl{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -6,5 +6,91 @@
     "populacao_1970_pessoas",
     "populacao_1980_pessoas"
   ],
-  "anos_populacao": [1991, 2000, 2010, 2022]
+  "anos_populacao": [
+    1991,
+    2000,
+    2010,
+    2022
+  ],
+  "mosler": {
+    "arquivo": "MUNIC_Brasil_Anatel_Infraestrutura_2026.xlsx",
+    "referencias": {
+      "F": {
+        "n": 4384,
+        "cortes": [
+          4.318411361623444,
+          8.182336459318066,
+          12.969486740677713,
+          21.21275926660195
+        ]
+      },
+      "S": {
+        "n": 3015,
+        "cortes": [
+          66.53560986680702,
+          101.46248840527134,
+          141.78468958221296,
+          210.23530006215452
+        ]
+      }
+    },
+    "municipios": {
+      "1504208": {
+        "areaHa": 1512658.011987,
+        "06": true,
+        "08": true,
+        "11": false,
+        "09": 2022,
+        "1011": true,
+        "1013": true,
+        "1014": true,
+        "1015": true,
+        "1016": false,
+        "16A": true,
+        "16B": 2024,
+        "16D1": true,
+        "16D2": false,
+        "16D3": false,
+        "16D5": false,
+        "16D6": false,
+        "16D7": false,
+        "16D8": false,
+        "177": true,
+        "181": true,
+        "184": true,
+        "186": false,
+        "16E1": false,
+        "16E2": true,
+        "16E6": true
+      },
+      "1505536": {
+        "areaHa": 688446.468969,
+        "06": true,
+        "08": true,
+        "11": true,
+        "09": 2022,
+        "1011": true,
+        "1013": true,
+        "1014": true,
+        "1015": true,
+        "1016": false,
+        "16A": true,
+        "16B": 2022,
+        "16D1": true,
+        "16D2": true,
+        "16D3": true,
+        "16D5": false,
+        "16D6": true,
+        "16D7": true,
+        "16D8": false,
+        "177": false,
+        "181": true,
+        "184": false,
+        "186": true,
+        "16E1": true,
+        "16E2": true,
+        "16E6": true
+      }
+    }
+  }
 }

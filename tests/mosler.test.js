@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {calcularMosler, padronizarNota, referencia4G} from '../site/assets/mosler.js';
+import {calcularMosler, padronizarNota, avaliarTerritorio} from '../site/assets/mosler.js';
 import {createHandler,loadCatalog} from '../api/assistente.js';
 import {buildFacts,fallbackNarrative} from '../server/assistente-core.js';
 
@@ -78,12 +78,47 @@ test('Zero constatado permanece disponível e preenchimento marcado como ausente
   assert.equal(camadaVisivel(area,catalogo.codes,catalogo.censo),false);
 });
 
-test('Referência 4G conjunta preserva os valores municipais e usa a maior nota disponível para ambos', () => {
-  const camada = {tipo:'municipal',valores:{1505536:95,1504208:60}};
-  assert.deepEqual(referencia4G(camada,'todos'),{
-    municipios:[{codigo:'1505536',valor:95,nota:1},{codigo:'1504208',valor:60,nota:3}],nota:3
-  });
-  assert.equal(referencia4G(camada,'1505536').nota,1);
-  camada.disponibilidade_app={1504208:{status:'sem_informacao'}};
-  assert.equal(referencia4G(camada,'todos').nota,null);
+test('A triagem municipal preserva os quatro cenários e o recorte individual',async()=>{
+  const {byId,configuracao}=await loadCatalog();
+  const resultados=avaliarTerritorio(byId,configuracao.mosler);
+  assert.deepEqual(resultados.map(r=>r.risco.indice),[555,222,320,180]);
+  assert.deepEqual(resultados[0].notas,{F:5,S:5,P:4,E:3,A:5,V:3});
+  for(const codigo of ['1504208','1505536']){
+    assert.deepEqual(avaliarTerritorio(byId,configuracao.mosler,codigo),resultados.filter(r=>r.codigo===codigo));
+  }
+  assert.deepEqual(avaliarTerritorio(byId,configuracao.mosler,'outro'),[]);
+});
+
+test('Cada ausência invalida apenas os cenários que dependem dela',async()=>{
+  const {byId,configuracao}=await loadCatalog();
+  const config=configuracao.mosler;
+  config.municipios['1504208']['184']=null;
+  byId.get('mb_mes_fogo').territorios['1505536'].status='sem_pixels_validos';
+  assert.deepEqual(avaliarTerritorio(byId,config).map(r=>r.risco?.indice??null),[555,null,null,180]);
+  byId.delete('anatel_rod_est__malha_referencia_km');
+  assert.ok(avaliarTerritorio(byId,config).every(r=>r.risco===null));
+  assert.ok(avaliarTerritorio(byId,undefined).every(r=>r.risco===null));
+});
+
+test('As notas reagem à cobertura, preservam zero e rejeitam denominadores inválidos',async()=>{
+  const {byId,configuracao}=await loadCatalog();
+  const municipio='1505536';
+  for(const rede of ['fed','est'])byId.get('anatel_rod_'+rede+'_lote_202609__4g_km_sinal').valores[municipio]=0;
+  const [cheia]=avaliarTerritorio(byId,configuracao.mosler,municipio);
+  assert.equal(cheia.notas.V,4);
+  assert.equal(cheia.risco.indice,740);
+  byId.get('caged_2025__total__admissoes').valores[municipio]=0;
+  assert.ok(avaliarTerritorio(byId,configuracao.mosler,municipio).every(r=>r.risco===null));
+});
+
+test('A API informa o mesmo ER do painel para o cenário e o município solicitados',async()=>{
+  const catalogo=await loadCatalog();
+  const handler=createHandler({getCatalog:async()=>catalogo,env:{}});
+  const resposta={setHeader(){},end(v){this.payload=JSON.parse(v);}};
+  await handler({method:'POST',headers:{host:'localhost','content-type':'application/json'},
+    body:{pergunta:'Qual o Mosler de queimadas em Marabá?',versao:catalogo.versao}},resposta);
+  assert.equal(resposta.statusCode,200);
+  assert.match(resposta.payload.resposta,/180 pontos/);
+  assert.doesNotMatch(resposta.payload.resposta,/Parauapebas|320 pontos/);
+  assert.equal(resposta.payload.fatos.length,1);
 });
