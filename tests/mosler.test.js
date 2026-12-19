@@ -57,3 +57,23 @@ test('A comparação 4G é escrita em prosa por município mesmo sem o redator',
   assert.equal(resposta.statusCode,200);
   assert.equal(resposta.payload.resposta,texto);
 });
+
+test('Zero constatado permanece disponível e preenchimento marcado como ausente fica fora da síntese', async () => {
+  const {camadaVisivel}=await import('../site/assets/disponibilidade.js');
+  const catalogo=await loadCatalog();
+  const id='anatel_backhaul_2026__prestadoras_cabo';
+  const cabo=catalogo.byId.get(id);
+  assert.deepEqual(cabo.valores,{'1504208':0,'1505536':0});
+  assert.equal(cabo.unidade,'prestadoras');
+
+  const area={...cabo,disponibilidade_app:{'1504208':{status:'sem_informacao'}}};
+  const plano={status:'ok',acao:'resumo',variaveis:[id],categorias:[]};
+  catalogo.byId.set(id,area);
+  const fatos=buildFacts(plano,'Compare os municípios',[],catalogo);
+  assert.equal(fatos[0].estatistica.n,1);
+  assert.deepEqual(fatos[0].estatistica.valores.map(item=>item.valor),[0,null]);
+  assert.match(fallbackNarrative(fatos),/Sem dados para Marabá/);
+
+  area.disponibilidade_app['1505536']={status:'sem_informacao'};
+  assert.equal(camadaVisivel(area,catalogo.codes,catalogo.censo),false);
+});

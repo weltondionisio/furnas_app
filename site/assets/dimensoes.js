@@ -41,7 +41,8 @@ export function integrarCatalogo(catalogo, fiscal = {}, nacional = {}) {
       ? {periodo: !layer.periodo || /confirmar/i.test(layer.periodo) ? '1970–2000' : layer.periodo,
         observacao: layer.observacao?.startsWith('Climatologia. O nome do arquivo não informa') ? '' : layer.observacao}
       : {};
-    return {...layer, ...clima, familia, tema};
+    const unidade = layer.id.startsWith('anatel_backhaul_2026__prestadoras') ? 'prestadoras' : layer.unidade;
+    return {...layer, ...clima, familia, tema, unidade};
   });
   return {...catalogo, temas, camadas, ...(fiscal.metadados ? {dados_fiscais: fiscal.metadados} : {})};
 }

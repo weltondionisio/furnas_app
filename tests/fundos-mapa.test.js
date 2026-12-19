@@ -32,15 +32,24 @@ test('o fundo limpo mantém apenas água e floresta e as bases externas preserva
  assert.deepEqual(styles.transportation,[]);assert.deepEqual(styles.landcover({class:'urban'}),[]);assert(styles.landcover({class:'wood'}).fill);assert(styles.water.fill);
  await c.set('ruas');assert.match(s.created.at(-1).options.attribution,/OpenStreetMap/);assert.equal(s.created.at(-1).url,URLS_FUNDOS.ruas);
  await c.set('satelite');assert.match(s.created.at(-1).children[0].options.attribution,/Esri/);assert.match(s.created.at(-1).children[0].options.attribution,/Vantor/);
- assert.equal(FUNDOS_MAPA.length,3);assert.equal(normalizarFundo('desconhecido'),'limpo');
+ assert.equal(FUNDOS_MAPA.length,4);assert.equal(normalizarFundo('desconhecido'),'calor');
 });
 test('o seletor usa grupos de rádio independentes e permite mostrar ou ocultar a variável sem trocar o fundo',()=>{
  const doc={createElement(tag){return {tag,ownerDocument:doc,children:[],listeners:{},append(...nodes){this.children.push(...nodes);},insertAdjacentHTML(){},setAttribute(k,v){this[k]=v;},addEventListener(k,fn){this.listeners[k]=fn;},contains(target){return this===target||this.children.some(n=>n.contains?.(target));},focus(){doc.focused=this;}};},addEventListener(){}};
  const nodes=root=>[root,...root.children.flatMap(nodes)],first=doc.createElement('div'),second=doc.createElement('div'),changes=[],visibility=[];
  const a=adicionarSeletorFundo(first,{onChange:id=>changes.push(id),onVisibility:v=>visibility.push(v)}),b=adicionarSeletorFundo(second);
  const radios=root=>nodes(root).filter(n=>n.type==='radio'),one=radios(first),two=radios(second);
- assert.equal(one.length,3);assert.notEqual(one[0].name,two[0].name);
+ assert.equal(one.length,4);assert.notEqual(one[0].name,two[0].name);
  const satellite=one.find(n=>n.value==='satelite');satellite.checked=true;a.element.open=true;satellite.listeners.change();assert.deepEqual(changes,['satelite']);assert.equal(a.element.open,false);assert.equal(doc.focused.tag,'summary');
  const checkbox=nodes(first).find(n=>n.type==='checkbox');checkbox.checked=false;checkbox.listeners.change();assert.deepEqual(visibility,[false]);assert.deepEqual(changes,['satelite']);
- a.update('ruas',false);assert.deepEqual(one.map(n=>n.checked),[false,true,false]);assert.equal(checkbox.checked,false);
+ a.update('ruas',false);assert.deepEqual(one.map(n=>n.checked),[false,false,true,false]);assert.equal(checkbox.checked,false);
+});
+
+test('o mapa de calor retira o satélite e conserva as sobreposições locais',async()=>{
+ const s=scene(),c=s.controller();
+ assert(await c.set('satelite'));
+ const satelite=s.created.at(-1);
+ assert(await c.set('calor'));
+ assert(!s.map.hasLayer(satelite));
+ for(const camada of s.retained)assert(s.map.hasLayer(camada));
 });

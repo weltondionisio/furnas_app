@@ -190,7 +190,8 @@ function numericProse(f,{includeScope=true}={}){
    const locais=join(s.valores.filter(v=>number(v.valor)).map(v=>`${pair(v.valor,null,unit)} em ${v.nome_municipio}`));
    return `${withValue(description,`${registered} ${locais}`)} Entre os municípios, a média foi de ${pair(s.media,s.dp,unit)}.`;
   }
-  return withValue(description,lead)+spatial;
+  const ausente=f.tipo==='municipal'&&!f.panorama&&s.n===1?s.valores?.find(v=>!number(v.valor))?.nome_municipio:null;
+  return withValue(description,lead)+spatial+(ausente?` Sem dados para ${ausente}.`:'');
  }
  return withValue(description,`${registered} ${pair(s.media,s.dp_pixels,unit)}${f.tipo==='raster_continuo'&&!number(s.dp_pixels)&&!f.panorama?'; o DP espacial não está disponível para esta camada':''}`);
 }

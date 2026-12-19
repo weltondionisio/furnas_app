@@ -1,4 +1,5 @@
 export const FUNDOS_MAPA=Object.freeze([
+ {id:'calor',nome:'Mapa de calor',legenda:'Cores da variável selecionada'},
  {id:'limpo',nome:'Água e floresta',legenda:'Água e floresta no fundo de referência'},
  {id:'ruas',nome:'Ruas e cidades',legenda:'Ruas, cidades e referências locais'},
  {id:'satelite',nome:'Satélite',legenda:'Vista de satélite com nomes de localidades'}
@@ -10,7 +11,7 @@ export const URLS_FUNDOS=Object.freeze({
  satelite:'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
  localidades:'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'
 });
-export const normalizarFundo=id=>FUNDOS_MAPA.some(f=>f.id===id)?id:'limpo';
+export const normalizarFundo=id=>FUNDOS_MAPA.some(f=>f.id===id)?id:'calor';
 let metadataPromise;
 /** Monta os metadados visuais da camada natural. */
 function naturalMetadata(){
@@ -41,6 +42,12 @@ export function criarControleFundos(map,{leaflet=globalThis.L,metadata=naturalMe
  }
  return {async set(value){
   const id=normalizarFundo(value),run=++generation;
+  // A base neutra usa apenas os dados locais e cancela pedidos de fundos anteriores.
+  if(id==='calor'){
+   if(active)map.removeLayer(active);
+   active=null;
+   return true;
+  }
   if(!cache.has(id))cache.set(id,create(id).catch(error=>{cache.delete(id);throw error;}));
   try{
    const layer=await cache.get(id);if(run!==generation)return false;
@@ -51,9 +58,9 @@ export function criarControleFundos(map,{leaflet=globalThis.L,metadata=naturalMe
 }
 let selectorId=0;
 /** Adiciona o seletor de fundo aos controles do mapa. */
-export function adicionarSeletorFundo(container,{fundo='limpo',mostrarVariavel=true,onChange=()=>{},onVisibility=()=>{}}={}){
+export function adicionarSeletorFundo(container,{fundo='calor',mostrarVariavel=true,onChange=()=>{},onVisibility=()=>{}}={}){
  const doc=container.ownerDocument,root=doc.createElement('details'),summary=doc.createElement('summary'),panel=doc.createElement('div'),fieldset=doc.createElement('fieldset'),legend=doc.createElement('legend'),inputs=[];
- root.className='basemap-switcher';summary.className='basemap-summary';summary.textContent='Mapa';summary.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 7 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5"/></svg>');summary.setAttribute('aria-label','Escolher o mapa de fundo');panel.className='basemap-options';legend.textContent='Mapa de fundo';fieldset.append(legend);
+ root.className='basemap-switcher';summary.className='basemap-summary';summary.textContent='Mapa';summary.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 7 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5"/></svg>');summary.setAttribute('aria-label','Escolher o modo do mapa');panel.className='basemap-options';legend.textContent='Modo do mapa';fieldset.append(legend);
  for(const option of FUNDOS_MAPA){
   const label=doc.createElement('label'),input=doc.createElement('input'),text=doc.createElement('span');input.type='radio';input.name=`furnas-fundo-${selectorId}`;input.value=option.id;text.textContent=option.nome;label.append(input,text);fieldset.append(label);inputs.push(input);
   input.addEventListener('change',()=>{if(input.checked){onChange(option.id);root.open=false;summary.focus();}});
@@ -64,6 +71,12 @@ export function adicionarSeletorFundo(container,{fundo='limpo',mostrarVariavel=t
  doc.addEventListener('pointerdown',event=>{if(!root.contains(event.target))root.open=false;});
  root.addEventListener('keydown',event=>{if(event.key==='Escape'){root.open=false;summary.focus();event.stopPropagation();}});
  /** Sincroniza o estado visual dos controles. */
- const update=(value,visible)=>{for(const input of inputs)input.checked=input.value===normalizarFundo(value);checkbox.checked=visible;};update(fundo,mostrarVariavel);
+ const update=(value,visible)=>{
+  for(const input of inputs)input.checked=input.value===normalizarFundo(value);
+  const tematico=value==='calor';
+  checkbox.checked=tematico||visible;
+  checkbox.disabled=tematico;
+  visibility.hidden=tematico;
+ };update(fundo,mostrarVariavel);
  return {element:root,update};
 }

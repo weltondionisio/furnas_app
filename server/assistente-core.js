@@ -85,8 +85,9 @@ function cityName(catalog,code){return catalog.catalogo.municipios[code];}
 /** Redige a síntese estatística com unidades e recorte. */
 function summaryText(stats,unit,scope,label){
  if(!stats.n)return `${label}: informação não disponível.`;
+ if(!stats.n)return `${label}: sem dados.`;
  if(scope!=='ambos')return `${label}: ${fmt(stats.media)}${unit?' '+unit:''}.`;
- if(stats.n<2)return `${label}: ${fmt(stats.media)}${unit?' '+unit:''} no único município com informação; não há DP entre municípios calculável.`;
+ if(stats.n<2)return `${label}: ${fmt(stats.media)}${unit?' '+unit:''}.`;
  return `${label}: ${fmt(stats.media)} ± ${fmt(stats.dp)}${unit?' '+unit:''} (média ± desvio padrão amostral entre os dois municípios).`;
 }
 /** Reúne a procedência da camada para acompanhar o valor consultado. */
@@ -104,9 +105,10 @@ function sources(catalog,layer,codes){
 function links(layer,scope){const city=scope==='ambos'?'todos':scope;return [{rotulo:'Ver mapa',href:`/index.html?camada=${encodeURIComponent(layer.id)}&municipio=${city}`},{rotulo:'Ver comparação',href:`/comparacao.html?camada=${encodeURIComponent(layer.id)}`},{rotulo:'Ver indicadores',href:`/indicadores.html?camada=${encodeURIComponent(layer.id)}`}];}
 /** Busca o valor numérico por município ou por faixa etária. */
 function numericValue(catalog,layer,code,age){
+ if(statusCamada(layer,code,catalog.censo)!=='disponivel')return null;
  if(layer.tipo==='municipal')return layer.valores?.[code]??null;
  if(layer.tipo==='faixa_etaria')return catalog.censo.piramides?.[code]?.find(r=>r.grupo_idade===age)?.[layer.sexo]??null;
- return statusCamada(layer,code,catalog.censo)==='disponivel'?layer.territorios?.[code]?.estatisticas?.media??null:null;
+ return layer.territorios?.[code]?.estatisticas?.media??null;
 }
 /** Recupera a dispersão e a quantidade de pixels válidos do raster. */
 function spatialStats(catalog,layer,code){
@@ -146,7 +148,9 @@ function numericFact(catalog,layer,scope,age,details=false,compact=false){
   if(details)for(const row of values)if(number(row.n_pixels))text+=` ${row.nome_municipio}: ${fmt(row.n_pixels)} pixels válidos, mínimo ${fmt(row.minimo)} e máximo ${fmt(row.maximo)} ${layer.unidade||''}.`;
  }else if(scope==='ambos'&&!compact){
   const nomes=values.filter(r=>number(r.valor)).map(r=>`${fmt(r.valor)} ${layer.unidade||''} em ${r.nome_municipio}`);
-  if(nomes.length)text+=' Os valores foram '+nomes.join(' e ')+'.';
+  if(nomes.length)text+=' '+nomes.join(' e ')+'.';
+  const ausentes=values.filter(r=>!number(r.valor));
+  if(ausentes.length)text+=' Sem dados para '+ausentes.map(r=>r.nome_municipio).join(' e ')+'.';
  }
  if(layer.fonte==='WorldClim')text+=compact?' Climatologia.':` É uma climatologia; referência informada no app: ${layer.periodo}.`;
  if(layer.fiscal&&!compact&&typeof layer.observacao==='string')text+=' '+layer.observacao;

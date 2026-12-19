@@ -115,3 +115,7 @@
   [data-page="territorio"] .nav a {min-height:0;height:auto;border-bottom:0}
   [data-page="territorio"] .filters-panel {max-height:620px;overflow:auto}
 }
+
+/* A base neutra realça as cores da variável e dispensa imagens externas. */
+.leaflet-map.modo-calor {background:#edf2ef}
+.basemap-options label[hidden] {display:none}

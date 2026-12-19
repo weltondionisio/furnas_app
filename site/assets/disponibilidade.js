@@ -7,11 +7,13 @@ export function boundsValid(bounds) {
 }
 /** Determina se a camada tem dados suficientes para ser exibida. */
 export function statusCamada(layer, code, censo) {
+  // O estado publicado para o município prevalece sobre valores de preenchimento.
+  const estadoPublicado = layer.disponibilidade_app?.[code]?.status;
+  if (estadoPublicado && estadoPublicado !== 'disponivel') return estadoPublicado;
   if (layer.tipo === 'municipal') return number(layer.valores?.[code]) ? 'disponivel' : 'sem_informacao';
   if (layer.tipo === 'faixa_etaria') return censo.piramides?.[code]?.some(row => number(row[layer.sexo])) ? 'disponivel' : 'sem_informacao';
   const info = layer.territorios?.[code];
   if (info?.status !== 'disponivel') return info?.status || layer.status || 'aguardando_integracao';
-  if (layer.disponibilidade_app?.[code]?.status && layer.disponibilidade_app[code].status !== 'disponivel') return layer.disponibilidade_app[code].status;
   if (!info.imagem || !boundsValid(info.bounds) || !number(info.estatisticas?.n_pixels) || info.estatisticas.n_pixels <= 0) return 'visualizacao_incompleta';
   if (layer.tipo === 'raster_continuo') return number(info.estatisticas.media) && number(layer.escala?.min) && number(layer.escala?.max) && layer.escala.min <= layer.escala.max ? 'disponivel' : 'estatisticas_incompletas';
   if (layer.tipo !== 'raster_categorico') return 'tipo_nao_suportado';
