@@ -1,24 +1,59 @@
-# Observatório territorial Furnas
+# Projeto Furnas | Observatório Territorial
 
-Painel de Parauapebas (1505536) e Marabá (1504208) organizado em Política, Social, Econômica, Ambiental, Segurança, Geoespacial e infraestrutura, e Cibernética e conectividade.
+O observatório reúne mapas, indicadores e análises de **Parauapebas e Marabá**, na região de Carajás, no Pará. A equipe do Projeto Furnas pode comparar os municípios, consultar as condições ambientais dentro dos perímetros do empreendimento e identificar situações que merecem verificação em campo.
 
-## Execução local
+**[Abrir o observatório](https://furnas-app-khaki.vercel.app/)** · [Comparar municípios](https://furnas-app-khaki.vercel.app/comparacao) · [Consultar dados e fontes](https://furnas-app-khaki.vercel.app/dados) · [Ver a análise de risco](https://furnas-app-khaki.vercel.app/?municipio=todos#mosler)
 
-Execute `npm run dev` na raiz do repositório e abra o endereço mostrado no terminal. O build estático usa `npm run build`. A API do assistente lê `GEMINI_API_KEY` no servidor ou no arquivo local indicado em `.env.example`.
+## Diagnóstico multidimensional do território
 
-## Dados municipais
+A versão de dezembro de 2026 reúne **564 variáveis**. Os cartões acima do mapa permitem explorar sete dimensões. Cada valor conserva a unidade e o período da fonte original.
 
-O catálogo incorpora `site/data/recorte_nacional.json` junto às bases do Censo, FINBRA, aos rasters e às estatísticas das áreas do projeto. O recorte publica indicadores municipais agregados selecionados, com campo original, período, unidade e fonte. O catálogo e os valores exportados no site mantêm a unidade usada na planilha. Para gerar novamente a partir da base consolidada, execute:
+| Dimensão | Variáveis | Exemplos de consulta |
+| --- | ---: | --- |
+| Política | 7 | Gestão municipal e contratações públicas |
+| Social | 44 | População, escolaridade e composição domiciliar |
+| Econômica | 215 | Emprego formal, salários, receitas municipais e compensação pela mineração |
+| Ambiental | 48 | Temperatura, precipitação, vegetação, fogo e recursos hídricos |
+| Segurança | 31 | Sinistros de trânsito e registros de segurança pública |
+| Geoespacial e infraestrutura | 34 | Rodovias, saneamento, entorno urbano e uso do território |
+| Cibernética e conectividade | 185 | Cobertura móvel, sinal nas rodovias, fibra e redes de transporte |
 
-```sh
-python scripts/importar_base_nacional.py caminho/da/base.xlsx
-```
+### Como explorar os dados
 
-## Mosler
+Em **Território**, escolha a dimensão, o tema, a variável e o município. A opção **Ambos** permite visualizar os dois municípios na mesma escala. Alterne entre mapa de calor, água e floresta, ruas e cidades ou satélite. Use **Exportar esta seleção** para baixar os dados em CSV.
+
+As linhas contínuas delimitam os municípios. Os tracejados identificam as Áreas Diretamente Afetadas (ADAs) da pesquisa mineral e da proposta para o pedido de Licença Prévia. Uma medida municipal, como a receita pública, recebe uma cor por município. Já uma camada raster, como a precipitação, permite observar variações dentro de cada perímetro.
+
+Em **Comparação**, examine os dois territórios lado a lado. Em **Indicadores**, consulte a evolução da população, a pirâmide etária e os gráficos comparativos. **Dados e fontes** permite conferir a origem, o período e a disponibilidade das variáveis.
+
+## Assistente territorial
+
+O assistente fica aberto abaixo do mapa. É possível fazer perguntas em português ou espanhol, por exemplo:
+
+- Como a cobertura 4G de moradores se compara à cobertura das rodovias em Marabá?
+- Qual é a temperatura média anual na ADA da pesquisa mineral?
+- ¿Cómo se comparan los ingresos municipales de Parauapebas y Marabá?
+
+A aplicação usa geração aumentada por recuperação (RAG). O servidor identifica a variável e o recorte, recupera os dados do catálogo e calcula as estatísticas. A API do Gemini auxilia na interpretação e na redação das consultas. As respostas usam as bases integradas ao observatório, sem pesquisa na web.
+
+Em comparações numéricas, a média municipal atribui peso igual aos dois municípios. Para uma variável contínua dentro de uma ADA, a média e o desvio padrão descrevem os pixels válidos naquele perímetro. As classes de uso da terra são apresentadas por nome e participação na área analisada.
+
+## Fontes e cobertura dos dados
+
+O catálogo combina 363 indicadores do recorte nacional, 64 do Censo, 98 do FINBRA/Siconfi e 39 camadas do MapBiomas e do WorldClim. A chave de integração é o código IBGE de cada município, **1505536** para Parauapebas e **1504208** para Marabá.
+
+As fontes incluem IBGE, Tesouro Nacional, Novo Caged, PNCP, ANM, Funai, ICMBio, PRF, Sinesp e Anatel. Os [endereços das fontes](site/assets/referencias.js) estão organizados por tema. O [recorte nacional](site/data/recorte_nacional.json) registra o arquivo, a aba e o campo de origem.
+
+Um zero confirmado permanece disponível. Quando falta uma observação, o painel identifica o município sem dados. Variáveis ausentes nos dois municípios ficam fora das consultas e dos cálculos.
+
+## Triagem de risco pelo método Mosler adaptado
 
 O painel aplica a fórmula `ER = [(F × S) + (P × E)] × (A × V)` a dois cenários de interrupção de acesso e trabalho de campo durante a implantação. Enchentes e queimadas são avaliadas separadamente por município. O destaque é o maior ER completo do recorte. A equipe precisa validar os indicadores indiretos e os cortes desta triagem antes de usá-los para uma decisão de viabilidade. Os controles observados são municipais.
 
-Ao substituir a base nacional, execute também `python scripts/calibrar_mosler.py caminho/da/base.xlsx` com o mesmo arquivo do recorte nacional. O script atualiza os quintis e os campos da MUNIC em `site/data/configuracao_app.json`. O cálculo em `site/assets/mosler.js` é compartilhado pelo painel e pela API. A seção de metodologia exibe os limites e pesos. Um critério incompleto suspende o cálculo daquele cenário.
+O painel e o assistente compartilham a [rotina de cálculo](site/assets/mosler.js). Cada critério recebe uma nota de 1 a 5. Em **Ver dados e cálculo**, é possível conferir as evidências e as operações que produziram o índice. Se faltar um critério, o cenário fica sem pontuação.
+
+<details>
+<summary>Indicadores e regras de pontuação dos seis critérios</summary>
 
 | Critério | Referência para a nota |
 | --- | --- |
@@ -32,3 +67,53 @@ Ao substituir a base nacional, execute também `python scripts/calibrar_mosler.p
 Os critérios A e V sobem uma nota a cada 20 pontos percentuais. Os dois cenários usam medidas de ocorrência diferentes e servem à priorização inicial. Os índices não são probabilidades. A avaliação de uma rota ou ativo específico requer dados locais de exposição, alternativas de acesso, efeitos da interrupção e controles operacionais.
 
 A [memória de cálculo](https://www.nppg.org.br/patorreb/files/artigos/80659.pdf) e as [faixas de classificação](https://www.bdm.unb.br/bitstream/10483/1585/1/2008_GabrieladeCastroGilbertoPenha.pdf#page=55) são referências para a implementação.
+
+</details>
+
+## Execução local
+
+Com Git e **Node.js 22 ou superior**, execute no terminal:
+
+```sh
+git clone https://github.com/weltondionisio/furnas_app.git
+cd furnas_app
+npm run dev
+```
+
+Abra [localhost:5173](http://localhost:5173). O repositório já inclui os dados preparados para visualizar os mapas, os gráficos e a triagem de risco.
+
+Para habilitar as consultas ao Gemini, copie [.env.example](.env.example) para `.env.local` na raiz do projeto. Preencha `GEMINI_API_KEY` e reinicie o servidor. Na Vercel, configure essa variável no ambiente do projeto. Mantenha a chave fora do repositório e do código enviado ao navegador.
+
+## Estrutura do projeto
+
+| Diretório | Conteúdo |
+| --- | --- |
+| [site](site/) | Páginas, estilos, gráficos e mapas interativos em Leaflet |
+| [site/data](site/data/) | Catálogo, geometrias, estatísticas e parâmetros de cálculo |
+| [api](api/) e [server](server/) | Atendimento das consultas, recuperação de dados e validação das respostas |
+| [scripts](scripts/) | Importação, processamento geoespacial, calibração, servidor local e compilação |
+| [tests](tests/) | Testes automatizados do painel, dos cálculos e do assistente |
+
+### Atualização das bases
+
+Para reprocessar os dados, instale as dependências Python de [requirements.txt](requirements.txt). Ao substituir a planilha nacional, use o mesmo arquivo nas duas etapas abaixo. O primeiro comando extrai os municípios e o segundo recalcula os quintis nacionais e atualiza as respostas da MUNIC.
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/importar_base_nacional.py caminho/da/base.xlsx
+python scripts/calibrar_mosler.py caminho/da/base.xlsx
+```
+
+Os módulos `importar_censo.py` e `importar_finbra.py` tratam as planilhas demográficas e fiscais. Para atualizar mapas e perímetros, confira [configuracao_dados.json](configuracao_dados.json), importe as geometrias com `importar_adas.py` e regenere os produtos com `preparar_mapas.py`, `preparar_assistente.py` e `preparar_perimetros.py`. Confira a disponibilidade com `verificar_disponibilidade.py` antes da publicação.
+
+### Testes e publicação
+
+```sh
+npm run check
+node --test tests/*.test.js
+npm run build
+```
+
+O build copia o conteúdo de `site/` para `dist/`. A [configuração da Vercel](vercel.json) publica essa pasta e executa o assistente em `api/assistente.js`. Um servidor exclusivamente estático atende às páginas e aos mapas, mas exige uma API separada para as consultas ao assistente.
+
+Consulte os [créditos das bibliotecas e dos recursos de terceiros](THIRD_PARTY_NOTICES.md).
