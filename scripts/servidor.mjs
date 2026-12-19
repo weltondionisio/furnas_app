@@ -21,6 +21,7 @@ if(existsSync(envFile)){
 console.log(process.env.GEMINI_API_KEY?.trim()?`Gemini: chave carregada de ${keySource}.`:'Gemini: chave não configurada. Confira .env.local na pasta furnas_app.');
 const root = resolve(import.meta.dirname, '../site');
 const args=process.argv.slice(2);
+/** Lê o valor da opção informada na linha de comando. */
 const arg=name=>args.includes(name)?args[args.indexOf(name)+1]:undefined;
 const port=Number(arg('--port')||process.env.PORT||5173);
 const host=arg('--host')||'0.0.0.0';

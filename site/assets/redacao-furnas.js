@@ -2,11 +2,17 @@
 // Definições BIO conferidas na documentação oficial WorldClim; os períodos e
 // as unidades continuam sendo os publicados no catálogo específico do projeto.
 import {PERIMETROS} from './perimetros.js';
+import {FAMILIAS} from './dimensoes.js';
 export const REDACAO_VERSION='prosa-objetiva-20261207-4';
+/** Verifica se o valor é um número finito. */
 const number=v=>typeof v==='number'&&Number.isFinite(v);
+/** Remove os acentos e uniformiza a caixa para comparar textos. */
 const norm=s=>String(s??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+/** Formata os números da resposta segundo a convenção brasileira. */
 const fmt=v=>!number(v)?'indisponível':new Intl.NumberFormat('pt-BR',{maximumFractionDigits:v!==0&&Math.abs(v)<.01?6:2}).format(v);
+/** Coloca a inicial em minúscula para conectar orações. */
 const lower=s=>s?s[0].toLocaleLowerCase('pt-BR')+s.slice(1):s;
+/** Une os itens de uma enumeração com a conjunção final. */
 const join=items=>items.length<2?items.join(''):items.slice(0,-1).join(', ')+' e '+items.at(-1);
 const BIO={
  bio_01:'A temperatura média anual resume as temperaturas ao longo do ano',
@@ -52,6 +58,7 @@ const MB={
  mb_corpos:'Os tipos de corpos hídricos distinguem as categorias de água identificadas pelo produto',
  mb_irrigacao:'O sistema de irrigação identifica as modalidades de irrigação mapeadas pelo produto'
 };
+/** Explica o significado do indicador fiscal selecionado. */
 function fiscalMeaning(layer){
  const q=norm(layer.nome),nature=norm(layer.natureza||layer.nome);
  if(/fundeb/.test(nature))return 'As deduções para o FUNDEB representam a parcela registrada nessa rubrica de dedução da receita';
@@ -65,7 +72,9 @@ function fiscalMeaning(layer){
  if(/receitas de capital/.test(q))return 'As receitas de capital agrupam as entradas classificadas nessa categoria de receita orçamentária';
  return `${cleanName(layer.nome)} corresponde à rubrica de receita declarada no FINBRA/SICONFI`;
 }
+/** Retira códigos e qualificadores redundantes do nome do indicador. */
 export function cleanName(name){return String(name||'O indicador').replace(/^BIO\d+\s*[·:–-]\s*/i,'').replace(/\s*[—–]\s*(?:Receitas Brutas Realizadas|Deduções.*|Outras Deduções.*)$/i,'').replace(/\s*\([IVX]+\)(?:\s*=.*)?$/,'');}
+/** Recupera a definição usada para explicar o indicador na resposta. */
 export function meaningFor(layer){
  const id=layer.id||'',label=cleanName(layer.nome);
  if(layer.fiscal||id.startsWith('finbra_'))return fiscalMeaning(layer);
@@ -91,24 +100,29 @@ export function meaningFor(layer){
  if(id.startsWith('residencia_favelas_'))return `A população classificada como ${category} descreve a situação de residência considerada pelo levantamento`;
  return typeof layer.descricao==='string'&&layer.descricao.trim()&&!/Identificador da conta|siconfi-cor_/i.test(layer.descricao)?layer.descricao.replace(/[.\s]+$/,''):`${label} apresenta a medida publicada no catálogo da aplicação`;
 }
+/** Transforma o período dos metadados em uma expressão de leitura. */
 function periodText(f){
  if(f.fonte_nome==='WorldClim')return /confirmar|nao informad|não informad/i.test(f.periodo||'')?'Na climatologia WorldClim disponível':'Na climatologia WorldClim de '+f.periodo;
  return f.periodo?'Nos dados de '+f.periodo:'';
 }
+/** Adiciona significado e contexto ao fato consultado. */
 export function enrichFact(fact,layer){
  return {...fact,variavel:layer.id,familia:layer.familia,tipo:layer.tipo,periodo:layer.periodo,fonte_nome:layer.fonte,fiscal:layer.fiscal===true||layer.id.startsWith('finbra_'),explicacao:meaningFor(layer)};
 }
+/** Identifica a dimensão de uma evidência para organizar a resposta. */
 export function dimensionOf(fact){
  const d=norm(fact.dimensao),family=fact.familia;
+ if(Object.hasOwn(FAMILIAS,family))return family;
  if(fact.fiscal||family==='socioeconomica'||d.includes('socioeconom'))return 'socioeconomica';
  if(family==='demografica'||d.includes('demograf')||d.includes('delimitacao'))return 'demografica';
  if(family==='bioclimatica'||['ambiental','climatica'].includes(family)||d.includes('bioclim')||d.includes('climat'))return 'bioclimatica';
  return fact.perimetro?'demografica':'socioeconomica';
 }
+/** Ordena as evidências por dimensão e relevância temática. */
 export function factRank(fact){
  const d=dimensionOf(fact),id=fact.variavel||fact.id;
  let theme=Number.isFinite(fact.ordem_tema)?fact.ordem_tema:50,within=0;
- if(d==='demografica'){
+ if(d==='demografica'||d==='social'){
   if(/limites$|area_territorial/.test(id))theme=0;
   else if(/populacao_2022_pessoas/.test(id))theme=1;
   else if(/densidade_demografica/.test(id))theme=2;
@@ -119,7 +133,7 @@ export function factRank(fact){
   else if(/cor_raca/.test(id))theme=7;
   else if(/religiao/.test(id))theme=8;
   else if(/composicao_domiciliar/.test(id))theme=9;
- }else if(d==='socioeconomica'){
+ }else if(d==='socioeconomica'||d==='economica'){
   if(/alfabetizacao|instrucao/.test(id))theme=0;
   else if(/domicilios_|residencia_favelas/.test(id))theme=1;
   else if(/entorno_|transporte_/.test(id))theme=2;
@@ -134,20 +148,25 @@ export function factRank(fact){
   else if(/fogo|queimada|acumulada|cicatriz|severidade/.test(id))theme=5;
   within=/^bio_/.test(id)?Number(id.slice(-2)):0;
  }
- return [{demografica:0,socioeconomica:1,bioclimatica:2}[d],theme,within];
+ return [Object.hasOwn(FAMILIAS,d)?Object.keys(FAMILIAS).indexOf(d):({demografica:0,socioeconomica:1,bioclimatica:2}[d] ?? 99),theme,within];
 }
+/** Compara a ordem de apresentação de dois fatos. */
 export function compareFacts(a,b){const x=factRank(a),y=factRank(b);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2];}
+/** Identifica as evidências que podem compartilhar um parágrafo. */
 export function narrativeGroup(fact){
  const rank=factRank(fact),d=dimensionOf(fact),id=fact.variavel||'',prefix=id.match(/^(populacao_cor_raca|populacao_religiao|populacao_sexo|situacao_domicilio|composicao_domiciliar|alfabetizacao|instrucao|domicilios|entorno|transporte|deficiencia_autismo|residencia_favelas)_/)?.[1];
  const theme=d==='demografica'&&rank[1]<=2?'territorio_populacao':rank[1];
  return `${d}.${theme}.${fact.fiscal?'fiscal':prefix||'geral'}`;
 }
+/** Formata média e dispersão na unidade publicada. */
 function pair(mean,sd,unit){return `${fmt(mean)}${number(sd)?' ± '+fmt(sd):''}${unit?' '+unit:''}`;}
+/** Liga a definição do indicador ao valor calculado. */
 function withValue(description,value){
  const [meaning,...notes]=description.split('; '),match=meaning.match(/^(.+?)\s+(resume|descreve|representa|corresponde|relaciona|expressa|informa|indica|identifica|caracteriza|reúne|registra|distingue|agrupa|apresenta|agrupam|registram|representam)\s+(.+)$/u);
  const clause=match?`${match[1]}, que ${match[2]} ${match[3]}, `:meaning+' ';
  return clause+value+(notes.length?'; '+notes.join('; '):'')+'.';
 }
+/** Redige um parágrafo a partir da evidência numérica. */
 function numericProse(f,{includeScope=true}={}){
  const s=f.estatistica,unit=s.unidade||f.unidade||'',fullDescription=f.explicacao||cleanName(f.titulo);
  // Os nomes destas medidas já esclarecem seu significado. A definição
@@ -171,6 +190,7 @@ function numericProse(f,{includeScope=true}={}){
  }
  return withValue(description,`${registered} ${pair(s.media,s.dp_pixels,unit)}${f.tipo==='raster_continuo'&&!number(s.dp_pixels)&&!f.panorama?'; o DP espacial não está disponível para esta camada':''}`);
 }
+/** Redige a síntese das categorias encontradas. */
 function categoricalProse(f,{includeScope=true}={}){
  const description=f.explicacao||cleanName(f.titulo),s=f.estatistica;
  if(s?.perimetros){
@@ -185,6 +205,7 @@ function categoricalProse(f,{includeScope=true}={}){
  const unit=f.unidade==='% dos pixels válidos'?'%':f.unidade||'%',rows=(f.classes||[]).map(c=>`${c.categoria} com ${pair(c.media,c.n===2?c.dp:null,unit)}`);
  return `${description}. A composição dos pixels válidos reuniu ${join(rows)}.`;
 }
+/** Escolhe a redação local apropriada para o tipo de evidência. */
 export function proseForFact(f,{includePeriod=true,includeScope=true}={}){
  let text;
  if(Array.isArray(f.estatistica?.perimetros)&&!f.estatistica.perimetros.length)text=`Não há estatística fornecida para ${lower(cleanName(f.titulo))} dentro do perímetro solicitado.`;
@@ -195,6 +216,7 @@ export function proseForFact(f,{includePeriod=true,includeScope=true}={}){
  if(includePeriod&&f.periodo){const when=periodText(f);text=when+', '+lower(text);}
  return text;
 }
+/** Agrupa indicadores municipais relacionados em texto corrido. */
 function groupedMunicipalProse(group){
  if(group.length<2||group.length>8||group.some(f=>f.tipo!=='municipal'||f.fiscal||!number(f.estatistica?.media)))return null;
  const ids=group.map(f=>f.variavel),match=ids[0]?.match(/^(populacao_cor_raca|populacao_religiao|populacao_sexo|situacao_domicilio|composicao_domiciliar|alfabetizacao|instrucao|domicilios|entorno|transporte|deficiencia_autismo|residencia_favelas)_/);
@@ -221,6 +243,7 @@ function groupedMunicipalProse(group){
 }
 // Texto de reserva também é prosa: une variáveis relacionadas em parágrafos
 // legíveis em vez de despejar os registros técnicos quando o Gemini falha.
+/** Monta os parágrafos de reserva usando os valores originais. */
 export function directParagraphs(facts){
  const sorted=[...facts].sort(compareFacts),groups=new Map();
  for(const f of sorted){const key=narrativeGroup(f);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(f);}
@@ -235,12 +258,14 @@ export function directParagraphs(facts){
   const grouped=common?groupedMunicipalProse(group):null;
   if(grouped){out.push({texto:(when?when+', '+lower(grouped):grouped),fatos:group.map(f=>f.id)});continue;}
   let batch=[],body='',contextUsed=false;
+  /** Adiciona ao resultado o grupo de frases já reunido. */
   const flush=()=>{if(!batch.length)return;out.push({texto:(when&&!contextUsed?when+', '+lower(body):body),fatos:batch.map(f=>f.id)});contextUsed=true;batch=[];body='';};
   for(const f of group){const sentence=proseForFact(f,{includePeriod:!common,includeScope:false});if(batch.length&&(body.length+sentence.length>1600||batch.length>=3))flush();batch.push(f);body+=(body?' ':'')+sentence;}
   flush();
  }
  return out;
 }
+/** Distribui os parágrafos do panorama nas dimensões correspondentes. */
 export function renderOverview(paragraphs,facts){
  const byId=new Map(facts.map(f=>[f.id,f])),sections=new Map();
  for(const paragraph of paragraphs){
@@ -250,18 +275,18 @@ export function renderOverview(paragraphs,facts){
   sections.get(dimension).push({...paragraph,first:[...refs].sort(compareFacts)[0]});
  }
  const scope=facts[0]?.escopo_nome||'a região analisada',ada=facts.some(f=>f.perimetro),out=[];
- for(const dimension of ['demografica','socioeconomica','bioclimatica']){
+ for(const dimension of [...Object.keys(FAMILIAS),'demografica','socioeconomica','bioclimatica']){
   const entries=sections.get(dimension);if(!entries?.length)continue;
   entries.sort((a,b)=>compareFacts(a.first,b.first));
   let first=true,fiscalStarted=false;
   for(const entry of entries){
    let text=entry.texto.replace(/^\*\*[^\n]+\*\*\s*/,'').trim();
    if(first){
-    const intro=dimension==='demografica'?(ada?'Quanto aos dados **demográficos** e à caracterização territorial, ':`Quanto aos dados **demográficos** e ao território, considerando ${scope}, `):dimension==='socioeconomica'?'Quanto aos dados **socioeconômicos** da região, ':'Quanto aos dados **bioclimáticos** da região, ';
+    const intro=Object.hasOwn(FAMILIAS,dimension)?`Quanto à dimensão **${FAMILIAS[dimension].nome.toLocaleLowerCase('pt-BR')}**, `:dimension==='demografica'?(ada?'Quanto aos dados **demográficos** e à caracterização territorial, ':`Quanto aos dados **demográficos** e ao território, considerando ${scope}, `):dimension==='socioeconomica'?'Quanto aos dados **socioeconômicos** da região, ':'Quanto aos dados **bioclimáticos** da região, ';
     text=intro+lower(text);
     first=false;
    }
-   if(entry.first.fiscal&&!fiscalStarted){text='Por fim, ainda no aspecto socioeconômico, os dados fiscais do FINBRA/SICONFI descrevem as receitas municipais. '+text;fiscalStarted=true;}
+   if(entry.first.fiscal&&!fiscalStarted){text='Quanto às finanças municipais, os dados fiscais do FINBRA/SICONFI descrevem as receitas municipais. '+text;fiscalStarted=true;}
    out.push(text);
   }
  }

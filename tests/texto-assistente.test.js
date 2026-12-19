@@ -61,8 +61,8 @@ test('resposta moderna em prosa é mantida; limpeza não modifica números, hor�
 });
 test('arquivos de todas as páginas e do widget referenciam a atualização para evitar carregar o componente anterior do cache',async()=>{
  for(const file of ['index','comparacao','indicadores','dados']){
-  const text=await readFile(new URL(`../site/${file}.html`,import.meta.url),'utf8');assert.match(text,/app\.js\?v=prosa-objetiva4/);
+  const text=await readFile(new URL(`../site/${file}.html`,import.meta.url),'utf8');assert.match(text,/app\.js\?v=sete-dimensoes/);
  }
  const app=await readFile(new URL('../site/assets/app.js',import.meta.url),'utf8'),widget=await readFile(new URL('../site/assets/assistente.js',import.meta.url),'utf8');
- assert.match(app,/assistente\.js\?v=prosa-objetiva4/);assert.match(widget,/renderTextoAssistente\(body,text\)/);assert.doesNotMatch(widget,/el\(.*'h3'|\.body h[34]/);
+ assert.match(app,/assistente\.js\?v=sete-dimensoes/);assert.match(widget,/renderTextoAssistente\(body,text\)/);assert.doesNotMatch(widget,/el\(.*'h3'|\.body h[34]/);
 });

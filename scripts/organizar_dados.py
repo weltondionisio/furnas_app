@@ -12,6 +12,7 @@ from importar_censo import ROOT, gravar_json
 
 
 def encontrar_legenda(pasta):
+    '''Procura o arquivo de legenda junto aos dados do MapBiomas.'''
     pasta = Path(pasta)
     if (pasta / "legendas_app.json").exists():
         return pasta / "legendas_app.json"
@@ -22,12 +23,15 @@ def encontrar_legenda(pasta):
 
 
 def copiar(origem, destino):
+    '''Copia a fonte para a estrutura de dados do projeto.'''
     destino.parent.mkdir(parents=True, exist_ok=True)
     if origem.resolve() != destino.resolve():
         shutil.copy2(origem, destino)
 
 
+# Preparação das pastas que recebem os dados brutos.
 def organizar(pasta_projeto, mapbiomas_saida):
+    '''Distribui os arquivos de origem nas pastas usadas pelos scripts de importação.'''
     base = Path(pasta_projeto)
     if not base.is_dir():
         raise FileNotFoundError(f"Pasta do projeto não encontrada: {base}")

@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 
 def anel(elemento):
+ '''Lê as coordenadas de um anel do perímetro.'''
  if elemento is None or not elemento.text:raise ValueError('Anel sem coordenadas no KML.')
  pontos=[]
  for token in elemento.text.split():
@@ -19,6 +20,7 @@ def anel(elemento):
  return pontos
 
 def converter(arquivo,identificador,nome,fase,observacao):
+ '''Converte a geometria do projeto para uma feição GeoJSON.'''
  arquivo=Path(arquivo);poligonos=[];nomes=[]
  with ZipFile(arquivo) as pacote:
   for member in pacote.infolist():
@@ -38,7 +40,9 @@ def converter(arquivo,identificador,nome,fase,observacao):
  bbox=[min(p[0] for p in pontos),min(p[1] for p in pontos),max(p[0] for p in pontos),max(p[1] for p in pontos)]
  return {'type':'Feature','id':identificador,'bbox':bbox,'properties':{'id':identificador,'nome':nome,'fase':fase,'observacao':observacao,'fonte_arquivo':arquivo.name,'nomes_originais':list(dict.fromkeys(nomes)),'sha256_origem':hashlib.sha256(arquivo.read_bytes()).hexdigest(),'crs_origem':'WGS84 — coordenadas geográficas do KML','n_poligonos':len(poligonos),'n_coordenadas':len(pontos)},'geometry':geometria}
 
+# Publicação das duas geometrias usadas para delimitar análises do projeto.
 def importar(pesquisa,lp,app=ROOT):
+ '''Importa as duas áreas de influência e exporta suas geometrias e metadados.'''
  features=[
   converter(pesquisa,'ada_pesquisa_mineral','ADA da pesquisa mineral','Pesquisa mineral','Delimitação da pesquisa mineral fornecida pela equipe do projeto.'),
   converter(lp,'ada_lp_eia_rima','ADA proposta para LP — EIA/RIMA','LP a ser protocolada — EIA/RIMA','Área proposta para instruir o pedido de Licença Prévia, conforme informação da equipe. A demarcação não representa licença concedida.')

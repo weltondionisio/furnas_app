@@ -26,6 +26,7 @@ CORES_TEMPERATURA = ["#d8eee5", "#a1d1ba", "#eedca4", "#d59a65", "#ab594f"]
 
 
 def normalizar_legenda(legenda):
+    '''Padroniza o identificador e a apresentação das classes do raster.'''
     saida = {}
     for codigo, item in legenda.items():
         nome = item["rotulo"].replace("Outras Área não Vegetadas", "Outras áreas não vegetadas").replace("Outras Áreas não Vegetadas", "Outras áreas não vegetadas").replace("Sem Substância", "Sem substância associada no cadastro")
@@ -34,6 +35,7 @@ def normalizar_legenda(legenda):
 
 
 def blocos_recortados(src, geometry):
+    '''Percorre as janelas de pixels que intersectam a geometria.'''
     geometria = transform_geom("EPSG:4326", src.crs, geometry)
     try:
         limite = geometry_window(src, [geometria]).intersection(Window(0, 0, src.width, src.height))
@@ -51,6 +53,7 @@ def blocos_recortados(src, geometry):
 
 
 def estatisticas(arquivo, geometria, categorico, legenda, fator_extra=1.0):
+    '''Resume os valores válidos de uma camada recortada.'''
     contagens = Counter(); n = 0; soma = 0.0; minimo = maximo = None
     with rasterio.open(arquivo) as src:
         if src.crs is None:
@@ -86,8 +89,10 @@ def estatisticas(arquivo, geometria, categorico, legenda, fator_extra=1.0):
 
 
 def limites_geometria(geom):
+    '''Converte a extensão da geometria para os limites do mapa.'''
     coords=[]
     def visitar(x):
+        '''Percorre a geometria para reunir as coordenadas do perímetro.'''
         if isinstance(x[0],(int,float)):
             coords.append(x[:2])
         else:
@@ -98,6 +103,7 @@ def limites_geometria(geom):
 
 
 def imagem(arquivo, geometria, destino, categorico, legenda, escala_cor, max_lado=1800, fator_extra=1):
+    '''Gera a sobreposição visual do raster recortado.'''
     oeste,sul,leste,norte=limites_geometria(geometria)
     left,bottom,right,top=transform_bounds('EPSG:4326','EPSG:3857',oeste,sul,leste,norte)
     largura=right-left;altura=top-bottom
@@ -135,7 +141,9 @@ def imagem(arquivo, geometria, destino, categorico, legenda, escala_cor, max_lad
     return {"imagem":destino.relative_to(ROOT/'site').as_posix(),"bounds":[[sul,oeste],[norte,leste]],"largura":w,"altura":h}
 
 
+# Processamento local das camadas e registro do catálogo para a interface.
 def preparar(config_path=None, apenas=None):
+    '''Recorta, mede e exporta os rasters utilizados nos mapas.'''
     config=json.loads((config_path or ROOT/'configuracao_dados.json').read_text(encoding='utf-8-sig'))
     path=ROOT/'site/data/catalogo.json';catalogo=json.loads(path.read_text(encoding='utf-8'))
     geo=json.loads((ROOT/'site/data/municipios.geojson').read_text(encoding='utf-8'))

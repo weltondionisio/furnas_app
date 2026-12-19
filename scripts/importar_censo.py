@@ -13,13 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def gravar_json(caminho, conteudo):
+    '''Grava o arquivo do catálogo em JSON codificado em UTF-8.'''
     caminho.parent.mkdir(parents=True, exist_ok=True)
     temporario = caminho.with_suffix(caminho.suffix + ".tmp")
     temporario.write_text(json.dumps(conteudo, ensure_ascii=False, allow_nan=False, separators=(",", ":")), encoding="utf-8")
     temporario.replace(caminho)
 
 
+# Validação da chave municipal e das informações por faixa etária.
 def importar(planilha):
+    '''Importa os indicadores agregados e as faixas etárias do Censo.'''
     w = openpyxl.load_workbook(planilha, read_only=True, data_only=True)
     linhas = list(w["Base"].values)
     cabecalho = linhas[0]

@@ -6,16 +6,16 @@ import {FAMILIAS,integrarCatalogo} from '../site/assets/dimensoes.js';
 import {createCatalog,dataVersion,buildFacts,overviewPlan,modelRequest} from '../server/assistente-core.js';
 import {loadCatalog} from '../api/assistente.js';
 const read=async name=>JSON.parse(await readFile(new URL('../site/data/'+name,import.meta.url),'utf8'));
-const [original,censo,config,extra,fiscal]=await Promise.all(['catalogo.json','censo.json','configuracao_app.json','assistente_extra.json','finbra.json'].map(read));
+const [original,censo,config,extra,fiscal,nacional]=await Promise.all(['catalogo.json','censo.json','configuracao_app.json','assistente_extra.json','finbra.json','recorte_nacional.json'].map(read));
 const plan=id=>({status:'ok',variaveis:[id],acao:'resumo',faixa_etaria:'',categorias:[]});
-test('classificação contém os três grupos solicitados e mantém a transformação idempotente',()=>{
- assert.deepEqual(Object.values(FAMILIAS).map(v=>v.nome),['Bioclimáticos','Socioeconômicos','Demográficos']);
- const before=JSON.stringify(original),result=integrarCatalogo(original,fiscal);
+test('classificação contém as sete dimensões solicitados e mantém a transformação idempotente',()=>{
+ assert.deepEqual(Object.values(FAMILIAS).map(v=>v.nome),['Política','Social','Econômica','Ambiental','Segurança','Geoespacial e infraestrutura','Cibernética e conectividade']);
+ const before=JSON.stringify(original),result=integrarCatalogo(original,fiscal,nacional);
  assert.equal(JSON.stringify(original),before);assert.deepEqual(integrarCatalogo(result),result);
  for(const l of result.camadas)assert.equal(result.temas[l.tema].familia,l.familia);
- assert.equal(result.camadas.find(l=>l.id==='populacao_2022_pessoas').familia,'demografica');
- assert(result.camadas.filter(l=>l.tipo.startsWith('raster')).every(l=>l.familia==='bioclimatica'));
- assert(result.camadas.filter(l=>l.id.startsWith('finbra_')).every(l=>l.familia==='socioeconomica'));
+ assert.equal(result.camadas.find(l=>l.id==='populacao_2022_pessoas').familia,'social');
+ assert(result.camadas.filter(l=>l.tipo.startsWith('raster')).every(l=>l.familia==='ambiental'));
+ assert(result.camadas.filter(l=>l.id.startsWith('finbra_')).every(l=>l.familia==='economica'));
 });
 test('fonte FINBRA de 2025 preserva as 198 contas e mantém os 98 indicadores comparáveis',()=>{
  assert.equal(fiscal.metadados.exercicio,2025);assert.equal(fiscal.camadas.length,198);assert.equal(fiscal.camadas.filter(l=>l.exibir_app).length,98);
@@ -31,7 +31,7 @@ test('filtros incluem FINBRA sem perder nenhuma camada original utilizável',()=
  for(const layer of previous.layers){assert(updated.byId.has(layer.id));assert.deepEqual(updated.byId.get(layer.id).territorios,layer.territorios);}
 });
 test('catálogo do navegador e API têm a mesma assinatura, com dados fiscais incluídos',async()=>{
- const backend=await loadCatalog(),frontend=dataVersion(integrarCatalogo(original,fiscal),censo,config,extra,backend.perimetros);
+ const backend=await loadCatalog(),frontend=dataVersion(integrarCatalogo(original,fiscal,nacional),censo,config,extra,backend.perimetros);
  assert.equal(backend.versao,frontend);assert(backend.byId.has('finbra_total_receitas_receita_bruta_brl'));
  assert.notEqual(backend.versao,dataVersion(integrarCatalogo(original),censo,config,extra));
 });

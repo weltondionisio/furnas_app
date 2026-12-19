@@ -14,18 +14,18 @@ function fixture(extra=0){
  return createCatalog({municipios:{[codes[0]]:'Parauapebas',[codes[1]]:'Marabá'},temas:{finbra_receitas:{nome:'Receitas'},clima:{nome:'Clima'},educacao:{nome:'Educação'},saneamento:{nome:'Saneamento'},demografia:{nome:'População e território'}},camadas:layers},{piramides:{}},{camadas_excluidas:[]},{rasters:{bio_01:{[codes[0]]:{n_pixels:4,dp_pixels:1},[codes[1]]:{n_pixels:4,dp_pixels:2}}}},true);
 }
 const factsFor=(c,q='Compare os dois municípios')=>buildFacts(overviewPlan(q),q,[],c);
-test('prosa segue território/população, socioeconomia com fiscal ao final, e bioclimáticas mesmo com catálogo e redação em outra ordem',()=>{
+test('prosa segue a ordem das dimensões mesmo com catálogo e redação fora de ordem',()=>{
  const facts=factsFor(fixture()),e=writerEvidence(facts),draft={paragrafos:[...e.fatos].reverse().map(f=>({texto:f.texto,fatos:[f.id]}))};
  const text=validateNarrative(draft,[...facts].reverse(),e);
- const area=text.indexOf('área territorial'),pop=text.indexOf('população residente'),density=text.indexOf('densidade demográfica'),social=text.indexOf('Quanto aos dados **socioeconômicos**'),education=text.indexOf('alfabetiza'),fiscal=text.indexOf('dados fiscais do FINBRA/SICONFI'),climate=text.indexOf('Quanto aos dados **bioclimáticos**');
- assert(area>=0&&area<pop&&pop<density&&density<social&&social<education&&education<fiscal&&fiscal<climate);
- assert.doesNotMatch(text,/(?:^|\n)\s*#|Dimensão |Como ler as estatísticas|Síntese dos dados/);assert.deepEqual([...text.matchAll(/\*\*([^*]+)\*\*/g)].map(m=>m[1]),['demográficos','socioeconômicos','bioclimáticos']);
+ const area=text.indexOf('área territorial'),pop=text.indexOf('população residente'),density=text.indexOf('densidade demográfica'),social=text.indexOf('Quanto à dimensão **social**'),education=text.indexOf('alfabetiza'),fiscal=text.indexOf('dados fiscais do FINBRA/SICONFI'),climate=text.indexOf('Quanto à dimensão **ambiental**');
+ assert(social>=0&&social<pop&&pop<density&&density<education&&education<fiscal&&fiscal<climate&&climate<area);
+ assert.doesNotMatch(text,/(?:^|\n)\s*#|Dimensão |Como ler as estatísticas|Síntese dos dados/);assert.deepEqual([...text.matchAll(/\*\*([^*]+)\*\*/g)].map(m=>m[1]),['social','econômica','ambiental','geoespacial e infraestrutura']);
  assert.match(text,/5\.555,55 ± 6\.110,8 R\$ nominais/);assert.match(text,/27 ± 1,41/);assert.match(text,/26 ± 1 °C/);assert.match(text,/28 ± 2 °C/);
 });
 test('texto de reserva também é prosa explicativa com dados e DPs preservados',()=>{
  const facts=factsFor(fixture()),text=fallbackNarrative(facts);
  assert.match(text,/área territorial, que corresponde à extensão do município/);assert.match(text,/temperatura média anual apresentou média municipal/);
- assert.equal((text.match(/Quanto aos dados \*\*socioeconômicos\*\*/g)||[]).length,1);assert.equal((text.match(/Quanto aos dados \*\*bioclimáticos\*\*/g)||[]).length,1);
+ assert.equal((text.match(/Quanto à dimensão \*\*social\*\*/g)||[]).length,1);assert.equal((text.match(/Quanto à dimensão \*\*ambiental\*\*/g)||[]).length,1);
  for(const fact of facts)for(const required of fact.obrigatorio||[])assert(text.replace(/\s/g,'').includes(required.replace(/\s/g,'')),required);
  assert.doesNotMatch(text,/BIO1 ·|média ± desvio padrão amostral entre os dois municípios/);
 });
@@ -41,7 +41,7 @@ test('definições explicam medidas sem inferir risco, causas, despesas ou novos
  assert.match(meaningFor({id:'bio_04'}),/diferente do DP espacial/);
  assert.match(meaningFor({id:'finbra_total_deducao',nome:'Outras Deduções',natureza:'Outras Deduções da Receita',fiscal:true}),/abatimentos declarados/);
  const request=writerRequest('Compare os dois municípios',[],factsFor(c),writerEvidence(factsFor(c)));
- assert.match(request.systemInstruction.parts[0].text,/Não escreva títulos, subtítulos/);assert.match(request.systemInstruction.parts[0].text,/FINBRA\/SICONFI no final/);assert(!('tools' in request));
+ assert.match(request.systemInstruction.parts[0].text,/Não escreva títulos, subtítulos/);assert.match(request.systemInstruction.parts[0].text,/receitas e deduções do FINBRA separadamente/);assert(!('tools' in request));
  assert.match(request.systemInstruction.parts[0].text,/Não some contas agregadas/);assert.match(request.systemInstruction.parts[0].text,/sem acrescentar avisos sobre dados ausentes/);
 });
 test('panorama sem DP preparado conserva a média validada e dispensa ressalvas automáticas',()=>{
@@ -67,7 +67,7 @@ test('API redige relatórios longos por dimensão e recupera só a parte que fal
   return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify({paragrafos:input.fatos.map(f=>({texto:f.texto,fatos:[f.id]}))})}]}}]});
  }}),res={setHeader(){},end(v){this.payload=JSON.parse(v);}};
  await handler({method:'POST',headers:{host:'localhost','content-type':'application/json'},body:{pergunta:'Compare os dois municípios',versao:c.versao,historico:[],contexto:{}}},res);
- assert.equal(res.statusCode,200);assert.equal(requests.length,3);assert.equal(res.payload.pesquisa_web,false);
+ assert.equal(res.statusCode,200);assert.equal(requests.length,4);assert.equal(res.payload.pesquisa_web,false);
  assert.match(res.payload.resposta,/5\.555,55 ± 6\.110,8/);assert.match(res.payload.resposta,/27 ± 1,41/);assert.match(res.payload.resposta,/Condição 41/i);
- assert(res.payload.resposta.indexOf('Quanto aos dados **socioeconômicos**')<res.payload.resposta.indexOf('Quanto aos dados **bioclimáticos**'));assert.doesNotMatch(res.payload.resposta,/^\*\*[^*]+\*\*$/m);
+ assert(res.payload.resposta.indexOf('Quanto à dimensão **social**')<res.payload.resposta.indexOf('Quanto à dimensão **ambiental**'));assert.doesNotMatch(res.payload.resposta,/^\*\*[^*]+\*\*$/m);
 });

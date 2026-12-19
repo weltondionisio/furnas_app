@@ -1,8 +1,10 @@
+import {EXPLICACAO_MOSLER} from '../site/assets/mosler.js';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {createCatalog,overviewPlan,modelRequest,validatePlan,buildFacts,writerEvidence,writerRequest,validateNarrative,recoverOverviewNarrative,fallbackNarrative} from '../server/assistente-core.js';
+import {integrarCatalogo} from '../site/assets/dimensoes.js';
 import {PERIMETROS,perimeterPlan} from '../site/assets/perimetros.js';
 import {validarAreas} from '../site/assets/areas-furnas.js';
 import {dimensionOf,REDACAO_VERSION} from '../server/redacao-furnas.js';
@@ -11,21 +13,26 @@ const root=existsSync(resolve(process.cwd(),'site/data/catalogo.json'))?process.
 // Mesmo modelo declarado em api/assistente.js e .env.example do Regenera (branch main).
 // Fixo aqui para evitar que uma GEMINI_MODEL antiga do Windows altere o modelo.
 const GEMINI_MODEL_REGENERA='gemini-3.5-flash-lite';
+/** Carrega os dados da API e verifica as assinaturas das camadas espaciais. */
 export async function loadCatalog(dataDir=resolve(root,'site/data')){
- const [raw,censo,config,extraRaw,fiscalRaw,areasRaw,statsRaw]=await Promise.all([
+ const [raw,censo,config,extraRaw,fiscalRaw,areasRaw,statsRaw,nacionalRaw]=await Promise.all([
   readFile(resolve(dataDir,'catalogo.json'),'utf8'),readFile(resolve(dataDir,'censo.json'),'utf8'),readFile(resolve(dataDir,'configuracao_app.json'),'utf8'),
   readFile(resolve(dataDir,'assistente_extra.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;}),
   readFile(resolve(dataDir,'finbra.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;}),
   readFile(resolve(dataDir,'areas_furnas.geojson'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;}),
-  readFile(resolve(dataDir,'estatisticas_adas.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;})
+  readFile(resolve(dataDir,'estatisticas_adas.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;}),
+  readFile(resolve(dataDir,'recorte_nacional.json'),'utf8').catch(error=>{if(error.code==='ENOENT')return '{}';throw error;})
  ]);
  const extra=JSON.parse(extraRaw),valid=extra.catalogo_sha256===createHash('sha256').update(raw).digest('hex');
  const areas=JSON.parse(areasRaw),estatisticas=JSON.parse(statsRaw);
  if(areas.type)validarAreas(areas);
  const perimetrosValidos=areas.type==='FeatureCollection'&&estatisticas.versao===1&&estatisticas.catalogo_sha256===createHash('sha256').update(raw).digest('hex')&&estatisticas.areas_sha256===createHash('sha256').update(areasRaw).digest('hex');
- return createCatalog(JSON.parse(raw),JSON.parse(censo),JSON.parse(config),extra,valid,JSON.parse(fiscalRaw),{areas,estatisticas},perimetrosValidos);
+ // O catálogo bruto continua sendo usado nas assinaturas dos dados espaciais.
+ const integrado=integrarCatalogo(JSON.parse(raw),JSON.parse(fiscalRaw),JSON.parse(nacionalRaw));
+ return createCatalog(integrado,JSON.parse(censo),JSON.parse(config),extra,valid,{},{areas,estatisticas},perimetrosValidos);
 }
 class RequestError extends Error{constructor(status,message){super(message);this.status=status;}}
+/** Valida a pergunta, o histórico e o contexto recebidos pela API. */
 async function readBody(req){
  if(!String(req.headers['content-type']||'').toLowerCase().startsWith('application/json'))throw new RequestError(415,'Envie uma pergunta no formato JSON.');
  let body=req.body;
@@ -43,10 +50,12 @@ async function readBody(req){
  if(context.perimetro&&!Object.hasOwn(PERIMETROS,context.perimetro))throw new RequestError(400,'Perímetro inválido.');
  return {question:body.pergunta.trim(),history,version:body.versao,context};
 }
+/** Configura o atendimento HTTP, a recuperação de fatos e a geração de respostas. */
 export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch,env=process.env}={}){
  const requests=new Map();
  return async function handler(req,res){
   const deadline=Date.now()+52000;
+  /** Escreve a resposta JSON com o código HTTP indicado. */
   const send=(status,data)=>{res.statusCode=status;res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(data));};
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Furnas-Redacao',REDACAO_VERSION);
   if(req.method!=='POST'){res.setHeader('Allow','POST');return send(405,{erro:'Método não permitido.'});}
@@ -55,12 +64,17 @@ export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch
    if(origin){let o;try{o=new URL(origin);}catch{return send(403,{erro:'Origem não permitida.'});}if(o.host!==host)return send(403,{erro:'Origem não permitida.'});}
    const {question,history,version,context}=await readBody(req),catalog=await getCatalog();
    if(version!==catalog.versao)return send(409,{erro:'Os dados foram atualizados. Recarregue a página para consultar a mesma versão.'});
+   if(/\bmosler\b/i.test(question)&&/como|metodo|método|formula|fórmula/i.test(question)){
+    const fato={id:'mosler',texto:EXPLICACAO_MOSLER,fonte:'Método Mosler · parâmetros do aplicativo',links:[{rotulo:'Avaliar cenário',href:'/index.html#mosler'}]};
+    return send(200,{resposta:EXPLICACAO_MOSLER,fatos:[fato],redacao:REDACAO_VERSION});
+   }
    const key=env.GEMINI_API_KEY?.trim();
    if(!key||key.startsWith('COLOQUE_'))return send(503,{erro:'O serviço de IA ainda não foi configurado pelo responsável pelo projeto.',codigo:'IA_NAO_CONFIGURADA'});
    const model=GEMINI_MODEL_REGENERA;
    const ip=String(req.headers['x-forwarded-for']||req.socket?.remoteAddress||'local').split(',')[0].slice(0,100),now=Date.now(),prior=requests.get(ip);
    if(!prior||prior.until<now)requests.set(ip,{n:1,until:now+60000});else{if(prior.n>=12)return send(429,{erro:'Muitas perguntas em sequência. Aguarde um minuto e tente novamente.'});prior.n++;}
    if(requests.size>10000)for(const [k,v] of requests)if(v.until<now)requests.delete(k);
+   /** Consulta o Gemini respeitando o prazo e interpreta o JSON retornado. */
    async function generate(request){
     const remaining=deadline-Date.now();if(remaining<500)throw new RequestError(504,'A consulta demorou mais que o esperado. Tente novamente.');
     const response=await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(request),signal:AbortSignal.timeout(Math.min(request.generationConfig?.maxOutputTokens>7000?45000:25000,remaining))});
@@ -95,7 +109,7 @@ export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch
      const evidence=writerEvidence(facts);
      // Relatórios completos são redigidos por dimensão, em paralelo e sob o
      // mesmo prazo da requisição. Isso evita truncar um relatório extenso.
-     const batches=facts.some(f=>f.panorama)&&facts.length>40?['demografica','socioeconomica','bioclimatica'].map(d=>facts.filter(f=>dimensionOf(f)===d)).filter(group=>group.length):[facts];
+     const batches=facts.some(f=>f.panorama)&&facts.length>40?[...new Set(facts.map(dimensionOf))].map(d=>facts.filter(f=>dimensionOf(f)===d)).filter(group=>group.length):[facts];
      const drafts=await Promise.allSettled(batches.map(group=>{
       const ids=new Set(group.map(f=>f.id)),subset={fatos:evidence.fatos.filter(f=>ids.has(f.id)),valores:Object.fromEntries(Object.entries(evidence.valores).filter(([,v])=>ids.has(v.fato)))};
       return generate(writerRequest(question,history,group,subset)).then(draft=>{

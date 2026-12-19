@@ -13,16 +13,20 @@ import openpyxl
 ROOT=Path(__file__).resolve().parents[1]
 
 def gravar(path,data):
+    '''Grava a estrutura de dados em JSON codificado em UTF-8.'''
     path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_suffix('.tmp.json');tmp.write_text(json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':')),encoding='utf-8');tmp.replace(path)
 
 def ler(path,padrao=None):
+    '''Lê o JSON local, usando o valor padrão quando previsto.'''
     return json.loads(path.read_text(encoding='utf-8-sig')) if path.exists() else padrao
 
 def assinatura(data):
+    '''Gera a assinatura usada para relacionar a estatística à versão dos dados.'''
     return hashlib.sha256(json.dumps(data,ensure_ascii=False,sort_keys=True,default=str).encode()).hexdigest()
 
 def origem_raster(app,layer,code,local):
+    '''Localiza o GeoTIFF de origem da camada e do município.'''
     pasta=app/'dados_brutos'/('worldclim' if layer['id'].startswith('bio_') else 'mapbiomas')
     candidatos=[]
     if layer['id'].startswith('bio_'):candidatos.append(pasta/f"Bio_{int(layer['id'][-2:]):02d}_recorte.tif")
@@ -39,6 +43,7 @@ def origem_raster(app,layer,code,local):
     return next((p for p in candidatos if p.is_file()),None)
 
 def medir(arquivo,geometria,layer,code,fator):
+    '''Calcula estatísticas nos pixels válidos dentro da geometria selecionada.'''
     import rasterio
     from rasterio.features import geometry_mask, geometry_window
     from rasterio.warp import transform_geom
@@ -91,6 +96,7 @@ def medir(arquivo,geometria,layer,code,fator):
         return result
 
 def planilha_info(app,censo,camadas,arquivo=None):
+    '''Reúne a procedência dos dados municipais para o assistente.'''
     pasta=app/'dados_brutos/censo';nome=censo.get('qualidade',{}).get('arquivo_origem')
     p=Path(arquivo) if arquivo else pasta/str(nome or 'Censo_2022_Parauapebas_Maraba_Unificado.xlsx')
     if not p.exists():raise FileNotFoundError('Planilha de origem não encontrada em dados_brutos/censo.')
@@ -108,7 +114,9 @@ def planilha_info(app,censo,camadas,arquivo=None):
         return {'arquivo':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'abas':w.sheetnames,'aba_principal':'Base','n_linhas':len(registros),'n_colunas':len(header),'n_municipios':len({str(r.get('codigo_municipio')) for r in registros}),'variaveis_no_app':[c['id'] for c in camadas if c['id'] in header],'regra':'valores municipais repetidos por faixa etária são usados uma vez por município; nunca são somados entre linhas repetidas'}
     finally:w.close()
 
+# Consolidação da procedência e das estatísticas recuperadas pelo assistente.
 def preparar(app=None,ler_rasters=True,planilha=None):
+    '''Prepara as estatísticas e as fontes consultadas pelo assistente.'''
     app=Path(app or ROOT).resolve();data=app/'site/data';catpath=data/'catalogo.json';raw=catpath.read_bytes();catalogo=json.loads(raw.decode('utf-8-sig'));censo=ler(data/'censo.json',{});cfg=ler(data/'configuracao_app.json',{})
     old=ler(data/'assistente_extra.json',{});local=ler(app/'dados_brutos/mapbiomas/catalogo_local.json',{});config=ler(app/'configuracao_dados.json',{});geo=ler(data/'municipios.geojson',{})
     geometrias={str(f['properties']['codigo_municipio']):f['geometry'] for f in geo.get('features',[])}

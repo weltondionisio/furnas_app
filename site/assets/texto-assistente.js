@@ -1,12 +1,15 @@
 import {PERIMETROS,perimeterScopeFor} from './perimetros.js?v=prosa-objetiva4';
 import {REDACAO_VERSION,enrichFact,directParagraphs,proseForFact,renderOverview} from './redacao-furnas.js?v=prosa-objetiva4';
 export {REDACAO_VERSION};
-const dimensions=/^(demográficos|socioeconômicos|bioclimáticos)$/iu;
+const dimensions=/^(demográficos|socioeconômicos|bioclimáticos|política|social|econômica|ambiental|segurança|geoespacial e infraestrutura|cibernética e conectividade)$/iu;
+/** Identifica títulos antigos que devem entrar como texto corrido. */
 const legacyHeading=line=>/^\s*#{1,6}\s/.test(line)||/^\s*\*\*[^*\n]+\*\*\s*$/.test(line);
+/** Separa a resposta em parágrafos exibíveis. */
 export function paragrafosDaResposta(text){
  return String(text??'').replace(/\r/g,'').split(/\n\s*\n/).map(block=>block.split('\n').filter(line=>!legacyHeading(line)&&!/^Síntese dos dados integrados ao app/i.test(line.trim())).map(line=>line.replace(/^\s*[-*•]\s+/,'').trim()).join(' ').replace(/~~([^~]+)~~/g,'$1').replace(/\*\*([^*\n]+)\*\*/g,(_,word)=>dimensions.test(word)?`**${word}**`:word).trim()).filter(Boolean);
 }
 // Somente parágrafos e ênfase nas dimensões. Nenhum texto vindo da API vira HTML.
+/** Exibe o texto da resposta sem interpretar HTML recebido. */
 export function renderTextoAssistente(body,text){
  const doc=body.ownerDocument;
  for(const paragraph of paragrafosDaResposta(text)){
@@ -19,9 +22,11 @@ export function renderTextoAssistente(body,text){
   body.append(p);
  }
 }
+/** Identifica a camada referenciada no fato recebido. */
 function layerFor(f,catalogo){
  return catalogo.camadas?.find(l=>f.variavel===l.id||f.titulo===l.nome||f.id===`variavel.${l.id}`||f.id?.startsWith(`variavel.${l.id}.`)||f.id?.startsWith(`classes.${l.id}.`)||f.id?.endsWith(`.variavel.${l.id}`));
 }
+/** Redige a descrição local a partir dos metadados do perímetro. */
 function metadataProse(f,ids){
  return ids.map(id=>{
   const name=PERIMETROS[id],part=String(f.texto||'').split(name)[1]?.split(/ADA da /)[0]||'',area=part.match(/Área vetorial geodésica:\s*([\d.,]+)\s*ha/i)?.[1];
@@ -31,6 +36,7 @@ function metadataProse(f,ids){
 // Compatibilidade com respostas de um servidor ainda no formato anterior.
 // A prosa é reconstruída com os valores já fornecidos nos fatos, sem inventar
 // medições ou calcular estatísticas diferentes das que a API forneceu.
+/** Seleciona a versão da resposta apropriada para a conversa. */
 export function respostaParaExibir(payload,catalogo,question='',history=[],context={}){
  const raw=String(payload.resposta||''),facts=Array.isArray(payload.fatos)?payload.fatos:[];
  const legacy=/(?:^|\n)\s*(?:#{1,6}\s|\*\*(?:Panorama de|Dimensão |Delimitação |Como ler))/u.test(raw)||/\bBIO\d+\s*·/.test(raw)||/ADA da pesquisa mineral:\s*\d/u.test(raw);

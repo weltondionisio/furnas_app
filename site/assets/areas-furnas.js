@@ -5,6 +5,7 @@ export const AREA_STYLES=Object.freeze({
  ada_lp_eia_rima:{rotulo:'ADA · LP proposta (EIA/RIMA)',color:'#C56A08',dashArray:'4 4',hint:'Enquadrar e selecionar a área proposta para a Licença Prévia, a ser protocolada. Não indica licença concedida.'}
 });
 const requests=new Map();
+/** Valida os identificadores e geometrias das áreas do projeto. */
 export function validarAreas(data){
  const ids=Object.keys(AREA_STYLES),found=new Set();
  if(data?.type!=='FeatureCollection'||!Array.isArray(data.features)||data.features.length!==ids.length)throw new Error('Esperadas as duas ADAs do Projeto Furnas.');
@@ -24,6 +25,7 @@ export function validarAreas(data){
  }
  return data;
 }
+/** Carrega e valida o arquivo geográfico das áreas de Furnas. */
 export function carregarAreas(sourceUrl,fetchImpl=globalThis.fetch){
  const key=String(sourceUrl);
  if(!requests.has(key)){
@@ -35,6 +37,7 @@ export function carregarAreas(sourceUrl,fetchImpl=globalThis.fetch){
  }
  return requests.get(key);
 }
+/** Instala as áreas do projeto como sobreposição no mapa. */
 export async function adicionarAreasFurnas(map,legend,sourceUrl,{leaflet=globalThis.L,fetchImpl=globalThis.fetch,onSelect=()=>{}}={}){
  const data=await carregarAreas(sourceUrl,fetchImpl);
  for(const [name,z] of [['furnasAreaCasing',440],['furnasAreas',450]]){
@@ -44,6 +47,7 @@ export async function adicionarAreasFurnas(map,legend,sourceUrl,{leaflet=globalT
  const outlines=leaflet.geoJSON(data,{pane:'furnasAreas',interactive:false,style:feature=>({color:AREA_STYLES[feature.properties.id].color,dashArray:AREA_STYLES[feature.properties.id].dashArray,lineCap:'butt',weight:3.2,opacity:1,fill:false,smoothFactor:0})}).addTo(map);
  const doc=legend.ownerDocument,keys=doc.createElement('div');keys.className='project-area-keys';
  legend.setAttribute('aria-label','Cores dos limites municipais e das áreas Furnas');
+ /** Enquadra o perímetro solicitado. */
  const focus=id=>{
   const area=outlines.getLayers().find(layer=>layer.feature.properties.id===id),bounds=area?.getBounds();
   if(bounds?.isValid()){

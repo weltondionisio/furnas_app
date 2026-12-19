@@ -13,14 +13,17 @@ from PIL import Image
 
 
 def numero(valor):
+    '''Verifica se o dado pode ser usado como valor numérico.'''
     return isinstance(valor, (int, float)) and not isinstance(valor, bool) and math.isfinite(valor)
 
 
 def limites_validos(bounds):
+    '''Confere a ordem e os intervalos das coordenadas do raster.'''
     return isinstance(bounds, list) and len(bounds) == 2 and all(isinstance(p, list) and len(p) == 2 and all(numero(v) for v in p) for p in bounds) and -90 <= bounds[0][0] < bounds[1][0] <= 90 and -180 <= bounds[0][1] < bounds[1][1] <= 180
 
 
 def verificar_territorio(camada, codigo, censo, site, verificar_imagem):
+    '''Verifica se os dados e a imagem da camada estão disponíveis para o município.'''
     tipo = camada.get('tipo')
     if tipo == 'municipal':
         ok = numero(camada.get('valores', {}).get(codigo))
@@ -65,7 +68,9 @@ def verificar_territorio(camada, codigo, censo, site, verificar_imagem):
     return verificar_imagem(caminho)
 
 
+# Conferência dos valores e arquivos necessários para publicar cada camada.
 def auditar(app=None, aplicar=True):
+    '''Confere o catálogo publicado e registra as pendências de visualização.'''
     app = Path(app or Path(__file__).resolve().parents[1]).resolve()
     site = app/'site'
     arquivo = site/'data/catalogo.json'
@@ -82,6 +87,7 @@ def auditar(app=None, aplicar=True):
 
     @lru_cache(maxsize=None)
     def verificar_imagem(caminho):
+        '''Confere se a imagem necessária para a camada existe no site.'''
         if not caminho.is_file():
             return 'imagem_ausente', 'PNG preparado não encontrado: '+caminho.name
         try:

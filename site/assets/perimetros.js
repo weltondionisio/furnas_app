@@ -8,12 +8,14 @@ export const isOverviewFollowup=text=>{
  const q=normalizar(text);
  return !/\b(liste|listar|quais|catalogo)\b/.test(q)&&/\b(?:mais|outras?|varias?|diferentes|todas?|demais)\s+(?:as\s+)?variaveis\b|\b(?:nao apenas|nao somente)\s+(?:o\s+)?territorio\b|\bmais informacoes\b/.test(q);
 };
+/** Identifica os perímetros citados na pergunta. */
 function nomes(text){
  const q=normalizar(text),ids=[];
  if(/ada_pesquisa_mineral|\bpesquisa\s+mineral\b|\bada\s+mineral\b|\b(?:ada|perimetro|poligono)\s+(?:(?:da|de|do|para a)\s+)?pesquisa\b|\blopm\b|\b(?:investigacion|exploracion)\s+mineral\b/.test(q))ids.push('ada_pesquisa_mineral');
  if(/ada_lp_eia_rima|\blp\b|\beia\s*[/ -]?\s*rima\b|\blicen[çc]a\s+previa\b|\blicencia\s+previa\b/.test(q))ids.push('ada_lp_eia_rima');
  return ids;
 }
+/** Resolve o perímetro explicitamente solicitado ou retomado do histórico. */
 export function perimeterScopeFor(question,history=[],context={}){
  const q=normalizar(question),explicit=nomes(q);
  // Uma pergunta municipal explícita continua municipal, mesmo com uma ADA selecionada.
@@ -42,9 +44,11 @@ export function perimeterScopeFor(question,history=[],context={}){
  }
  return null;
 }
+/** Monta o plano de consulta local para o perímetro. */
 export function perimeterPlan(question,history=[],context={}){
  const scope=perimeterScopeFor(question,history,context);if(!scope)return null;
  const q=normalizar(question).replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+ /** Prepara a ação e os parâmetros da consulta ao perímetro. */
  const plan=acao=>({status:'ok',variaveis:[],acao,faixa_etaria:'',categorias:[]});
  if(scope==='especificar_ada')return plan('perimetro');
  if(isOverviewFollowup(question))return plan('panorama');
@@ -54,6 +58,7 @@ export function perimeterPlan(question,history=[],context={}){
  if(/^(qual|cual|quanto|cuanto|informe|informa|mostre|muestra|diga|me|e|a|o|es|e|sao|ainda|area|tamanho|extensao|superficie|hectares|ha|dimensao|territorio|fase|situacao|da|do|de|em|en|o|as|os|las|los|el|la|tem|tiene|total|projeto|furnas|\s)+$/.test(rest))return plan('perimetro');
  return null;
 }
+/** Reconhece perguntas sobre interseção com limites municipais. */
 export function asksMunicipalIntersection(question){
  const q=normalizar(question);
  return /\bmaraba\b|\bparauapebas\b|\b1504208\b|\b1505536\b/.test(q)&&/\b(parte|porcao|trecho|intersecao|interseccao|interseccion|intersecta|apenas|somente|so|dentro|contida|contido|pertence|pertencente|em|en|no municipio|na cidade)\b/.test(q);

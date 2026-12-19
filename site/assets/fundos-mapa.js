@@ -12,12 +12,16 @@ export const URLS_FUNDOS=Object.freeze({
 });
 export const normalizarFundo=id=>FUNDOS_MAPA.some(f=>f.id===id)?id:'limpo';
 let metadataPromise;
+/** Monta os metadados visuais da camada natural. */
 function naturalMetadata(){
  return metadataPromise ||= fetch('https://tiles.openfreemap.org/planet/latest',{signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw new Error('Fundo de referência indisponível.');return r.json();}).catch(error=>{metadataPromise=null;throw error;});
 }
+/** Gerencia a troca entre os fundos de mapa disponíveis. */
 export function criarControleFundos(map,{leaflet=globalThis.L,metadata=naturalMetadata,onError=()=>{}}={}){
  const cache=new Map();let generation=0,active=null;
+ /** Acompanha a disponibilidade da camada carregada. */
  const watch=(layer,nome)=>{let errors=0;layer.on('tileerror',()=>{if(map.hasLayer(layer)&&++errors===4)onError(`O fundo ${nome} não carregou. Tente outra opção de mapa.`);});return layer;};
+ /** Instancia o fundo de mapa pedido. */
  async function create(id){
   const options={pane:'naturalBase',maxZoom:17,referrerPolicy:'strict-origin-when-cross-origin'};
   if(id==='ruas')return watch(leaflet.tileLayer(URLS_FUNDOS.ruas,{...options,maxNativeZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}),'de ruas');
@@ -46,6 +50,7 @@ export function criarControleFundos(map,{leaflet=globalThis.L,metadata=naturalMe
  }};
 }
 let selectorId=0;
+/** Adiciona o seletor de fundo aos controles do mapa. */
 export function adicionarSeletorFundo(container,{fundo='limpo',mostrarVariavel=true,onChange=()=>{},onVisibility=()=>{}}={}){
  const doc=container.ownerDocument,root=doc.createElement('details'),summary=doc.createElement('summary'),panel=doc.createElement('div'),fieldset=doc.createElement('fieldset'),legend=doc.createElement('legend'),inputs=[];
  root.className='basemap-switcher';summary.className='basemap-summary';summary.textContent='Mapa';summary.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 7 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5"/></svg>');summary.setAttribute('aria-label','Escolher o mapa de fundo');panel.className='basemap-options';legend.textContent='Mapa de fundo';fieldset.append(legend);
@@ -58,6 +63,7 @@ export function adicionarSeletorFundo(container,{fundo='limpo',mostrarVariavel=t
  panel.append(fieldset,visibility);root.append(summary,panel);container.append(root);
  doc.addEventListener('pointerdown',event=>{if(!root.contains(event.target))root.open=false;});
  root.addEventListener('keydown',event=>{if(event.key==='Escape'){root.open=false;summary.focus();event.stopPropagation();}});
+ /** Sincroniza o estado visual dos controles. */
  const update=(value,visible)=>{for(const input of inputs)input.checked=input.value===normalizarFundo(value);checkbox.checked=visible;};update(fundo,mostrarVariavel);
  return {element:root,update};
 }

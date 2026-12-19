@@ -59,3 +59,59 @@
 .basemap-switcher{position:absolute;top:12px;left:56px;z-index:810;font-size:12px;color:#233a3b}.basemap-summary{display:flex;align-items:center;gap:6px;list-style:none;padding:8px 11px;border:1px solid #d4dfdc;border-radius:8px;background:#fffffff5;box-shadow:0 2px 8px #14352a13;font-weight:800;cursor:pointer;line-height:1.25}.basemap-summary::-webkit-details-marker{display:none}.basemap-summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}.basemap-summary svg{width:16px;height:16px}
 .basemap-options{position:absolute;top:calc(100% + 7px);left:0;width:210px;padding:12px;background:#fffffff5;border:1px solid #d4dfdc;border-radius:10px;box-shadow:0 5px 20px #12382b1a}.basemap-options fieldset{margin:0;padding:0;border:0}.basemap-options legend{font-size:11px;color:#536e64;font-weight:800;margin-bottom:6px}.basemap-options label{display:flex;gap:8px;align-items:center;margin:0;padding:7px 0;font-size:12px;font-weight:600;cursor:pointer}.basemap-options input{width:15px;height:15px;margin:0;accent-color:var(--teal)}.basemap-options .basemap-visibility{margin-top:8px;padding-top:12px;border-top:1px solid var(--line)}
 @media(max-width:639px){.basemap-switcher{top:10px;left:54px}.basemap-summary{padding:8px 9px}.basemap-options{width:200px}}
+
+/* A página principal reúne dimensões, mapa e consulta em uma única leitura. */
+[data-page="territorio"] {background:#f1f5f4}
+[data-page="territorio"] .hero {background:linear-gradient(105deg,#102e32,#164e4b);color:#fff}
+[data-page="territorio"] .hero-inner {padding-block:24px;min-height:0;gap:18px}
+[data-page="territorio"] .hero h1 {font-size:clamp(26px,3vw,42px);margin:0}
+[data-page="territorio"] .hero p {margin:.3rem 0 0;color:#d4e8e1}
+.hero-assistente {border:1px solid #9ec7b9;border-radius:7px;padding:.65rem .85rem;text-decoration:none;color:#fff;font-weight:800}
+.dimensoes-painel {margin-bottom:16px}
+.dimensoes-cabecalho {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.dimensoes-cabecalho h2 {font-size:1.18rem;margin:0}
+.risco-resumo {display:grid;gap:1px;border:1px solid #e2cdb9;background:#fff9f0;color:#654426;border-radius:9px;padding:6px 12px;text-decoration:none;font-size:.81rem}
+.dimensoes-grade {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.dimensoes-grade .dimensao-card {display:grid;align-content:start;text-align:left;gap:5px;padding:11px;background:#fff;border:1px solid #d9e4e0;border-radius:10px;min-width:0;color:#1d3c36;cursor:pointer}
+.dimensao-card[aria-pressed="true"] {background:#e2f2eb;border-color:#278474}
+.dimensao-card .dimensao-icone {width:22px;height:22px;color:#067364}
+.dimensao-card strong {font-size:.88rem;line-height:1.17}
+.dimensao-card .dimensao-valor {font-weight:900;font-size:1rem}
+.dimensao-card small {font-size:.69rem;color:#435e56;line-height:1.25}
+#assistente-territorial {margin-block:16px;scroll-margin-top:18px}
+#mosler {margin-block:16px;scroll-margin-top:18px}
+.mosler-form {display:grid;gap:14px;padding:16px}
+.mosler-fields {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mosler-notas {grid-template-columns:repeat(6,minmax(0,1fr))}
+.mosler-fields label {display:grid;align-content:start;gap:5px;font-weight:800;font-size:.86rem}
+.mosler-fields input,.mosler-fields select {width:100%;padding:.63rem;background:#fafcfb;border:1px solid #cbdad5;border-radius:7px;font:inherit;color:inherit}
+.mosler-fields small {font-size:.73rem;font-weight:normal;line-height:1.3;color:#4c665e}
+.mosler-result {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.mosler-result output {font-weight:800}
+@media(max-width:1050px){.dimensoes-grade{grid-template-columns:repeat(4,minmax(0,1fr))}.mosler-notas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.dimensoes-grade,.mosler-fields{grid-template-columns:repeat(2,minmax(0,1fr))}[data-page="territorio"] .hero-inner{align-items:flex-start;flex-direction:column}.dimensoes-cabecalho{align-items:flex-start}}
+
+/* A navegação lateral do observatório cede espaço ao conteúdo em telas menores. */
+@media (min-width:1180px) {
+  [data-page="territorio"] {padding-left:184px}
+  [data-page="territorio"] .site-header {position:fixed;inset:0 auto 0 0;width:184px;background:#123238;border:0;color:#fff;z-index:1050}
+  [data-page="territorio"] .header-inner {width:100%;min-height:100%;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:27px 14px;gap:32px}
+  [data-page="territorio"] .brand {color:#fff;padding-inline:8px}
+  [data-page="territorio"] .brand-mark {color:#88d0b8}
+  [data-page="territorio"] .brand-description {color:#bbd4d1;font-size:.65rem}
+  [data-page="territorio"] .nav {display:grid;gap:5px;overflow:visible}
+  [data-page="territorio"] .nav a {color:#ecf5f2;padding:10px;border-radius:7px;border:none}
+  [data-page="territorio"] .nav a.active,[data-page="territorio"] .nav a:hover {background:#235e59;color:#fff}
+  [data-page="territorio"] .ero-tag {align-self:flex-start;margin-top:auto;color:#c8e3d9}
+  [data-page="territorio"] .map-layout {grid-template-columns:minmax(0,1fr) minmax(255px,.38fr)}
+}
+
+[data-page="territorio"] .hero h1 {color:#f2fffc}
+.dimensao-municipio {display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 5px;margin-block:2px;font-size:.79rem}
+.dimensao-municipio > span {font-weight:600}
+.dimensao-municipio > b {font-weight:900}
+@media(min-width:1180px){
+  [data-page="territorio"] .nav {height:auto;flex:none;align-content:start;grid-auto-rows:min-content}
+  [data-page="territorio"] .nav a {min-height:0;height:auto;border-bottom:0}
+  [data-page="territorio"] .filters-panel {max-height:620px;overflow:auto}
+}

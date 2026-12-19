@@ -20,21 +20,26 @@ ALGORITHM = 'ada-centro-pixel-mosaico-sem-reamostragem-v1'
 IDS = ('ada_pesquisa_mineral', 'ada_lp_eia_rima')
 
 def ler(path, default=None):
+    '''Lê o JSON local, usando o valor padrão quando previsto.'''
     return json.loads(path.read_text(encoding='utf-8-sig')) if path.exists() else default
 
 def gravar(path, value):
+    '''Grava a estrutura de dados em JSON codificado em UTF-8.'''
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + '.tmp')
     tmp.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(',', ':')), encoding='utf-8')
     tmp.replace(path)
 
 def hash_bytes(raw):
+    '''Calcula a assinatura dos bytes do arquivo.'''
     return hashlib.sha256(raw).hexdigest()
 
 def assinatura(value):
+    '''Gera a assinatura usada para relacionar a estatística à versão dos dados.'''
     return hash_bytes(json.dumps(value, ensure_ascii=False, sort_keys=True, default=str).encode())
 
 def area_vetorial(geometry):
+    '''Calcula a área do perímetro com uma projeção adequada.'''
     if geometry['type'] not in ('Polygon', 'MultiPolygon'):
         raise ValueError('Esperado Polygon ou MultiPolygon WGS84.')
     polygons = [geometry['coordinates']] if geometry['type'] == 'Polygon' else geometry['coordinates']
@@ -89,6 +94,7 @@ def fontes(app, layer, local):
     return paths
 
 def fator_da_camada(layer, config):
+    '''Obtém o fator de conversão definido para a variável.'''
     if not layer['id'].startswith('bio_'):
         return 1.
     factors = {float(t['estatisticas']['fator_adicional']) for t in layer.get('territorios', {}).values() if t.get('status') == 'disponivel' and 'fator_adicional' in t.get('estatisticas', {})}
@@ -198,7 +204,9 @@ def medir(arquivos, geometria, layer, fator=1., bloco=512):
             result.update(media=mean if n else None, dp_pixels=math.sqrt(max(0., m2) / (n - 1)) if n > 1 else None, minimo=minimum, maximo=maximum, metodo_dp='Desvio padrão amostral dos pixels válidos, ddof=1; média aritmética sem ponderação por área.')
         return result
 
+# Cálculo das estatísticas independentes para cada área do projeto.
 def preparar(app=None):
+    '''Mede as camadas nos perímetros e grava o índice espacial para o assistente.'''
     app = Path(app or ROOT).resolve(); folder = app / 'site/data'
     catpath, areapath = folder / 'catalogo.json', folder / 'areas_furnas.geojson'
     raw, area_raw = catpath.read_bytes(), areapath.read_bytes()

@@ -1,5 +1,6 @@
 """Metadados públicos usados pelo importador e pela aplicação."""
 
+# Códigos IBGE usados nas chaves do catálogo.
 MUNICIPIOS = {"1505536": "Parauapebas", "1504208": "Marabá"}
 
 TEMAS = {
@@ -65,6 +66,7 @@ BIOCLIM = [
 
 
 def tema_censo(coluna):
+    '''Identifica o tema correspondente à coluna do Censo.'''
     if coluna.startswith(("alfabetizacao_", "instrucao_")):
         return "educacao"
     if coluna.startswith(("domicilios_", "composicao_", "residencia_favelas_")):
@@ -77,6 +79,7 @@ def tema_censo(coluna):
 
 
 def camadas_raster():
+    '''Monta a lista de camadas raster previstas para o observatório.'''
     camadas = []
     for id_, nome, tema, periodo in MAPBIOMAS:
         obs = "Pixels sem informação permanecem sem informação; não equivalem automaticamente à ausência do fenômeno."

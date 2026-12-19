@@ -19,7 +19,9 @@ RESUMO={
 }
 OBS='Receitas brutas e deduções são medidas distintas. Contas agregadas contêm subcontas e não devem ser somadas entre si. Ausência de declaração permanece nula, não é convertida em zero.'
 
+# Leitura dos valores por conta, natureza da receita e exercício fiscal.
 def importar(planilha,app=ROOT,auditoria=None):
+ '''Importa as receitas e deduções municipais do FINBRA/SICONFI.'''
  planilha=Path(planilha);app=Path(app)
  w=openpyxl.load_workbook(planilha,read_only=True,data_only=True)
  try:
