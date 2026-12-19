@@ -3,7 +3,7 @@
 // as unidades continuam sendo os publicados no catálogo específico do projeto.
 import {PERIMETROS} from './perimetros.js';
 import {FAMILIAS} from './dimensoes.js';
-export const REDACAO_VERSION='prosa-objetiva-20261207-4';
+export const REDACAO_VERSION='comparacao-em-prosa-20261219';
 /** Verifica se o valor é um número finito. */
 const number=v=>typeof v==='number'&&Number.isFinite(v);
 /** Remove os acentos e uniformiza a caixa para comparar textos. */
@@ -186,6 +186,10 @@ function numericProse(f,{includeScope=true}={}){
  if(s.escopo==='ambos'){
   const lead=s.n===2?`${averaged} média municipal de ${pair(s.media,s.dp,unit)}`:`${registered} ${pair(s.media,null,unit)} em ${s.valores?.find(v=>number(v.valor))?.nome_municipio||'um município'}`;
   const spatial=f.tipo==='raster_continuo'?' As médias espaciais foram '+join(s.valores.filter(v=>number(v.valor)).map(v=>`${pair(v.valor,v.dp_pixels,unit)} em ${v.nome_municipio}${!number(v.dp_pixels)&&!f.panorama?' (DP espacial não disponível)':''}`))+'.':'';
+  if(f.tipo==='municipal'&&!f.panorama&&s.n===2){
+   const locais=join(s.valores.filter(v=>number(v.valor)).map(v=>`${pair(v.valor,null,unit)} em ${v.nome_municipio}`));
+   return `${withValue(description,`${registered} ${locais}`)} Entre os municípios, a média foi de ${pair(s.media,s.dp,unit)}.`;
+  }
   return withValue(description,lead)+spatial;
  }
  return withValue(description,`${registered} ${pair(s.media,s.dp_pixels,unit)}${f.tipo==='raster_continuo'&&!number(s.dp_pixels)&&!f.panorama?'; o DP espacial não está disponível para esta camada':''}`);
@@ -216,6 +220,31 @@ export function proseForFact(f,{includePeriod=true,includeScope=true}={}){
  if(includePeriod&&f.periodo){const when=periodText(f);text=when+', '+lower(text);}
  return text;
 }
+/** Compara os percentuais da Anatel na ordem de leitura, com os valores de cada cidade. */
+export function compararCoberturaMovel(fatos){
+ const padrao=/^anatel_smp_\d{6}__(\w+)_(area|domicilios|moradores)_pct$/;
+ if(fatos.length<2||fatos.length>3||fatos.some(f=>f.panorama||f.estatistica?.escopo!=='ambos'||f.estatistica?.n!==2))return null;
+ const primeira=fatos[0].variavel?.match(padrao);
+ if(!primeira||fatos.some(f=>f.variavel?.match(padrao)?.[1]!==primeira[1]||f.periodo!==fatos[0].periodo))return null;
+ const dados=Object.fromEntries(fatos.map(f=>[f.variavel.match(padrao)[2],f.estatistica]));
+ const porCidade=s=>Object.fromEntries(s.valores.map(v=>[v.codigo_municipio,v.valor]));
+ if(Object.values(dados).some(s=>{const v=porCidade(s);return !number(v['1505536'])||!number(v['1504208']);}))return null;
+ const tecnologia=primeira[1].toUpperCase(),periodo=fatos[0].periodo;
+ const meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+ const data=periodo?.match(/^(\d{2})\/(\d{4})$/);
+ const dataLegivel=data&&meses[Number(data[1])-1]?`${meses[Number(data[1])-1]} de ${data[2]}`:periodo;
+ const termos={moradores:'dos moradores',domicilios:'dos domicílios',area:'da área do município'};
+ const ordem=['moradores','domicilios','area'].filter(k=>dados[k]);
+ const frases=ordem.map((k,i)=>{
+  const v=porCidade(dados[k]),par=`${fmt(v['1505536'])}% ${termos[k]} em Parauapebas e ${fmt(v['1504208'])}% em Marabá`;
+  if(i===0)return `Em ${dataLegivel}, a Anatel estimou cobertura móvel ${tecnologia} para ${par}.`;
+  if(k==='domicilios')return `Entre os domicílios, a cobertura estimada foi de ${par.replace(' dos domicílios','')}.`;
+  return `Na área territorial, o sinal cobria ${par.replace(' da área do município','')}.`;
+ });
+ const medias=ordem.map(k=>`${fmt(dados[k].media)} ± ${fmt(dados[k].dp)}% ${termos[k]}`);
+ return frases.join(' ')+`\n\nNa média entre as cidades, a cobertura foi de ${join(medias)}.`;
+}
+
 /** Agrupa indicadores municipais relacionados em texto corrido. */
 function groupedMunicipalProse(group){
  if(group.length<2||group.length>8||group.some(f=>f.tipo!=='municipal'||f.fiscal||!number(f.estatistica?.media)))return null;

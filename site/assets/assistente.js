@@ -1,4 +1,4 @@
-import {renderTextoAssistente,respostaParaExibir,REDACAO_VERSION} from './texto-assistente.js?v=sete-dimensoes';
+import {renderTextoAssistente,respostaParaExibir,REDACAO_VERSION} from './texto-assistente.js?v=sete-dimensoes-comparacao';
 /** Cria um elemento com texto e classe opcional. */
 const el=(tag,text,className)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(className)n.className=className;return n;};
 /** Monta a interface de conversa e conecta as consultas à API. */

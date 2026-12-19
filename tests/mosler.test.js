@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {calcularMosler, padronizarNota} from '../site/assets/mosler.js';
-import {loadCatalog} from '../api/assistente.js';
-import {buildFacts} from '../server/assistente-core.js';
+import {createHandler,loadCatalog} from '../api/assistente.js';
+import {buildFacts,fallbackNarrative} from '../server/assistente-core.js';
 
 test('Mosler exige seis notas válidas e calcula os limites da escala', () => {
   assert.equal(calcularMosler({F: 1}), null);
@@ -30,4 +30,30 @@ test('A base municipal entra no mapa e no assistente com o percentual original',
   const fatos=buildFacts({status:'ok',acao:'resumo',variaveis:[id]},'Cobertura 4G em Marabá',[],catalogo);
   assert.equal(fatos[0].estatistica.media,93.4096547895);
   assert.match(fatos[0].fonte,/MUNIC_Brasil_Anatel_Infraestrutura_2026/);
+});
+
+// Uma comparação de cobertura liga os indicadores e preserva os valores da fonte.
+test('A comparação 4G é escrita em prosa por município mesmo sem o redator', async () => {
+  const catalogo=await loadCatalog();
+  const ids=['area','domicilios','moradores'].map(chave=>'anatel_smp_202609__4g_'+chave+'_pct');
+  const pergunta='Compare a cobertura 4G dos municípios';
+  const plano={status:'ok',acao:'resumo',variaveis:ids,faixa_etaria:'',categorias:[]};
+  const fatos=buildFacts(plano,pergunta,[],catalogo);
+  const texto=fallbackNarrative(fatos);
+  assert.match(texto,/setembro de 2026/);
+  assert.match(texto,/97,02% dos moradores em Parauapebas e 93,41% em Marabá/);
+  assert.match(texto,/Entre os domicílios.*Na área territorial/);
+  assert.match(texto,/95,21 ± 2,55% dos moradores/);
+  assert.doesNotMatch(texto+fatos.map(f=>f.texto).join(' '),/universo da tabela|percentual agregado/i);
+  let chamadas=0;
+  const handler=createHandler({getCatalog:async()=>catalogo,env:{GEMINI_API_KEY:'somente-teste'},fetchImpl:async()=>{
+    chamadas++;
+    return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(plano)}]}}]});
+  }});
+  const resposta={setHeader(){},end(v){this.payload=JSON.parse(v);}};
+  await handler({method:'POST',headers:{host:'localhost','content-type':'application/json'},
+    body:{pergunta,versao:catalogo.versao,historico:[],contexto:{}}},resposta);
+  assert.equal(chamadas,1);
+  assert.equal(resposta.statusCode,200);
+  assert.equal(resposta.payload.resposta,texto);
 });

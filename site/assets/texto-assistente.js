@@ -1,5 +1,5 @@
 import {PERIMETROS,perimeterScopeFor} from './perimetros.js?v=prosa-objetiva4';
-import {REDACAO_VERSION,enrichFact,directParagraphs,proseForFact,renderOverview} from './redacao-furnas.js?v=prosa-objetiva4';
+import {REDACAO_VERSION,compararCoberturaMovel,enrichFact,directParagraphs,proseForFact,renderOverview} from './redacao-furnas.js?v=comparacao-em-prosa';
 export {REDACAO_VERSION};
 const dimensions=/^(demográficos|socioeconômicos|bioclimáticos|política|social|econômica|ambiental|segurança|geoespacial e infraestrutura|cibernética e conectividade)$/iu;
 /** Identifica títulos antigos que devem entrar como texto corrido. */
@@ -39,8 +39,12 @@ function metadataProse(f,ids){
 /** Seleciona a versão da resposta apropriada para a conversa. */
 export function respostaParaExibir(payload,catalogo,question='',history=[],context={}){
  const raw=String(payload.resposta||''),facts=Array.isArray(payload.fatos)?payload.fatos:[];
+ const ressalva=/O percentual mantém o universo da tabela de origem[.;]\s*(?:a média não é um percentual agregado das duas populações\.)?/gi;
+ const comparacao=facts.length&&raw.search(ressalva)>=0?compararCoberturaMovel(facts):null;
+ if(comparacao)return comparacao;
+ const resposta=raw.replace(ressalva,'').trim();
  const legacy=/(?:^|\n)\s*(?:#{1,6}\s|\*\*(?:Panorama de|Dimensão |Delimitação |Como ler))/u.test(raw)||/\bBIO\d+\s*·/.test(raw)||/ADA da pesquisa mineral:\s*\d/u.test(raw);
- if(!legacy||!facts.length)return paragrafosDaResposta(raw).join('\n\n');
+ if(!legacy||!facts.length)return paragrafosDaResposta(resposta).join('\n\n');
  const scope=perimeterScopeFor(question,history,context),selected=Object.hasOwn(PERIMETROS,scope||'')?[scope]:scope==='ambas_adas'?Object.keys(PERIMETROS):null;
  const overview=facts.some(f=>f.panorama)||/Panorama de|Dimensão /u.test(raw);
  let prepared=facts.map(original=>{

@@ -1,5 +1,5 @@
 import {camadaVisivel, statusCamada} from './disponibilidade.js?v=20261205-mapa3';
-import {assistenteFurnas} from './assistente.js?v=sete-dimensoes';
+import {assistenteFurnas} from './assistente.js?v=sete-dimensoes-comparacao';
 import {FAMILIAS,integrarCatalogo} from './dimensoes.js';
 import {iniciarMosler} from './mosler.js';
 import {PERIMETROS} from './perimetros.js?v=prosa-objetiva4';

@@ -7,7 +7,7 @@ import {createCatalog,overviewPlan,modelRequest,validatePlan,buildFacts,writerEv
 import {integrarCatalogo} from '../site/assets/dimensoes.js';
 import {PERIMETROS,perimeterPlan} from '../site/assets/perimetros.js';
 import {validarAreas} from '../site/assets/areas-furnas.js';
-import {dimensionOf,REDACAO_VERSION} from '../server/redacao-furnas.js';
+import {dimensionOf,compararCoberturaMovel,REDACAO_VERSION} from '../server/redacao-furnas.js';
 
 const root=existsSync(resolve(process.cwd(),'site/data/catalogo.json'))?process.cwd():resolve(import.meta.dirname,'..');
 // Mesmo modelo declarado em api/assistente.js e .env.example do Regenera (branch main).
@@ -103,8 +103,9 @@ export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch
    }
    const plan=validatePlan(perimeterPlan(question,history,context)||overviewPlan(question)||await generate(modelRequest(question,history,catalog,context)),catalog);
    const facts=buildFacts(plan,question,history,catalog,context);
-   let answer=fallbackNarrative(facts),mode=facts.length?'dados_validados':'sem_dados';
-   if(facts.length&&answer.length<40000){
+   const comparacao=/\b(?:a cobertura|o sinal|dos municípios)\b/i.test(question)?compararCoberturaMovel(facts):null;
+   let answer=comparacao||fallbackNarrative(facts),mode=facts.length?'dados_validados':'sem_dados';
+   if(!comparacao&&facts.length&&answer.length<40000){
     try{
      const evidence=writerEvidence(facts);
      // Relatórios completos são redigidos por dimensão, em paralelo e sob o
