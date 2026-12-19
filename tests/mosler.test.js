@@ -53,7 +53,7 @@ test('A comparação 4G é escrita em prosa por município mesmo sem o redator',
   const resposta={setHeader(){},end(v){this.payload=JSON.parse(v);}};
   await handler({method:'POST',headers:{host:'localhost','content-type':'application/json'},
     body:{pergunta,versao:catalogo.versao,historico:[],contexto:{}}},resposta);
-  assert.equal(chamadas,1);
+  assert.equal(chamadas,0);
   assert.equal(resposta.statusCode,200);
   assert.equal(resposta.payload.resposta,texto);
 });

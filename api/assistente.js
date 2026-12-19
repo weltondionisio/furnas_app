@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {createCatalog,overviewPlan,modelRequest,validatePlan,buildFacts,writerEvidence,writerRequest,validateNarrative,recoverOverviewNarrative,fallbackNarrative} from '../server/assistente-core.js';
+import {createCatalog,coveragePlan,overviewPlan,modelRequest,validatePlan,buildFacts,writerEvidence,writerRequest,validateNarrative,recoverOverviewNarrative,fallbackNarrative} from '../server/assistente-core.js';
 import {integrarCatalogo} from '../site/assets/dimensoes.js';
 import {PERIMETROS,perimeterPlan} from '../site/assets/perimetros.js';
 import {validarAreas} from '../site/assets/areas-furnas.js';
@@ -101,7 +101,7 @@ export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch
     const text=candidate.content?.parts?.filter(p=>typeof p.text==='string'&&!p.thought).map(p=>p.text).join('')||'';
     return JSON.parse(text);
    }
-   const plan=validatePlan(perimeterPlan(question,history,context)||overviewPlan(question)||await generate(modelRequest(question,history,catalog,context)),catalog);
+   const plan=validatePlan(perimeterPlan(question,history,context)||coveragePlan(question,catalog)||overviewPlan(question)||await generate(modelRequest(question,history,catalog,context)),catalog);
    const facts=buildFacts(plan,question,history,catalog,context);
    const comparacao=/\b(?:a cobertura|o sinal|dos municípios)\b/i.test(question)?compararCoberturaMovel(facts):null;
    let answer=comparacao||fallbackNarrative(facts),mode=facts.length?'dados_validados':'sem_dados';
