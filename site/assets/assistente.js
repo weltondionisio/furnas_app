@@ -13,6 +13,38 @@ export function assistenteFurnas(catalogo,censo,configuracao,extras,getContext,p
  .inline .head{order:0;padding:6px 11px;align-items:center}.inline .head h2{margin:0;font-size:15px}.inline .head p{display:none}.inline .close{height:auto;padding:3px 7px;font-size:12px}
  .inline .form{order:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:5px 9px;gap:6px}.inline .form label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.inline textarea{min-height:36px;height:36px;resize:vertical;padding:7px;font-size:13px}.inline .actions{gap:4px}.inline .send,.inline .clear{font-size:12px;padding:6px 8px}.inline .clear[hidden]{display:none}
  .inline .suggestions{order:2;flex-wrap:nowrap;overflow:auto;padding:0 9px 5px}.inline .suggestions button{white-space:nowrap;padding:3px 7px;font-size:11px}.inline .status{order:3}.inline .log{order:4;min-height:0;padding:8px}.inline .log:empty{padding:0}
+ /* A área de escrita cresce sem empurrar o botão de envio para fora da tela. */
+ .message{flex-shrink:0}
+ .atalho{display:none}
+ .inline .log:empty{display:none}
+ @media(max-width:900px){
+   .inline .head{padding:5px 10px}
+   .inline .close{min-height:32px;font-size:13px}
+   .inline .form{padding:8px;grid-template-columns:minmax(0,1fr) auto}
+   .inline textarea,dialog textarea{min-height:44px;font-size:16px;padding:10px 8px;line-height:1.35}
+   .inline .actions{display:contents}
+   .inline .send{min-height:44px;font-size:14px;padding-inline:12px;grid-row:1;grid-column:2}
+   .inline .clear{grid-column:1/-1;min-height:36px;font-size:13px}
+   .inline .suggestions,dialog .suggestions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:0 8px 7px}
+   .suggestions button,.inline .suggestions button{white-space:nowrap;font-size:13px;min-height:36px;padding:5px 10px}
+   .inline .log{max-height:min(58dvh,490px)}
+   .message{font-size:15px;line-height:1.5}
+   dialog .form{padding:9px 12px max(10px,env(safe-area-inset-bottom))}
+ }
+ /* O atalho no cabeçalho deixa os mapas e gráficos livres para o toque. */
+ @media(max-width:720px){
+   .atalho{display:flex}
+   .launch{top:4px;bottom:auto;right:10px;gap:6px;padding:5px 10px;min-height:32px;
+     background:#235e59;border-color:#52837d;font-size:13px;box-shadow:none}
+   .launch svg{width:17px;height:17px}
+ }
+ @media(max-height:500px){
+   dialog .head{padding:6px 10px}
+   dialog .head p,dialog .suggestions,dialog .form label{display:none}
+   dialog .form{grid-template-columns:minmax(0,1fr) auto;padding:6px}
+   dialog textarea{height:44px}
+   dialog .clear{font-size:12px;padding:4px}
+ }
  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}`;
  const launch=el('button',null,'launch');launch.type='button';launch.setAttribute('aria-haspopup','dialog');launch.setAttribute('aria-expanded','false');
  const symbol=document.createElementNS('http://www.w3.org/2000/svg','svg');symbol.setAttribute('viewBox','0 0 24 24');symbol.setAttribute('aria-hidden','true');
@@ -20,11 +52,50 @@ export function assistenteFurnas(catalogo,censo,configuracao,extras,getContext,p
  const dialog=destino?el('section',null,'inline'):el('dialog');dialog.setAttribute('aria-labelledby','furnas-assistant-title');const panel=el('div',null,'panel'),head=el('header',null,'head'),intro=el('div'),title=el('h2','Assistente Furnas');title.id='furnas-assistant-title';intro.append(title,el('p','Pergunte sobre os dados, mapas e gráficos do projeto.'));
  const close=el('button',destino?'Recolher':'Fechar','close');close.type='button';head.append(intro,close);
  const log=el('div',null,'log');log.setAttribute('role','log');log.setAttribute('aria-live','polite');log.setAttribute('aria-relevant','additions');
- const suggestions=el('div',null,'suggestions');for(const text of ['Compare a cobertura 4G dos municípios','Panorama de Parauapebas','Resumo da ADA da pesquisa mineral','Como funciona o método Mosler?']){const button=el('button',text);button.type='button';button.addEventListener('click',()=>{input.value=text;form.requestSubmit();});suggestions.append(button);}
+ // O rótulo curto mantém a pergunta completa disponível para o assistente.
+ const suggestions = el('div', null, 'suggestions');
+ const perguntas = [
+   ['Comparar 4G', 'Compare a cobertura 4G dos municípios'],
+   ['Parauapebas', 'Panorama de Parauapebas'],
+   ['Marabá', 'Panorama de Marabá'],
+   ['Área de pesquisa', 'Resumo da ADA da pesquisa mineral'],
+   ['Risco Mosler', 'Como funciona o método Mosler?']
+ ];
+ for (const [rotulo, pergunta] of perguntas) {
+   const button = el('button', rotulo);
+   button.type = 'button';
+   button.title = pergunta;
+   button.setAttribute('aria-label', pergunta);
+   button.addEventListener('click', () => {
+     input.value = pergunta;
+     form.requestSubmit();
+   });
+   suggestions.append(button);
+ }
  const status=el('div',null,'status');status.setAttribute('role','status');const form=el('form',null,'form'),label=el('label','Sua pergunta');label.htmlFor='furnas-assistant-question';
- const input=el('textarea');input.id='furnas-assistant-question';input.placeholder='Ex.: resuma a ADA da pesquisa mineral; ou compare a cobertura das duas ADAs.';input.maxLength=1800;input.required=true;
+ const input=el('textarea');input.id='furnas-assistant-question';input.placeholder='Pergunte sobre o território…';input.maxLength=1800;input.required=true;
  const actions=el('div',null,'actions'),clear=el('button','Limpar conversa','clear'),send=el('button','Enviar','send');clear.type='button';send.type='submit';actions.append(clear,send);form.append(label,input,actions);
  panel.append(head,log,suggestions,status,form);dialog.append(panel);shadow.append(style);if(!destino)shadow.append(launch);shadow.append(dialog);
+ // Na primeira aba, o atalho abre a conversa existente sem apagar o histórico.
+ if (destino) {
+   launch.removeAttribute('aria-haspopup');
+   launch.removeAttribute('aria-expanded');
+   launch.classList.add('atalho');
+   launch.addEventListener('click', () => {
+     if (close.getAttribute('aria-expanded') === 'false') close.click();
+     destino.scrollIntoView({block: 'start'});
+     input.focus({preventScroll: true});
+   });
+   shadow.append(launch);
+ }
+ /** Ajusta o campo à pergunta digitada e limita a altura em telas pequenas. */
+ function ajustarAltura() {
+   if (!destino || !matchMedia('(max-width:900px)').matches) return;
+   input.style.height = 'auto';
+   input.style.height = Math.min(130, input.scrollHeight + 2) + 'px';
+ }
+ input.rows = 1;
+ input.addEventListener('input', ajustarAltura);
  const version=crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify({catalogo,censo,configuracao,extras,perimetros}))).then(buffer=>[...new Uint8Array(buffer)].map(v=>v.toString(16).padStart(2,'0')).join(''));
  let controller,generation=0,history=[],pending=false;
  signal?.addEventListener('abort',()=>{generation++;controller?.abort();},{once:true});
@@ -42,7 +113,7 @@ export function assistenteFurnas(catalogo,censo,configuracao,extras,getContext,p
  /** Reativa os controles quando a consulta termina. */
  function ready(){pending=false;send.disabled=false;input.disabled=false;suggestions.querySelectorAll('button').forEach(b=>b.disabled=false);log.setAttribute('aria-busy','false');status.textContent='';}
  /** Cancela a consulta e reinicia a conversa. */
- function reset(){generation++;controller?.abort();history=[];log.replaceChildren();input.value='';ready();clear.hidden=Boolean(destino);if(!destino)message('assistant','Olá! Posso ajudar a explorar os dados dos municípios e das áreas do Projeto Furnas. O que você gostaria de conhecer?');if(dialog.open)input.focus();}
+ function reset(){generation++;controller?.abort();history=[];log.replaceChildren();input.value='';input.style.height='';ready();clear.hidden=Boolean(destino);if(!destino)message('assistant','Olá! Posso ajudar a explorar os dados dos municípios e das áreas do Projeto Furnas. O que você gostaria de conhecer?');if(dialog.open)input.focus();}
  reset();
  // No território, a conversa começa aberta e pode ser recolhida sem perder o histórico.
  if(destino){
@@ -61,12 +132,36 @@ export function assistenteFurnas(catalogo,censo,configuracao,extras,getContext,p
  }
  clear.addEventListener('click',reset);input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();form.requestSubmit();}});
  form.addEventListener('submit',async event=>{
-  event.preventDefault();const question=input.value.trim();if(!question||pending)return;const run=++generation;pending=true;send.disabled=true;input.disabled=true;suggestions.querySelectorAll('button').forEach(b=>b.disabled=true);log.setAttribute('aria-busy','true');status.textContent='Consultando os dados e preparando a explicação…';const previous=history.slice(-6),requestContext={...getContext()};message('user',question);clear.hidden=false;input.value='';controller=new AbortController();const timer=setTimeout(()=>controller.abort(),58000);
+  event.preventDefault();
+  const question = input.value.trim();
+  if (!question || pending) return;
+
+  // Registra a seleção de agora, mesmo que o usuário mude o mapa enquanto espera.
+  const run = ++generation;
+  const previous = history.slice(-6);
+  const requestContext = {...getContext()};
+  pending = true;
+  send.disabled = true;
+  input.disabled = true;
+  suggestions.querySelectorAll('button').forEach(b => b.disabled = true);
+  log.setAttribute('aria-busy', 'true');
+  status.textContent = 'Consultando os dados e preparando a explicação…';
+  message('user', question);
+  clear.hidden = false;
+  input.value = '';
+  input.style.height = '';
+
+  // Reserva espaço para a resposta logo após o envio, sem deslocar a tela na chegada.
+  if (destino && matchMedia('(max-width: 900px)').matches) {
+    destino.scrollIntoView({block: 'start'});
+  }
+  controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 58000);
   try{
    const response=await fetch('/api/assistente',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pergunta:question,historico:previous,versao:await version,contexto:requestContext}),signal:controller.signal});let payload;try{payload=await response.json();}catch{throw new Error('O serviço do assistente não está disponível neste endereço.');}
    if(run!==generation)return;if(!response.ok)throw new Error(payload.erro||'Não foi possível consultar o assistente.');if(typeof payload.resposta!=='string'||!Array.isArray(payload.fatos))throw new Error('A resposta recebida não é válida.');const answer=respostaParaExibir(payload,catalogo,question,previous,requestContext);message('assistant',answer,payload.fatos);root.dataset.redacaoServidor=payload.redacao||'anterior';history.push({role:'user',content:question},{role:'assistant',content:answer.slice(0,3000)});history=history.slice(-6);
   }catch(error){if(run===generation)message('assistant',error.name==='AbortError'?'A consulta foi interrompida. Tente novamente.':error.message,[],true);}
-  finally{clearTimeout(timer);if(run===generation){ready();if(dialog.open)input.focus();}}
+  finally{clearTimeout(timer);if(run===generation){ready();if(dialog.open && !matchMedia('(pointer:coarse)').matches)input.focus();}}
  });
  destino?.append(root);
  return root;

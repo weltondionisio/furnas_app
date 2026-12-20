@@ -1,5 +1,5 @@
 import {camadaVisivel, statusCamada} from './disponibilidade.js?v=mapa-tematico';
-import {assistenteFurnas} from './assistente.js?v=sete-dimensoes-cabecalho';
+import {assistenteFurnas} from './assistente.js?v=sete-dimensoes-cabecalho-mobile3';
 import {FAMILIAS,integrarCatalogo} from './dimensoes.js?v=mapa-tematico';
 import {exibirReferencias} from './referencias.js';
 import {iniciarMosler} from './mosler.js?v=territorial-2';
@@ -118,39 +118,103 @@ function displayValue(layer, code) {
 /** Lista as faixas etárias que podem ser selecionadas. */
 function ageValues() {return censo.piramides[townCodes()[0]].map(r=>r.grupo_idade);}
 
+// Os títulos curtos cabem nos botões. O filtro conserva os nomes completos.
+const titulosCurtos = {
+  geoespacial: 'Infraestrutura',
+  conectividade: 'Conectividade'
+};
+
+// A unidade comum aos dois valores aparece uma vez, junto ao indicador.
+const indicadoresCurtos = {
+  pncp_2025_contratos: 'Contratos públicos',
+  populacao_2022_pessoas: 'População em 2022',
+  caged_2025__total__saldo: 'Saldo de empregos',
+  bio_12: 'Chuva anual (mm)',
+  sinesp_2025__homicidio_doloso_vitimas: 'Vítimas de homicídio doloso',
+  anatel_rod_fed__malha_referencia_km: 'Rodovias federais (km)',
+  anatel_smp_202609__4g_moradores_pct: 'Moradores com 4G (%)'
+};
+
 /** Preenche os filtros e conecta os cartões das dimensões ao mapa. */
 function prepararDimensoes() {
-  const opcoes=Object.entries(FAMILIAS).map(([chave,dimensao])=>`<option value="${chave}">${esc(dimensao.nome)}</option>`).join('');
-  if($('#familia'))$('#familia').innerHTML=opcoes;
-  if($('#catalog-family'))$('#catalog-family').innerHTML='<option value="todos">Todas as dimensões</option>'+opcoes;
-  const grade=$('[data-dimensoes]');
-  if(!grade)return;
-  grade.innerHTML=Object.entries(FAMILIAS).map(([chave,dimensao])=>{
-    const camada=catalog.camadas.find(l=>l.id===dimensao.destaque);
-    return `<button class="dimensao-card" type="button" data-family="${chave}" aria-pressed="false">
-      <span class="dimensao-icone">${icon(dimensao.icone)}</span><strong>${esc(dimensao.nome)}</strong>
-      <span class="dimensao-valor" data-dimensao-valor>—</span><small>${esc(camada?.nome||'Ver indicadores')}</small></button>`;
-  }).join('');
-  $$('.dimensao-card').forEach(btn=>btn.addEventListener('click',()=>{
-    const dimensao=FAMILIAS[btn.dataset.family],camada=catalog.camadas.find(l=>l.id===dimensao.destaque)||catalog.camadas.find(l=>l.familia===btn.dataset.family);
-    if(!camada)return;
-    state.layer=camada.id;$('#familia').value=camada.familia;$('#buscar-variavel').value='';
-    fillThemes(camada.tema);updateLayerList(false);
-  }));
+  const familias = Object.entries(FAMILIAS);
+  const opcoes = familias.map(([id, item]) =>
+    `<option value="${id}">${esc(item.nome)}</option>`).join('');
+  if ($('#familia')) $('#familia').innerHTML = opcoes;
+  if ($('#catalog-family')) $('#catalog-family').innerHTML = '<option value="todos">Todas as dimensões</option>' + opcoes;
+  const grade = $('[data-dimensoes]');
+  if (!grade) return;
+
+  for (const [id, familia] of familias) {
+    const camada = catalog.camadas.find(l => l.id === familia.destaque)
+      || catalog.camadas.find(l => l.familia === id);
+    if (!camada) continue;
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'dimensao-card';
+    botao.dataset.family = id;
+    botao.dataset.camada = camada.id;
+    botao.title = familia.nome + ' · ' + camada.nome;
+    const nome = titulosCurtos[id] || familia.nome;
+    const indicador = indicadoresCurtos[camada.id] || camada.nome;
+    botao.innerHTML = `
+      <span class="dimensao-titulo">
+        <span class="dimensao-icone" aria-hidden="true">${icon(familia.icone)}</span>
+        <strong>${esc(nome)}</strong>
+      </span>
+      <small>${esc(indicador)}</small>
+      <span class="dimensao-valor" data-dimensao-valor></span>`;
+
+    // A troca mantém o município e descarta a busca do tema anterior.
+    botao.addEventListener('click', () => {
+      state.layer = camada.id;
+      $('#familia').value = camada.familia;
+      $('#buscar-variavel').value = '';
+      fillThemes(camada.tema);
+      updateLayerList(false);
+    });
+    grade.append(botao);
+  }
+  prepararFiltrosMoveis();
 }
 
-/** Exibe os valores na unidade original, com um valor para cada município selecionado. */
-function atualizarDimensoes() {
-  $$('.dimensao-card').forEach(botao=>{
-    const camada=catalog.camadas.find(l=>l.id===FAMILIAS[botao.dataset.family].destaque);
-    const codigos=state.city==='todos'?townCodes():[state.city];
-    const linhas=camada?codigos.map(codigo=>{
-      const valor=valueFor(camada,codigo);
-      return `<span class="dimensao-municipio"><span>${esc(townName(codigo))}</span><b>${valor==null?'Sem dados':format(valor)}${valor!=null&&camada.unidade?' '+esc(camada.unidade):''}</b></span>`;
-    }):[];
-    $('[data-dimensao-valor]',botao).innerHTML=linhas.join('')||'—';
-    botao.setAttribute('aria-pressed',String(current?.familia===botao.dataset.family));
+/** Usa os mesmos campos no painel lateral e na janela do celular. */
+function prepararFiltrosMoveis() {
+  const janela = $('#filtros-moveis');
+  const painel = $('.filters-panel');
+  const abrir = $('.abrir-filtros');
+  if (!janela || !painel || !abrir) return;
+  const estreita = matchMedia('(max-width: 900px)');
+  // O botão fica junto ao título do indicador, inclusive após voltar de outra aba.
+  abrir.addEventListener('click', () => {
+    janela.prepend(painel);
+    janela.showModal();
+    painel.scrollTop = 0;
   });
+  $('.ver-mapa', janela).addEventListener('click', () => janela.close());
+  janela.addEventListener('close', () => janela.after(painel));
+
+  // Ao girar a tela ou mudar de aba, libera o foco e a rolagem da página.
+  estreita.addEventListener('change', () => janela.close(), {signal: cicloPagina.signal});
+  cicloPagina.signal.addEventListener('abort', () => janela.close(), {once: true});
+}
+
+/** Mantém os indicadores de destaque alinhados com o recorte municipal. */
+function atualizarDimensoes() {
+  const codigos = state.city === 'todos' ? townCodes() : [state.city];
+  for (const botao of $$('.dimensao-card')) {
+    const camada = catalog.camadas.find(l => l.id === botao.dataset.camada);
+    const valores = $('[data-dimensao-valor]', botao);
+    if (valores.dataset.recorte !== state.city) {
+      valores.dataset.recorte = state.city;
+      valores.innerHTML = codigos.map(codigo => `
+        <span class="dimensao-municipio">
+          <span>${esc(townName(codigo))}</span>
+          <b>${esc(displayValue(camada, codigo))}</b>
+        </span>`).join('');
+    }
+    botao.setAttribute('aria-pressed', String(current.familia === botao.dataset.family));
+  }
 }
 
 /** Inicializa os filtros e aplica as alterações ao mapa. */
@@ -222,6 +286,17 @@ class TerritoryMap {
     this.projectBounds=limitesProjeto(areas);
     const canvas=$('.leaflet-map',element);
     this.map=L.map(canvas,{zoomControl:false,scrollWheelZoom:false,minZoom:5,maxZoom:17,zoomSnap:.25});
+    // O gesto vertical rola a página. Em tela cheia, um dedo arrasta o mapa.
+    const toque = matchMedia('(max-width: 900px) and (pointer: coarse)');
+    const ajustarGestos = () => {
+      const rolarPagina = toque.matches && !document.fullscreenElement && document.fullscreenEnabled;
+      if (rolarPagina) this.map.dragging.disable();
+      else this.map.dragging.enable();
+    };
+    const eventos = {signal: cicloPagina.signal};
+    toque.addEventListener('change', ajustarGestos, eventos);
+    document.addEventListener('fullscreenchange', ajustarGestos, eventos);
+    ajustarGestos();
     this.map.attributionControl.setPrefix(false);
     this.map.createPane('naturalBase').style.zIndex=210;
     this.map.getPane('naturalBase').style.pointerEvents='none';
@@ -236,7 +311,7 @@ class TerritoryMap {
     if(!fixedCity)this.locator=adicionarLocalizador($('.map-canvas',element),geo,areas);
     const legend=$('.map-legend',element);
     legend.setAttribute('aria-label','Cores dos limites municipais');
-    legend.innerHTML=townCodes().map(code=>`<div class="municipality-key"><i style="--municipality-color:${CITY_COLORS[code]}"></i><span>${esc(townName(code))}</span></div>`).join('');
+    legend.innerHTML=townCodes().map(code=>`<div class="municipality-key" data-limite="${code}"><i style="--municipality-color:${CITY_COLORS[code]}"></i><span>${esc(townName(code))}</span></div>`).join('');
     $('.map-note',element)?.remove();
     this.basemapController=criarControleFundos(this.map,{onError:toast});
     this.basemapSelector=adicionarSeletorFundo($('.map-canvas',element),{
@@ -260,6 +335,15 @@ class TerritoryMap {
     const signal=cicloPagina.signal;
     adicionarAreasFurnas(this.map,legend,url('data/areas_furnas.geojson'),{signal,onSelect:id=>{state.perimetro=id;}}).then(areas=>{if(signal.aborted)return;this.areasFurnas=areas;if(state.perimetro)areas.focus(state.perimetro);else this.fit();}).catch(error=>{if(signal.aborted)return;console.warn('Áreas Furnas:',error);toast('As demarcações das ADAs não carregaram. Confira o arquivo de áreas Furnas.');});
     this.overlays=[];this.drawn=false;
+
+    // A rotação do celular e a tela cheia alteram o espaço disponível.
+    const tamanho = new ResizeObserver(() => {
+      if (signal.aborted) return;
+      this.map.invalidateSize({pan: false});
+      if (!state.perimetro) this.fit();
+    });
+    tamanho.observe(canvas);
+    signal.addEventListener('abort', () => tamanho.disconnect(), {once: true});
     $('[data-recenter]',element)?.addEventListener('click',()=>this.fit());
     $('[data-fullscreen]',element)?.addEventListener('click',async()=>{try{await $('.map-canvas',element).requestFullscreen();this.map.invalidateSize();}catch{toast('Use o botão de tela cheia do seu navegador.');}});
     document.addEventListener('fullscreenchange',()=>this.map.invalidateSize(),{signal});
@@ -281,7 +365,14 @@ class TerritoryMap {
   /** Enquadra os limites relevantes no mapa. */
   fit() {
     if(!this.projectBounds)return;
-    const size=node=>node?.getBoundingClientRect()||{},options=opcoesEnquadramento(this.map.getSize().x,size(this.locator),size($('.map-legend',this.element)));
+    // A legenda abaixo do mapa não ocupa espaço sobre os polígonos.
+    const legenda = $('.map-legend', this.element);
+    const sobreposta = getComputedStyle(legenda).position === 'absolute';
+    const options = opcoesEnquadramento(
+      this.map.getSize().x,
+      this.locator?.getBoundingClientRect(),
+      sobreposta ? legenda.getBoundingClientRect() : {}
+    );
     this.map.fitBounds(this.projectBounds,options);
   }
   /** Ajusta a transparência da camada ativa. */
@@ -367,7 +458,18 @@ function render(fit=false) {
     $('#layer-availability').textContent=absent.length?'Sem dados para '+absent.map(townName).join(' e ')+'.':'';
   }
   maps.forEach(m=>m.draw(current,fit));
-  for(const code of townCodes()){
+  // No celular, a própria legenda mostra os valores da variável em uso.
+  for (const code of townCodes()) {
+    const chave = $('[data-limite="' + code + '"]');
+    if (chave && page === 'territorio') {
+      chave.querySelector('b')?.remove();
+      if (state.city === 'todos' || state.city === code) {
+        const valor = document.createElement('b');
+        const unidade = current.tipo === 'raster_categorico' ? ' (predominante)' : ' ' + unitLabel(current);
+        valor.textContent = displayValue(current, code) + (statusFor(current, code) === 'disponivel' ? unidade : '');
+        chave.append(valor);
+      }
+    }
     const container=$(`[data-value-city="${code}"]`);
     if(container){$('strong',container).textContent=displayValue(current,code);$('small',container).textContent=statusFor(current,code)!=='disponivel'?'':current.tipo==='raster_categorico'?'classe predominante':unitLabel(current);}
   }
@@ -482,9 +584,21 @@ function setupDataPage() {
     download('furnas_indicadores_municipais.csv','\ufeff'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n'));
   });
   /** Atualiza o conteúdo com os dados e filtros atuais. */
-  function draw(){const q=search.value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();const rows=catalog.camadas.filter(l=>(family.value==='todos'||l.familia===family.value)&&(l.nome+' '+l.fonte+' '+catalog.temas[l.tema].nome).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().includes(q));
+  /** Filtra o catálogo sem exigir acentos e conserva os rótulos no modo de ficha. */
+  function draw() {
+    const normalizar = texto => texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+    const termo = normalizar(search.value);
+    const rows = catalog.camadas.filter(camada => {
+      if (family.value !== 'todos' && camada.familia !== family.value) return false;
+      const tema = catalog.temas[camada.tema].nome;
+      return normalizar([camada.nome, camada.fonte, tema].join(' ')).includes(termo);
+    });
     $('#catalog-count').textContent=`${rows.length} variáveis`;
-    $('#catalog-body').innerHTML=rows.map(l=>`<tr><td><a href="./index.html?camada=${encodeURIComponent(l.id)}">${esc(l.nome)}</a><small>${esc(l.unidade)} · ${l.tipo==='municipal'?'Município':l.tipo==='faixa_etaria'?'Município e faixa etária':'Raster'}</small></td><td>${esc(catalog.temas[l.tema].nome)}</td><td>${esc(l.fonte)}</td><td>${esc(l.periodo)}</td><td>${availability(l)}</td></tr>`).join('') || '<tr><td colspan="5">Nenhuma variável encontrada.</td></tr>';
+    $('#catalog-body').innerHTML=rows.map(l=>`<tr><td><a href="./index.html?camada=${encodeURIComponent(l.id)}">${esc(l.nome)}</a><small>${esc(l.unidade)} · ${l.tipo==='municipal'?'Município':l.tipo==='faixa_etaria'?'Município e faixa etária':'Raster'}</small></td>
+      <td data-rotulo="Tema">${esc(catalog.temas[l.tema].nome)}</td>
+      <td data-rotulo="Fonte">${esc(l.fonte)}</td>
+      <td data-rotulo="Referência">${esc(l.periodo)}</td>
+      <td data-rotulo="Disponibilidade">${availability(l)}</td></tr>`).join('') || '<tr><td colspan="5">Nenhuma variável encontrada.</td></tr>';
   }
   search.addEventListener('input',draw);family.addEventListener('change',draw);draw();
   $('#quality-notes').innerHTML=censo.qualidade.notas.filter(n=>!configApp.camadas_excluidas.some(id=>{const year=/^populacao_(\d{4})_pessoas$/.exec(id)?.[1];return year && new RegExp(`\\b${year}\\b`).test(n);})).map(n=>`<li>${esc(n)}</li>`).join('');
