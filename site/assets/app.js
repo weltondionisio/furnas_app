@@ -119,12 +119,6 @@ function displayValue(layer, code) {
 /** Lista as faixas etárias que podem ser selecionadas. */
 function ageValues() {return censo.piramides[townCodes()[0]].map(r=>r.grupo_idade);}
 
-// Os títulos curtos cabem nos botões. O filtro conserva os nomes completos.
-const titulosCurtos = {
-  geoespacial: 'Infraestrutura',
-  conectividade: 'Conectividade'
-};
-
 // Guarda a última variável consultada em cada dimensão durante a navegação.
 const ultimasCamadas = new Map();
 
@@ -148,7 +142,7 @@ function prepararDimensoes() {
     botao.dataset.family = id;
     botao.dataset.camada = camada.id;
     botao.title = familia.nome + ' · ' + camadas.length + ' indicadores disponíveis';
-    const nome = titulosCurtos[id] || familia.nome;
+    const nome = familia.nome;
     botao.innerHTML = `
       <span class="dimensao-titulo">
         <span class="dimensao-icone" aria-hidden="true">${icon(familia.icone)}</span>
