@@ -125,16 +125,8 @@ const titulosCurtos = {
   conectividade: 'Conectividade'
 };
 
-// A unidade comum aos dois valores aparece uma vez, junto ao indicador.
-const indicadoresCurtos = {
-  pncp_2025_contratos: 'Contratos públicos',
-  populacao_2022_pessoas: 'População em 2022',
-  caged_2025__total__saldo: 'Saldo de empregos',
-  bio_12: 'Chuva anual (mm)',
-  sinesp_2025__homicidio_doloso_vitimas: 'Vítimas de homicídio doloso',
-  anatel_rod_fed__malha_referencia_km: 'Rodovias federais (km)',
-  anatel_smp_202609__4g_moradores_pct: 'Moradores com 4G (%)'
-};
+// Guarda a última variável consultada em cada dimensão durante a navegação.
+const ultimasCamadas = new Map();
 
 /** Preenche os filtros e conecta os cartões das dimensões ao mapa. */
 function prepararDimensoes() {
@@ -147,32 +139,31 @@ function prepararDimensoes() {
   if (!grade) return;
 
   for (const [id, familia] of familias) {
-    const camada = catalog.camadas.find(l => l.id === familia.destaque)
-      || catalog.camadas.find(l => l.familia === id);
+    const camadas = catalog.camadas.filter(l => l.familia === id);
+    const camada = camadas.find(l => l.id === familia.destaque) || camadas[0];
     if (!camada) continue;
     const botao = document.createElement('button');
     botao.type = 'button';
     botao.className = 'dimensao-card';
     botao.dataset.family = id;
     botao.dataset.camada = camada.id;
-    botao.title = familia.nome + ' · ' + camada.nome;
+    botao.title = familia.nome + ' · ' + camadas.length + ' indicadores disponíveis';
     const nome = titulosCurtos[id] || familia.nome;
-    const indicador = indicadoresCurtos[camada.id] || camada.nome;
     botao.innerHTML = `
       <span class="dimensao-titulo">
         <span class="dimensao-icone" aria-hidden="true">${icon(familia.icone)}</span>
         <strong>${esc(nome)}</strong>
       </span>
-      <small>${esc(indicador)}</small>
-      <span class="dimensao-valor" data-dimensao-valor></span>`;
+      <small>${format(camadas.length)} ${camadas.length === 1 ? "indicador" : "indicadores"}</small>`;
 
     // A troca mantém o município e descarta a busca do tema anterior.
     botao.addEventListener('click', () => {
       maps.forEach(m => m.setores.sair());
-      state.layer = camada.id;
-      $('#familia').value = camada.familia;
+      const selecionada = camadas.find(l => l.id === ultimasCamadas.get(id)) || camada;
+      state.layer = selecionada.id;
+      $('#familia').value = selecionada.familia;
       $('#buscar-variavel').value = '';
-      fillThemes(camada.tema);
+      fillThemes(selecionada.tema);
       updateLayerList(false);
     });
     grade.append(botao);
@@ -201,20 +192,10 @@ function prepararFiltrosMoveis() {
   cicloPagina.signal.addEventListener('abort', () => janela.close(), {once: true});
 }
 
-/** Mantém os indicadores de destaque alinhados com o recorte municipal. */
+/** Registra a variável consultada e destaca a dimensão ativa. */
 function atualizarDimensoes() {
-  const codigos = state.city === 'todos' ? townCodes() : [state.city];
+  ultimasCamadas.set(current.familia, current.id);
   for (const botao of $$('.dimensao-card')) {
-    const camada = catalog.camadas.find(l => l.id === botao.dataset.camada);
-    const valores = $('[data-dimensao-valor]', botao);
-    if (valores.dataset.recorte !== state.city) {
-      valores.dataset.recorte = state.city;
-      valores.innerHTML = codigos.map(codigo => `
-        <span class="dimensao-municipio">
-          <span>${esc(townName(codigo))}</span>
-          <b>${esc(displayValue(camada, codigo))}</b>
-        </span>`).join('');
-    }
     botao.setAttribute('aria-pressed', String(!maps.some(m => m.setores.ativo) && current.familia === botao.dataset.family));
   }
 }
