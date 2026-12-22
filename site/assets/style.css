@@ -423,3 +423,79 @@ main:focus{outline:none}
   .territorio-grade .map-panel .panel-title {padding-block:5px}
   .map-canvas .map-legend {padding-top:5px;gap:3px 9px}
 }
+
+/* Consulta por setor do IBGE. O município permanece comum às duas escalas. */
+.recorte-ibge {
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:3px;
+  background:#edf4f1;
+  padding:3px;
+  margin-bottom:9px;
+  border-radius:10px;
+}
+.recorte-ibge button {
+  border:0;
+  background:transparent;
+  color:#17534e;
+  font-size:.79rem;
+  font-weight:700;
+  border-radius:8px;
+  padding:7px 3px;
+}
+.recorte-ibge [aria-pressed="true"] {background:#076e65;color:white}
+.filters-panel.setorial .fields-grid .field:not(:has(#municipio)),
+.filters-panel.setorial .layer-extra,
+.map-panel.setorial .map-bottom,
+.map-panel.setorial .map-legend .municipality-key b {display:none!important}
+.filtros-ibge .button {width:100%;font-size:.8rem}
+.fonte-ibge,.resumo-ibge {display:block;font-size:.8rem;line-height:1.45;margin:9px 0}
+.fonte-ibge {color:#026961;text-decoration:underline}
+.atalho-ibge {display:block;text-align:left;width:100%;padding:6px 0 10px;font-size:.8rem}
+.map-canvas .basemap-options {
+  max-height:clamp(195px,calc(33svh - 56px),330px);
+  width:260px;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+.basemap-options fieldset {display:grid;grid-template-columns:1fr 1fr;gap:0 5px}
+.basemap-options label {padding:5px 0;gap:5px}
+.basemap-options legend {margin:0}
+.basemap-options .basemap-visibility {margin:0;padding:6px 0 0}
+.map-panel.setorial .leaflet-popup-content {margin:12px 18px;font-size:.82rem;line-height:1.35}
+.map-panel.setorial .popup-value {margin:4px 0;font-size:1.1rem}
+.setor-foco {display:block;padding:6px 0 0}
+.map-panel.setorial .map-canvas:has(.leaflet-popup) :is(.basemap-switcher,.project-locator,.leaflet-top) {visibility:hidden}
+.map-panel:not(.setorial) .leaflet-setores-pane canvas {pointer-events:none}
+.map-canvas:fullscreen .basemap-options {max-height:calc(100dvh - 80px)}
+.legenda-ibge:not([hidden]) {
+  display:flex;
+  align-items:center;
+  gap:5px 12px;
+  flex-wrap:wrap;
+  color:#183d3b;
+  background:white;
+  padding:7px 12px;
+  font-size:.73rem;
+  line-height:1.4;
+}
+.legenda-ibge span {display:inline-flex;align-items:center;gap:4px}
+.legenda-ibge i {width:12px;height:12px;border-radius:3px;border:1px solid #163b382b}
+.map-panel.setorial .map-canvas:not(:fullscreen) {height:auto}
+.map-panel.setorial .map-canvas:not(:fullscreen) .leaflet-map {height:clamp(280px,36svh,440px)}
+.map-panel.setorial .map-canvas:not(:fullscreen) .map-legend {bottom:64px}
+.map-panel.setorial .map-canvas:fullscreen {display:flex;flex-direction:column}
+.map-panel.setorial .map-canvas:fullscreen .leaflet-map {flex:1;min-height:0}
+.map-panel.setorial .map-canvas:fullscreen .map-legend {bottom:72px}
+@media(max-width:900px) {
+  .recorte-ibge button,.atalho-ibge {min-height:42px}
+  .territorio-grade .map-panel.setorial .map-canvas:not(:fullscreen) .leaflet-map {height:clamp(240px,33svh,360px)}
+  .map-canvas .basemap-options {max-height:245px;width:min(280px,calc(100vw - 90px));padding:7px 10px}
+  .map-canvas .basemap-options label {min-height:35px;padding:3px 0;font-size:.8rem}
+  .map-canvas .atalho-ibge {min-height:34px;padding:4px 0}
+  .map-canvas .basemap-options input {flex:none}
+  .map-panel.setorial .leaflet-popup-content {font-size:.77rem}
+  .map-panel.setorial .map-canvas:has(.leaflet-popup) .map-legend {visibility:visible}
+  .map-panel.setorial .project-locator {display:none}
+  .legenda-ibge:not([hidden]) {padding:7px 10px;gap:4px 8px}
+}

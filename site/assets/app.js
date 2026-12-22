@@ -1,7 +1,8 @@
 import {camadaVisivel, statusCamada} from './disponibilidade.js?v=mapa-tematico';
 import {assistenteFurnas} from './assistente.js?v=sete-dimensoes-cabecalho-mobile3';
 import {FAMILIAS,integrarCatalogo} from './dimensoes.js?v=mapa-tematico';
-import {exibirReferencias} from './referencias.js';
+import {exibirReferencias} from './referencias.js?v=censo22';
+import {criarSetores} from './setores.js?v=censo22';
 import {iniciarMosler} from './mosler.js?v=territorial-2';
 import {PERIMETROS} from './perimetros.js?v=prosa-objetiva4';
 import {adicionarAreasFurnas} from './areas-furnas.js?v=cabecalho';
@@ -167,6 +168,7 @@ function prepararDimensoes() {
 
     // A troca mantém o município e descarta a busca do tema anterior.
     botao.addEventListener('click', () => {
+      maps.forEach(m => m.setores.sair());
       state.layer = camada.id;
       $('#familia').value = camada.familia;
       $('#buscar-variavel').value = '';
@@ -213,7 +215,7 @@ function atualizarDimensoes() {
           <b>${esc(displayValue(camada, codigo))}</b>
         </span>`).join('');
     }
-    botao.setAttribute('aria-pressed', String(current.familia === botao.dataset.family));
+    botao.setAttribute('aria-pressed', String(!maps.some(m => m.setores.ativo) && current.familia === botao.dataset.family));
   }
 }
 
@@ -238,7 +240,7 @@ function setupControls() {
   $('#municipio')?.addEventListener('change', e => {state.city=e.target.value; render(true);});
   $('#faixa-etaria')?.addEventListener('change', e => {state.age=e.target.value; render();});
   $('#opacidade')?.addEventListener('input', e => {state.opacity=Number(e.target.value); $('#opacidade-valor').textContent=state.opacity+'%'; maps.forEach(m=>m.setOpacity(state.opacity/100)); persist();});
-  $('#limpar-filtros')?.addEventListener('click', () => {const initial=catalog.camadas.find(l=>l.id==='populacao_2022_pessoas')||catalog.camadas[0];state.layer=initial.id;state.city='todos';state.opacity=72;state.basemap='calor';maps.forEach(map=>map.setBasemap());state.age=ageValues()[0];$('#familia').value=initial.familia;fillThemes(initial.tema);if($('#municipio'))$('#municipio').value='todos';if($('#buscar-variavel'))$('#buscar-variavel').value='';if($('#opacidade'))$('#opacidade').value=72;if($('#faixa-etaria'))$('#faixa-etaria').value=state.age;updateLayerList(false);render(true);});
+  $('#limpar-filtros')?.addEventListener('click', () => {maps.forEach(m => m.setores.sair(true));const initial=catalog.camadas.find(l=>l.id==='populacao_2022_pessoas')||catalog.camadas[0];state.layer=initial.id;state.city='todos';state.opacity=72;state.basemap='calor';maps.forEach(map=>map.setBasemap());state.age=ageValues()[0];$('#familia').value=initial.familia;fillThemes(initial.tema);if($('#municipio'))$('#municipio').value='todos';if($('#buscar-variavel'))$('#buscar-variavel').value='';if($('#opacidade'))$('#opacidade').value=72;if($('#faixa-etaria'))$('#faixa-etaria').value=state.age;updateLayerList(false);render(true);});
   $('#exportar-selecao')?.addEventListener('click',exportSelection);
   $$('.theme-card[data-family]').forEach(btn=>btn.addEventListener('click',()=>{$('#familia').value=btn.dataset.family;fillThemes();updateLayerList(true);$('#familia').focus();window.scrollTo({top:180,behavior:'smooth'});}));
   updateLayerList(false);
@@ -333,6 +335,19 @@ class TerritoryMap {
     });
     this.setBasemap();
     const signal=cicloPagina.signal;
+    // O mapa comparativo recebe os contornos. O painel principal também filtra os indicadores.
+    this.setores = criarSetores({
+      mapa:this.map, elemento:element, painel:fixedCity ? null : $('.filters-panel'),
+      signal, municipio:townName, aviso:toast, baixar:download,
+      render: ajustar => {
+        if (this.setores.ativo) {
+          state.showVariable = true;
+          state.opacity ||= 72;
+          this.basemapSelector.update(state.basemap, true);
+        }
+        render(ajustar);
+      }
+    });
     adicionarAreasFurnas(this.map,legend,url('data/areas_furnas.geojson'),{signal,onSelect:id=>{state.perimetro=id;}}).then(areas=>{if(signal.aborted)return;this.areasFurnas=areas;if(state.perimetro)areas.focus(state.perimetro);else this.fit();}).catch(error=>{if(signal.aborted)return;console.warn('Áreas Furnas:',error);toast('As demarcações das ADAs não carregaram. Confira o arquivo de áreas Furnas.');});
     this.overlays=[];this.drawn=false;
 
@@ -364,7 +379,7 @@ class TerritoryMap {
   }
   /** Enquadra os limites relevantes no mapa. */
   fit() {
-    if(!this.projectBounds)return;
+    if(this.setores?.enquadrar() || !this.projectBounds)return;
     // A legenda abaixo do mapa não ocupa espaço sobre os polígonos.
     const legenda = $('.map-legend', this.element);
     const sobreposta = getComputedStyle(legenda).position === 'absolute';
@@ -416,6 +431,7 @@ class TerritoryMap {
     this.outlines=L.geoJSON({type:'FeatureCollection',features},{pane:'municipalOutlines',interactive:false,style:feature=>({color:CITY_COLORS[feature.properties.codigo_municipio],dashArray:null,weight:2.5,opacity:1,fill:false})}).addTo(this.map);
     $('.map-layer-name',this.element).textContent=this.fixedCity?townName(this.fixedCity):layer.nome;
     $('.leaflet-map',this.element).setAttribute('aria-label','Mapa interativo · '+layer.nome+(this.fixedCity?' · '+townName(this.fixedCity):''));
+    this.setores.atualizar(code, fit, thematicOpacity);
     if(!this.drawn||fit){this.fit();this.drawn=true;}
   }
 }
@@ -623,6 +639,7 @@ async function init() {
     if(page!=='territorio')return;
     const perimetro=event.detail?.perimetro,layer=catalog.camadas.find(l=>l.id===event.detail?.id);
     if(!layer){if(Object.hasOwn(PERIMETROS,perimetro||''))maps.forEach(map=>map.areasFurnas?.focus(perimetro));return;}
+    maps.forEach(m => m.setores.sair());
     state.layer=layer.id;state.city=catalog.municipios[event.detail.municipio]?event.detail.municipio:'todos';
     $('#familia').value=layer.familia;fillThemes(layer.tema);$('#municipio').value=state.city;updateLayerList(false);render(true);
     if(Object.hasOwn(PERIMETROS,perimetro||''))maps.forEach(map=>map.areasFurnas?.focus(perimetro));
