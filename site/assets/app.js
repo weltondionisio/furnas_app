@@ -1,5 +1,5 @@
 import {camadaVisivel, statusCamada} from './disponibilidade.js?v=mapa-tematico';
-import {assistenteFurnas} from './assistente.js?v=sete-dimensoes-cabecalho-mobile3-med1';
+import {assistenteFurnas} from './assistente.js?v=sete-dimensoes-cabecalho-mobile3-med1-relatorios';
 import {FAMILIAS,integrarCatalogo} from './dimensoes.js?v=mapa-tematico';
 import {exibirReferencias} from './referencias.js?v=censo22';
 import {criarSetores} from './setores.js?v=censo22';
