@@ -62,7 +62,9 @@ function consultaMosler(question,history,context,catalog) {
  const areas=pedido==='ambas_adas' && /adas|perimetros|poligonos|pesquisa.*lp|lp.*pesquisa/.test(q)
    ? Object.keys(PERIMETROS) : [atual];
  const ids=Object.keys(CENARIOS).filter(id=>CENARIOS[id].busca.test(q));
- const itens=areas.flatMap(area=>avaliarTerritorio(catalog.byId,catalog.configuracao.mosler,selecao,area))
+ const adas=catalog.perimetrosValidos ? catalog.perimetros.estatisticas.perimetros : undefined;
+ const config={...catalog.configuracao.mosler,adas};
+ const itens=areas.flatMap(area=>avaliarTerritorio(catalog.byId,config,selecao,area))
    .filter(r=>!ids.length||ids.includes(r.id));
  const metodo=/como|metodo|formula|criterios|calculad|mediana/.test(q);
  const texto=['A análise considera a '+areas.map(id=>PERIMETROS[id]).join(' e a ')+'.'];
@@ -89,13 +91,22 @@ function consultaMosler(question,history,context,catalog) {
    if(Number.isFinite(percentual) && r.evidencias.A)texto.push('No recorte de '+r.cidade+', '+
      percentual.toLocaleString('pt-BR',{maximumFractionDigits:2})+'% dos domicílios utilizam outras fontes de água. '+r.evidencias.A.texto);
   }
+  if(ids.length===1 && CENARIOS[id].fonte){
+   if(id==='mineracao')texto.push('A análise municipal considera como uma retração da mineração pode afetar o emprego, a renda e as receitas públicas.');
+   if(id==='vegetacao')texto.push('A cobertura vegetal e as mudanças de uso do solo indicam a pressão sobre os habitats. A cobertura é medida no conjunto de cada ADA.');
+   if(id==='comunicacao')texto.push('O cálculo combina a cobertura 4G estimada nos setores e nas rodovias com as alternativas de conexão de cada município.');
+   if(metodo)for(const r of grupo){
+    const medidas=['F','S','P','E','A','V'].map(k=>r.evidencias[k].texto.split(' Limites nacionais')[0]);
+    texto.push('Em '+r.cidade+', o cálculo considera as seguintes condições. '+medidas.join(' '));
+   }
+  }
   texto.push('Para '+CENARIOS[id].nome.toLowerCase()+', o resultado foi de '+valores.join(' e ')+'.');
  }
  if(itens.some(r=>CENARIOS[r.id].campo))texto.push('As taxas municipais representam o contexto dos deslocamentos. A gravidade 5 pressupõe uma ocorrência fatal no cenário analisado.');
 
  const fatos=itens.map(r=>({id:'mosler.'+r.codigo+'.'+r.id+'.'+r.area,
    texto:r.cidade+' · '+r.nome+' · '+Object.entries(r.notas).map(([k,v])=>k+' = '+(v??'sem dados')).join(', '),
-   fonte:'Mosler adaptado · IBGE, Novo Caged, Anatel'+(r.id==='fogo'?' e MapBiomas':r.id==='seca'?' e WorldClim':CENARIOS[r.id].campo?' e Sinesp':''),
+   fonte:'Mosler adaptado · '+(CENARIOS[r.id].fonte || 'IBGE, Novo Caged, Anatel'+(r.id==='fogo'?' e MapBiomas':r.id==='seca'?' e WorldClim':CENARIOS[r.id].campo?' e Sinesp':'')),
    links:[{rotulo:'Ver dados e cálculo',href:'/index.html?municipio='+selecao+'&perimetro='+r.area+'#mosler'}]}));
  return {resposta:texto.join('\n\n'),fatos,redacao:REDACAO_VERSION};
 }
@@ -113,7 +124,9 @@ export function createHandler({getCatalog=loadCatalog,fetchImpl=globalThis.fetch
    if(origin){let o;try{o=new URL(origin);}catch{return send(403,{erro:'Origem não permitida.'});}if(o.host!==host)return send(403,{erro:'Origem não permitida.'});}
    const {question,history,version,context}=await readBody(req),catalog=await getCatalog();
    if(version!==catalog.versao)return send(409,{erro:'Os dados foram atualizados. Recarregue a página para consultar a mesma versão.'});
-   if(/\bmosler\b|risco (?:de viabilidade|territorial calculado)/i.test(question)){
+   const consulta=question.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+   const riscoNovo=/\briscos?\b/.test(consulta) && Object.values(CENARIOS).some(c=>c.fonte && c.busca.test(consulta));
+   if(riscoNovo || /\bmosler\b|risco (?:de viabilidade|territorial calculado)/i.test(question)){
     return send(200,consultaMosler(question,history,context,catalog));
    }
    const key=env.GEMINI_API_KEY?.trim();

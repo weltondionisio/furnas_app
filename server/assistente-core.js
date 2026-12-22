@@ -102,7 +102,7 @@ function sources(catalog,layer,codes){
  return [...new Set(result)];
 }
 /** Gera os atalhos para consultar a camada nas páginas do observatório. */
-function links(layer,scope){const city=scope==='ambos'?'todos':scope;return [{rotulo:'Ver mapa',href:`/index.html?camada=${encodeURIComponent(layer.id)}&municipio=${city}`},{rotulo:'Ver comparação',href:`/comparacao.html?camada=${encodeURIComponent(layer.id)}`},{rotulo:'Ver indicadores',href:`/indicadores.html?camada=${encodeURIComponent(layer.id)}`}];}
+function links(layer,scope){const city=scope==='ambos'?'todos':scope;return [{rotulo:'Ver mapa',href:`/index.html?camada=${encodeURIComponent(layer.id)}&municipio=${city}`},{rotulo:'Ver comparação',href:`/comparacao.html?camada=${encodeURIComponent(layer.id)}`}];}
 /** Busca o valor numérico por município ou por faixa etária. */
 function numericValue(catalog,layer,code,age){
  if(statusCamada(layer,code,catalog.censo)!=='disponivel')return null;
@@ -216,7 +216,7 @@ function ageOverview(catalog,scope){
   return summaryText(n,'pessoas',scope,g.nome)+' '+summaryText(p,'%',scope,`Participação de ${g.nome.toLowerCase()}`);
  }).join(' ');
  const layer=catalog.layers.find(l=>l.tipo==='faixa_etaria');
- return {id:`estrutura_etaria.${scope}`,titulo:'Estrutura etária',texto:`Estrutura etária em ${scopeName(catalog,scope)} · ${layer?.periodo||'período da pirâmide'}. ${text} Os percentuais usam a população registrada na pirâmide etária.`,redacao:'A estrutura etária descreve a distribuição dos residentes por idade. '+paragraphs.map((p,i)=>i?p[0].toLowerCase()+p.slice(1):p).join('; ')+'.',periodo:layer?.periodo,fonte_nome:layer?.fonte,fonte:layer?sources(catalog,layer,codes).join(' | '):'Pirâmides etárias integradas ao app',links:[{rotulo:'Ver pirâmide etária',href:'/indicadores.html#pyramid-chart'}],obrigatorio:required,valores:values};
+ return {id:`estrutura_etaria.${scope}`,titulo:'Estrutura etária',texto:`Estrutura etária em ${scopeName(catalog,scope)} · ${layer?.periodo||'período da pirâmide'}. ${text} Os percentuais usam a população registrada na pirâmide etária.`,redacao:'A estrutura etária descreve a distribuição dos residentes por idade. '+paragraphs.map((p,i)=>i?p[0].toLowerCase()+p.slice(1):p).join('; ')+'.',periodo:layer?.periodo,fonte_nome:layer?.fonte,fonte:layer?sources(catalog,layer,codes).join(' | '):'Pirâmides etárias integradas ao app',links:[{rotulo:'Ver pirâmide etária',href:'/comparacao.html#pyramid-chart'}],obrigatorio:required,valores:values};
 }
 /** Seleciona e ordena os fatos relevantes para um panorama municipal. */
 function overviewFacts(catalog,scope,question,history,context){
@@ -265,7 +265,7 @@ export function buildFacts(plan,question,history,catalog,context={}){
  if(plan.acao==='piramide'){
   const layers=catalog.layers.filter(l=>l.tipo==='faixa_etaria'),ages=plan.faixa_etaria?[plan.faixa_etaria]:(catalog.censo.piramides?.[catalog.codes[0]]||[]).map(r=>r.grupo_idade);
   const facts=layers.flatMap(l=>ages.map(a=>numericFact(catalog,l,scope,a)));
-  return [{id:`piramide.${scope}`,titulo:'População por sexo e faixa etária',texto:facts.map(f=>f.texto).join(' '),fonte:[...new Set(facts.map(f=>f.fonte))].join(' | '),links:[{rotulo:'Ver pirâmide etária',href:'/indicadores.html#pyramid-chart'}],obrigatorio:facts.flatMap(f=>f.obrigatorio||[])}];
+  return [{id:`piramide.${scope}`,titulo:'População por sexo e faixa etária',texto:facts.map(f=>f.texto).join(' '),fonte:[...new Set(facts.map(f=>f.fonte))].join(' | '),links:[{rotulo:'Ver pirâmide etária',href:'/comparacao.html#pyramid-chart'}],obrigatorio:facts.flatMap(f=>f.obrigatorio||[])}];
  }
  return plan.variaveis.map(id=>{
   const layer=catalog.byId.get(id),f=layer.tipo==='raster_categorico'?categoricalFact(catalog,layer,scope,plan):numericFact(catalog,layer,scope,age,plan.acao==='detalhar');

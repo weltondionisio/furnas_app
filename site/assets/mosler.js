@@ -108,6 +108,18 @@ export const CENARIOS = {
   violencia: {
     nome:'Violência letal nos deslocamentos', busca:/violencia|homicidio|seguranca publica/,
     campo:'sinesp_2025__homicidio_doloso_vitimas', medida:'vítimas de homicídio doloso'
+  },
+  mineracao: {
+    nome:'Dependência econômica da mineração', busca:/dependencia economica|mineracao|minerari|extrativ|cfem/,
+    fonte:'Novo Caged, ANM/CFEM, FINBRA/Siconfi e IBGE/MUNIC'
+  },
+  vegetacao: {
+    nome:'Supressão de vegetação e perda de biodiversidade', busca:/supressao|vegetacao|desmata|biodiversidade|habitat/,
+    fonte:'MapBiomas 2025 e IBGE/Censo 2022'
+  },
+  comunicacao: {
+    nome:'Interrupção das comunicações de campo e da conectividade operacional', busca:/comunica|conectividade|sinal|\b4g\b|fibra|telefonia/,
+    fonte:'Anatel, IBGE/Censo 2022 e Novo Caged'
   }
 };
 
@@ -252,6 +264,103 @@ function especificos(id,cenario,camadas,codigo,dados,semSinal,referencias,recort
   return {P,A,V};
 }
 
+/** Classifica o indicador pelos quintis da base nacional, mantendo sua unidade no painel. */
+function referenciaNacional(valor, grupo, texto, inversa = false) {
+  const nota = faixa(valor,grupo?.cortes,inversa);
+  if (!nota) return null;
+  return {nota, texto:texto + ' Limites nacionais das faixas: ' + grupo.cortes.map(fmt).join(' · ') + '.'};
+}
+
+/** Mede a exposição do município a uma retração do emprego e das receitas minerais. */
+function dependencia(camadas,codigo,populacao,ref) {
+  const caged = campo => valor(camadas,codigo,'caged_2025__'+campo);
+  const b = caged('b__admissoes'), total = caged('total__admissoes');
+  const saidas = caged('b__desligamentos');
+  const salario = caged('b__salario_medio_admissao_brl');
+  const geral = caged('total__salario_medio_admissao_brl');
+  const cfem = valor(camadas,codigo,'cfem_2025__distribuida_produtor_brl');
+  const receita = valor(camadas,codigo,'finbra_ro1_0_0_0_00_0_0_receita_bruta_brl');
+  const notas = {};
+  if (total >= 100 && b > 0 && b <= total) {
+    const parcela = 100*b/total;
+    notas.F = referenciaNacional(parcela,ref.extracao,'Em 2025, as indústrias extrativas responderam por '+fmt(parcela)+'% das admissões municipais (Novo Caged).');
+    if (b >= 10 && salario > 0 && geral > 0) {
+      const razao = salario/geral;
+      notas.S = referenciaNacional(razao,ref.salario,'O salário médio de admissão nas extrativas foi de R$ '+fmt(salario)+', equivalente a '+fmt(razao)+' vezes a média municipal. Quanto maior a razão, mais difícil repor essa renda.');
+    }
+    if (b >= 10 && saidas !== null) {
+      notas.A = referenciaNacional(saidas/b,ref.saidas,'As extrativas registraram '+fmt(saidas)+' desligamentos e '+fmt(b)+' admissões em 2025. A razão de '+fmt(saidas/b)+' indica a pressão sobre o emprego.');
+    }
+    // A concentração das admissões nas demais seções indica a variedade de alternativas de emprego.
+    const outras = [...'acdefghijklmnopqrstu'].map(s => caged(s+'__admissoes'));
+    if (b < total && outras.every(Number.isFinite) && outras.reduce((a,v)=>a+v,0) === total-b) {
+      const hhi = outras.reduce((a,v)=>a+(v/(total-b))**2,0);
+      notas.V = referenciaNacional(hhi,ref.concentracao,'O índice de concentração das admissões fora das extrativas foi '+fmt(hhi)+'. Quanto mais próximo de 1, mais as vagas se concentram em poucas atividades.');
+    }
+  }
+  if (cfem !== null && receita > 0) {
+    const peso = 100*cfem/receita;
+    notas.P = {nota:faixa(peso,[1,5,10,20]),texto:'Em 2025, a CFEM distribuída ao município produtor pela ANM equivaleu a '+fmt(peso)+'% das receitas correntes brutas (FINBRA/Siconfi).'};
+  }
+  if (cfem !== null && populacao > 0) {
+    notas.E = referenciaNacional(cfem/populacao,ref.cfem,'A CFEM recebida como município produtor equivaleu a R$ '+fmt(cfem/populacao)+' por habitante do município (ANM e IBGE/MUNIC).');
+  }
+  return notas;
+}
+
+/** Pontua percentuais em intervalos de vinte pontos, com a direção própria da medida. */
+function percentual(parte,total,descricao,inversa = false) {
+  if (!Number.isFinite(parte) || !Number.isFinite(total) || total <= 0) return null;
+  const valor = 100*parte/total;
+  const nota = padronizarNota(valor,0,100,inversa);
+  return nota ? {nota,valor,texto:descricao+' '+fmt(valor)+'%.'} : null;
+}
+
+/** Distingue a vegetação de toda a ADA da dinâmica de uso do solo no município. */
+function vegetacao(camadas,codigo,rasters,E) {
+  const cobertura = rasters?.mb_cobertura_30m, local = rasters?.mb_desmatamento;
+  const camada = camadas.get('mb_desmatamento');
+  const notas = {E};
+  /** Confere os pixels válidos antes de atribuir zero a classes ausentes no histograma. */
+  function contagem(mapa) {
+    const classes = mapa?.classes;
+    if (!classes?.length || classes.reduce((s,c)=>s+c.n_pixels,0) !== mapa.n_pixels) return null;
+    return (...ids) => classes.reduce((s,c)=>s+(ids.includes(c.codigo) ? c.n_pixels : 0),0);
+  }
+  const habitats = contagem(cobertura), ada = contagem(local);
+  if (habitats) notas.F = percentual(habitats(3,4,5,6,11,12,32,49,50),cobertura.n_pixels,'Segundo o MapBiomas 2025 (30 m), a proporção de vegetação nativa em toda a ADA foi de');
+  if (ada) {
+    notas.S = percentual(ada(2),ada(2,3),'Entre as áreas com vegetação primária e secundária da ADA, a parcela de vegetação primária foi de');
+    notas.A = percentual(ada(4,6),ada(4,5,6),'Entre as áreas da ADA onde houve supressão ou regeneração em 2025, a supressão respondeu por');
+  }
+  if (camada && statusCamada(camada,codigo)==='disponivel') {
+    const mapa = camada.territorios[codigo].estatisticas;
+    const mun = contagem(mapa);
+    if (mun) {
+      notas.P = percentual(mun(4),mun(4,6),'No município, a parcela da supressão de 2025 que atingiu vegetação primária foi de');
+      notas.V = percentual(mun(1),mapa.n_pixels,'A parcela do município classificada como área de uso antrópico pelo MapBiomas foi de');
+    }
+  }
+  return notas;
+}
+
+/** Integra a cobertura das equipes em campo e as alternativas de conexão no município. */
+function comunicacao(camadas,codigo,recorte,config,F,E,semSinal) {
+  const ref = config.quintis || {};
+  const operadoras = valor(camadas,codigo,'anatel_backhaul_2026__prestadoras');
+  const enlaces = valor(camadas,codigo,'anatel_fibra_2025__enlaces_intermunicipais');
+  const local = mediana(recorte.ids.map(id=>config.sinal4g?.[id]));
+  const sinal = local ?? valor(camadas,codigo,'anatel_smp_202609__4g_area_pct');
+  const origem = local === null ? 'na área do município (setembro de 2026)' : 'nos setores rurais da ADA (mediana da cobertura por área, −110 dBm)';
+  return {
+    F,E,
+    S:referenciaNacional(operadoras,ref.prestadoras,'A Anatel registrou '+operadoras+' prestadoras de transporte de dados no município em 2026. Mais prestadoras sugerem mais alternativas de conexão.',true),
+    P:percentual(semSinal,100,'Na malha rodoviária municipal de referência, a extensão fora da cobertura 4G estimada em setembro de 2026 foi de'),
+    A:percentual(sinal,100,'A cobertura 4G estimada pela Anatel '+origem+' foi de',true),
+    V:referenciaNacional(enlaces,ref.fibra,'A Anatel registrou '+enlaces+' enlaces intermunicipais de fibra em 2025. A nota diminui conforme aumenta o número de conexões.',true)
+  };
+}
+
 /** Calcula cada cenário e município de forma independente para o painel e a API. */
 export function avaliarTerritorio(camadas, config, selecao = 'todos', area = AREA_PADRAO) {
   if (!Object.hasOwn(PERIMETROS,area)) return [];
@@ -265,8 +374,12 @@ export function avaliarTerritorio(camadas, config, selecao = 'todos', area = ARE
     const recorte = recorteMosler(config,codigo,area);
     const E = extensao(recorte);
     for (const [id,cenario] of Object.entries(CENARIOS)) {
-      const {P,A,V} = especificos(id,cenario,camadas,codigo,dados,semSinal,referencias,recorte);
-      const evidencias = {F,S,P,E,A,V};
+      const base = config?.cenarios || {};
+      let evidencias;
+      if (id === 'mineracao') evidencias = dependencia(camadas,codigo,dados.populacao,base.quintis || {});
+      else if (id === 'vegetacao') evidencias = vegetacao(camadas,codigo,config?.adas?.[area]?.rasters,E);
+      else if (id === 'comunicacao') evidencias = comunicacao(camadas,codigo,recorte,base,F,E,semSinal);
+      else evidencias = {F,S,E,...especificos(id,cenario,camadas,codigo,dados,semSinal,referencias,recorte)};
       const notas = Object.fromEntries(Object.keys(CRITERIOS).map(k => [k,evidencias[k]?.nota ?? null]));
       resultados.push({codigo, area, setores:recorte.ids, cidade:CIDADES[codigo], id, nome:cenario.nome, notas, evidencias, risco:calcularMosler(notas)});
     }

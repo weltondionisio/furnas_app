@@ -24,7 +24,7 @@ Em **Território**, escolha a dimensão, o tema, a variável e o município. A o
 
 As linhas contínuas delimitam os municípios. Os tracejados identificam as Áreas Diretamente Afetadas (ADAs) da pesquisa mineral e da proposta para o pedido de Licença Prévia. Uma medida municipal, como a receita pública, recebe uma cor por município. Já uma camada raster, como a precipitação, permite observar variações dentro de cada perímetro.
 
-Em **Comparação**, examine os dois territórios lado a lado. Em **Indicadores**, consulte a evolução da população, a pirâmide etária e os gráficos comparativos. **Dados e fontes** permite conferir a origem, o período e a disponibilidade das variáveis.
+Em **Comparação**, examine os dois territórios lado a lado e consulte a evolução da população, a pirâmide etária e os gráficos comparativos. **Dados e fontes** permite conferir a origem, o período e a disponibilidade das variáveis.
 
 ## Assistente territorial
 
@@ -48,7 +48,7 @@ Um zero confirmado permanece disponível. Quando falta uma observação, o paine
 
 ## Triagem de risco pelo método Mosler adaptado
 
-O painel aplica a fórmula `ER = [(F × S) + (P × E)] × (A × V)` a seis cenários de interrupção de acesso e trabalho de campo durante a implantação. Cada cenário tem um cálculo independente para Marabá e Parauapebas. O destaque é o maior ER completo do recorte. A equipe precisa validar os indicadores indiretos e os cortes desta triagem antes de usá-los para uma decisão de viabilidade. Os controles observados são municipais.
+O painel aplica a fórmula `ER = [(F × S) + (P × E)] × (A × V)` a nove cenários de risco territorial, econômico, ambiental e operacional. Cada cenário tem um cálculo independente para Marabá e Parauapebas. O destaque é o maior ER completo do recorte. A equipe precisa validar os indicadores indiretos e os cortes desta triagem antes de usá-los para uma decisão de viabilidade. Os controles observados são municipais.
 
 O painel e o assistente compartilham a [rotina de cálculo](site/assets/mosler.js). Cada critério recebe uma nota de 1 a 5. Em **Ver dados e cálculo**, é possível conferir as evidências e as operações que produziram o índice. Se faltar um critério, o cenário fica sem pontuação.
 
@@ -68,7 +68,7 @@ A rotina calcula a mediana de cada variável antes de atribuir as notas. Cada se
 
 Na ausência de uma medida local, usa-se a mediana das observações comparáveis no próprio município. Para a população e a água, são os setores rurais. Para chuva, são os pixels municipais. Totais e taxas publicados uma única vez conservam seu valor. A MUNIC mantém as categorias originais. Para o fogo, a base atual oferece a contagem de meses por município, calculada sobre a distribuição mensal da área queimada.
 
-A classificação de extensão usa os quintis dos 136 setores rurais dos dois municípios. As demais regras de pontuação continuam específicas de cada cenário. Os índices servem à triagem do entorno e à seleção de prioridades para verificação em campo.
+Exceto na dependência econômica, a classificação de extensão usa os quintis dos 136 setores rurais dos dois municípios. As demais regras de pontuação continuam específicas de cada cenário. Os índices servem à triagem do entorno e à seleção de prioridades para verificação em campo.
 
 **Cenários e hipóteses de triagem**
 
@@ -76,6 +76,12 @@ A classificação de extensão usa os quintis dos 136 setores rurais dos dois mu
 - **Deslizamentos** usam a maior consequência declarada, os tipos de área atingidos (MGRD1621 a 1626) e as medidas de estabilização, contenção, contingência e alerta. O recorte municipal não substitui a avaliação geotécnica da mina.
 - **Seca** utiliza a parcela dos domicílios fora da rede geral como aproximação de dependência de outras fontes. A sazonalidade é medida pelo déficit relativo da chuva do trimestre seco em relação à média trimestral histórica. Os planos de seca e redução de riscos e a cobertura rodoviária compõem a vulnerabilidade.
 - **Acidente fatal de trânsito e violência letal** pressupõem gravidade máxima (P = 5) pela definição dos cenários. A usa quintis de taxas municipais de mortes no trânsito e vítimas de homicídio doloso do Sinesp em 2025 por 100 mil habitantes, com população da MUNIC e referência de municípios com ao menos 100 mil habitantes. V usa a lacuna rodoviária de 4G como aproximação da dificuldade de pedir socorro. Não se inferem ocorrências da empresa a partir dos totais municipais.
+
+- **Dependência econômica da mineração** considera a exposição a uma retração das indústrias extrativas (seção B do Novo Caged 2025). F é a parcela das admissões, S a razão entre o salário médio de entrada da seção e o geral, A a razão entre desligamentos e admissões e V a soma dos quadrados das participações das outras seções nas admissões fora da extração. Os quintis usam municípios com pelo menos 100 admissões e uma na seção B, exigindo 10 na seção B para S e A. Para E, comparamos a CFEM de produtor por habitante entre municípios com repasse positivo. P usa a razão entre esse repasse e a receita corrente bruta de 2025, com limites propostos de 1%, 5%, 10% e 20%. As medidas são municipais.
+- **Supressão de vegetação e perda de biodiversidade** estima pressão sobre os habitats a partir do MapBiomas 2025. F usa a proporção de cobertura nativa na ADA inteira (30 m). Na camada de desmatamento, S usa a fração primária entre as classes 2 e 3, e A a fração suprimida entre as transições 4, 5 e 6, também na ADA inteira. No município, P usa a classe 4 sobre a soma de 4 e 6 e V a classe 1 sobre todos os pixels válidos. As frações avançam uma nota a cada 20 pontos percentuais. E representa o entorno rural. O cenário avalia a exposição potencial, sem quantificar espécies perdidas ou atribuir desmatamento ao projeto.
+- **Interrupção das comunicações de campo e da conectividade operacional** usa F e E dos deslocamentos. S e V usam quintis inversos das prestadoras de backhaul (2026) e enlaces de fibra (2025) em municípios a partir de 100 mil habitantes. P usa a parcela das rodovias fora da cobertura 4G estimada. A usa o complemento da mediana da cobertura territorial 4G dos setores, com referência municipal quando necessário. P e A avançam uma nota a cada 20 pontos percentuais. A cobertura modelada indica alcance de sinal, não frequência de panes.
+
+Para reproduzir os quintis e o cruzamento 4G, execute `python scripts/referencias_cenarios.py MUNIC_Brasil_Anatel_Infraestrutura_2026.xlsx Anatel_Mosaico_Shapefiles_2026.zip` com NumPy, Shapely 2.1 ou superior e pyproj. O script une as áreas de sinal das nove prestadoras a −110 dBm antes de medir a cobertura por setor em SIRGAS 2000 / UTM 22S. A aplicação lê os resultados em `configuracao_app.json` e as estatísticas das ADAs em `estatisticas_adas.json`.
 
 A seleção é específica de Furnas. As referências temáticas incluem [gestão de riscos na mineração](https://vale.com/pt/esg/metodologias-e-mapeamentos-de-analise-de-risco), [gestão da água](https://www.vale.com/documents/d/guest/pol-0032-g_agua-e-recursos-hidricos_p) e [gestão estratégica de risco](https://grupoatenealatam.com/). Os indicadores e pesos são hipóteses do painel, sujeitos a validação em campo.
 

@@ -3,7 +3,7 @@ import {assistenteFurnas} from './assistente.js?v=sete-dimensoes-cabecalho-mobil
 import {FAMILIAS,integrarCatalogo} from './dimensoes.js?v=mapa-tematico';
 import {exibirReferencias} from './referencias.js?v=censo22';
 import {criarSetores} from './setores.js?v=censo22';
-import {iniciarMosler} from './mosler.js?v=medianas1';
+import {iniciarMosler} from './mosler.js?v=cenarios9';
 import {PERIMETROS} from './perimetros.js?v=prosa-objetiva4';
 import {adicionarAreasFurnas} from './areas-furnas.js?v=cabecalho';
 import {MUNICIPAL_STYLES,limitesProjeto,opcoesEnquadramento,adicionarLocalizador} from './mapa-projeto.js?v=fundos1';
@@ -551,15 +551,19 @@ function renderKPIs() {
   $$('[data-kpi="municipios"]').forEach(n=>n.textContent=codes.length);
   $$('[data-family-count]').forEach(n=>n.textContent=catalog.camadas.filter(l=>l.familia===n.dataset.familyCount).length);
 }
+/** Ajusta o desenho à coluna para manter os dois lados do gráfico visíveis no celular. */
+function larguraGrafico(node) {
+  return Math.max(300,Math.min(580,node.clientWidth));
+}
 /** Desenha a trajetória populacional dos dois municípios. */
 function growthChart() {
   const node=$('#growth-chart');if(!node)return;
   const years=configApp.anos_populacao.filter(year=>catalog.camadas.some(layer=>layer.id===`populacao_${year}_pessoas`)),codes=townCodes();
   if(years.length<2){node.innerHTML=emptyHTML('Sem anos suficientes para comparar a população.');return;}
   const max=Math.max(...codes.flatMap(c=>years.map(y=>censo.municipios[c][`populacao_${y}_pessoas`]).filter(numeric)))*1.12;
-  const W=580,H=285,left=56,top=18,bottom=35,right=20,pw=W-left-right,ph=H-top-bottom;
+  const W=larguraGrafico(node),H=285,left=56,top=18,bottom=35,right=20,pw=W-left-right,ph=H-top-bottom;
   const x=y=>left+(y-years[0])/(years.at(-1)-years[0])*pw,y=v=>top+ph-v/max*ph;
-  let svg=`<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="População dos municípios nos censos de ${years[0]} a ${years.at(-1)}.">`;
+  let svg=`<svg class="chart-svg" style="min-width:0" viewBox="0 0 ${W} ${H}" role="img" aria-label="População dos municípios nos censos de ${years[0]} a ${years.at(-1)}.">`;
   for(let i=0;i<=3;i++){const v=i*100000,yy=y(v);if(yy>=top)svg+=`<line x1="${left}" x2="${W-right}" y1="${yy}" y2="${yy}" stroke="#e2eae6"/><text x="${left-10}" y="${yy+4}" text-anchor="end" fill="#788c86" font-size="11">${format(v/1000)} mil</text>`;}
   years.forEach(v=>svg+=`<text x="${x(v)}" y="${H-8}" text-anchor="middle" fill="#788c86" font-size="11">${v}</text>`);
   codes.forEach((c,i)=>{
@@ -576,8 +580,8 @@ function pyramidChart() {
   const node=$('#pyramid-chart');if(!node)return;
   const code=$('#pyramid-city').value, rows=[...censo.piramides[code]].reverse();
   const max=Math.max(...rows.flatMap(r=>[r.feminina,r.masculina]).filter(numeric))*1.1;
-  const W=580,H=352,mid=290,side=238,rh=13,top=14;
-  let svg=`<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pirâmide etária de ${esc(townName(code))}. Homens à esquerda, mulheres à direita.">`;
+  const W=larguraGrafico(node),H=352,mid=W/2,side=mid-54,rh=13,top=14;
+  let svg=`<svg class="chart-svg" style="min-width:0" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pirâmide etária de ${esc(townName(code))}. Homens à esquerda, mulheres à direita.">`;
   rows.forEach((r,i)=>{const yy=top+i*rh,m=Number(r.masculina)||0,f=Number(r.feminina)||0;
     svg+=`<rect x="${mid-38-m/max*side}" y="${yy}" width="${m/max*side}" height="10" rx="2" fill="#007d7d"><title>Homens · ${esc(r.grupo_idade)}: ${format(m)}</title></rect><rect x="${mid+38}" y="${yy}" width="${f/max*side}" height="10" rx="2" fill="#bd7959"><title>Mulheres · ${esc(r.grupo_idade)}: ${format(f)}</title></rect><text x="${mid}" y="${yy+8.5}" font-size="8.7" text-anchor="middle" fill="#5c756e">${esc(r.grupo_idade.replace(' anos',''))}</text>`;
   });
@@ -654,7 +658,7 @@ function montarPagina({originalCatalog,extras,areas,estatisticas}) {
   if(!destino)$('[data-conteudo-pagina]').append(assistente);
   prepararDimensoes();
   // O seletor de perímetro e a legenda do mapa compartilham a mesma ADA.
-  atualizarMosler = iniciarMosler($('#mosler'),catalog,configApp.mosler, id => {
+  atualizarMosler = iniciarMosler($('#mosler'),catalog,{...configApp.mosler,adas:estatisticas.perimetros}, id => {
     state.perimetro = id;
     atualizarMosler(state.city,id);
     maps.forEach(m => m.areasFurnas?.focus(id));
@@ -664,8 +668,15 @@ function montarPagina({originalCatalog,extras,areas,estatisticas}) {
   if(!window.L)throw new Error('A biblioteca de mapas não foi carregada. Verifique os arquivos em assets/vendor.');
   maps=$$('[data-map]').map(node=>new TerritoryMap(node,node.dataset.city||null,areas));
   setupControls();
-  if(page==='indicadores'){
-    growthChart();heatChart();pyramidChart();$('#pyramid-city').addEventListener('change',pyramidChart);
+  if(page==='comparacao'){
+    heatChart();
+    const cidade = $('#pyramid-city');
+    if (censo.piramides[state.city]) cidade.value = state.city;
+    cidade.addEventListener('change',pyramidChart);
+    // A largura dos cartões muda ao girar o aparelho ou redimensionar a janela.
+    const redesenhar = () => { growthChart(); pyramidChart(); };
+    redesenhar();
+    window.addEventListener('resize',redesenhar,{signal:cicloPagina.signal});
   }
 }
 /** Troca apenas o conteúdo da aba, com suporte aos links diretos e ao botão Voltar. */
@@ -700,7 +711,7 @@ function prepararNavegacao(dadosAssistente) {
       if(Object.hasOwn(PERIMETROS,selecao.get('perimetro')||''))state.perimetro=selecao.get('perimetro');
       conteudo.replaceChildren(...painel.childNodes);
       links.forEach((link,i)=>{
-        const ativo=['territorio','comparacao','indicadores','dados'][i]===page;
+        const ativo=['territorio','comparacao','dados'][i]===page;
         link.classList.toggle('active',ativo);
         if(ativo)link.setAttribute('aria-current','page');
         else link.removeAttribute('aria-current');
@@ -727,7 +738,7 @@ function prepararNavegacao(dadosAssistente) {
     const link=evento.target.closest(abas);
     if(!link||evento.defaultPrevented||evento.button!==0||evento.metaKey||evento.ctrlKey||evento.shiftKey||evento.altKey||link.target)return;
     const destino=new URL(link.href,location.href);
-    if(destino.origin!==location.origin||!/^\/(?:index|comparacao|indicadores|dados)(?:\.html)?$/.test(destino.pathname))return;
+    if(destino.origin!==location.origin||!/^\/(?:index|comparacao|dados)(?:\.html)?$/.test(destino.pathname))return;
     evento.preventDefault();
     visitar(destino,true);
   });

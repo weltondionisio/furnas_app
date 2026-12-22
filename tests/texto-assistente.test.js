@@ -60,9 +60,20 @@ test('resposta moderna em prosa é mantida; limpeza não modifica números, hor�
  assert.deepEqual(paragrafosDaResposta(text),[text]);
 });
 test('arquivos de todas as páginas e do widget referenciam a atualização para evitar carregar o componente anterior do cache',async()=>{
- for(const file of ['index','comparacao','indicadores','dados']){
+ for(const file of ['index','comparacao','dados']){
   const text=await readFile(new URL(`../site/${file}.html`,import.meta.url),'utf8');assert.match(text,/app\.js\?v=sete-dimensoes/);
  }
  const app=await readFile(new URL('../site/assets/app.js',import.meta.url),'utf8'),widget=await readFile(new URL('../site/assets/assistente.js',import.meta.url),'utf8');
  assert.match(app,/assistente\.js\?v=sete-dimensoes/);assert.match(widget,/renderTextoAssistente\(body,text\)/);assert.doesNotMatch(widget,/el\(.*'h3'|\.body h[34]/);
+});
+
+test('Comparação reúne os mapas, os indicadores e uma única barra de filtros', async()=>{
+ const abrir=nome=>readFile(new URL('../site/'+nome+'.html',import.meta.url),'utf8');
+ for(const nome of ['index','comparacao','dados'])assert.doesNotMatch(await abrir(nome),/href=".\/indicadores.html"/);
+ const html=await abrir('comparacao');
+ for(const id of ['familia','tema','variavel','faixa-etaria','exportar-selecao','comparison-content','growth-chart','pyramid-city','pyramid-chart','services-heatmap']){
+  assert.equal(html.split('id="'+id+'"').length,2,id);
+ }
+ assert.equal(html.match(/data-map data-city/g).length,2);
+ assert.match(await abrir('indicadores'),/comparacao\.html' \+ location.search \+ location.hash/);
 });
