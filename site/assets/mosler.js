@@ -1,3 +1,4 @@
+import {PERIMETROS} from './perimetros.js';
 import {statusCamada} from './disponibilidade.js';
 
 // Os critérios avaliam um cenário de risco de um ativo ou processo.
@@ -23,7 +24,42 @@ export function nivelER(indice) {
   return ESCALA.findIndex(f => indice >= f.min && indice <= f.max) + 1;
 }
 
-export const EXPLICACAO_MOSLER = 'O painel compara seis cenários de interrupção dos acessos e do trabalho de campo em Furnas. A escala vai de 1 (muito baixo) a 5 (muito alto). O conjunto usa as sete dimensões e gera seis notas de 1 a 5 para cada cenário e município. O cálculo combina a magnitude dos danos com o fator de ocorrência pela fórmula ER = [(F × S) + (P × E)] × (A × V). O destaque mostra o maior índice do recorte. As regras de pontuação são uma adaptação para triagem municipal e ainda precisam de validação operacional pela equipe do projeto.';
+export const AREA_PADRAO = 'ada_lp_eia_rima';
+export const EXPLICACAO_MOSLER = 'Para cada município, usamos a mediana de cada indicador nos setores rurais que a Área Diretamente Afetada (ADA) atravessa. Quando há um único setor, a mediana coincide com o valor dele. Os indicadores municipais entram pela mediana das observações comparáveis do próprio município ou pelo valor único publicado. Depois, convertemos as medidas em seis notas de 1 a 5 e calculamos o índice de cada cenário pela fórmula ER = [(F × S) + (P × E)] × (A × V).';
+
+/** Preserva zeros e considera só observações numéricas divulgadas. */
+export function mediana(valores) {
+  const serie = valores.filter(Number.isFinite).sort((a,b) => a - b);
+  if (!serie.length) return null;
+  const meio = Math.floor(serie.length / 2);
+  return serie.length % 2 ? serie[meio] : (serie[meio - 1] + serie[meio]) / 2;
+}
+
+/** Cada setor participa uma vez no município indicado pelos sete primeiros dígitos. */
+export function recorteMosler(config, codigo, area = AREA_PADRAO) {
+  const territorio = config?.territorio;
+  const locais = Object.entries(territorio?.setores || {})
+    .filter(([id,s]) => id.startsWith(codigo) && s.areas.includes(area));
+  return {
+    ids:locais.map(([id]) => id), setores:locais.map(([,s]) => s),
+    municipio:territorio?.municipios?.[codigo], referencia:territorio?.referencia
+  };
+}
+
+/** Calcula a mediana antes da pontuação, com referência municipal por variável. */
+export function medidaLocal(recorte, extrair, municipal) {
+  const serie = recorte.setores.map(extrair).filter(Number.isFinite);
+  if (serie.length) return {valor:mediana(serie), origem:'Mediana setorial', n:serie.length};
+  const valor = municipal();
+  return {valor:mediana(Array.isArray(valor) ? valor : [valor]), origem:'Referência municipal', n:0};
+}
+
+/** Obtém um percentual por setor antes de comparar os setores entre si. */
+export function outrasFontes(setor) {
+  const total = setor.V00001, rede = setor.V00111;
+  if (!Number.isFinite(total) || total <= 0 || !Number.isFinite(rede) || rede < 0 || rede > total) return null;
+  return 100 * (total - rede) / total;
+}
 
 /** Converte um indicador com limites conhecidos para cinco faixas de risco. */
 export function padronizarNota(valor, minimo, maximo, menorPior = false) {
@@ -99,7 +135,7 @@ function funcao(camadas, codigo, referencia) {
   const [b,f,h,total] = ['b','f','h','total'].map(setor => valor(camadas,codigo,'caged_2025__'+setor+'__admissoes'));
   if ([b,f,h,total].includes(null) || total < 100 || b+f+h > total) return null;
   const percentual = 100 * (b+f+h) / total;
-  return {nota:faixa(percentual, referencia?.cortes), texto:'Em 2025, as indústrias extrativas, a construção e o setor de transporte, armazenagem e correio responderam por '+fmt(b+f+h)+' das '+fmt(total)+' admissões ('+fmt(percentual)+'%).'};
+  return {nota:faixa(percentual, referencia?.cortes), texto:'No município, em 2025, as indústrias extrativas, a construção e o setor de transporte, armazenagem e correio responderam por '+fmt(b+f+h)+' das '+fmt(total)+' admissões ('+fmt(percentual)+'%).'};
 }
 
 /** Estima a disponibilidade de alternativas pela densidade da rede rodoviária de referência. */
@@ -110,7 +146,7 @@ function redeViaria(camadas, codigo, areaHa, referencia) {
   const km = federal + estadual;
   const densidade = 100000 * km / areaHa;
   const substituicao = {nota:faixa(densidade, referencia?.cortes,true),
-    texto:fmt(km)+' km em '+fmt(areaHa/100)+' km² ('+fmt(densidade)+' km por 1.000 km²).'};
+    texto:'A malha de referência do município soma '+fmt(km)+' km em '+fmt(areaHa/100)+' km² ('+fmt(densidade)+' km por 1.000 km²).'};
   const sinalFed = valor(camadas,codigo,'anatel_rod_fed_lote_202609__4g_km_sinal');
   const sinalEst = valor(camadas,codigo,'anatel_rod_est_lote_202609__4g_km_sinal');
   if (!km || sinalFed === null || sinalEst === null || sinalFed > federal || sinalEst > estadual) return {substituicao};
@@ -123,14 +159,16 @@ function profundidade(dados, cenario) {
   const tipos = ['nenhum dos danos avaliados','danos ambientais ou agrícolas','edificações atingidas','pessoas desalojadas ou desabrigadas','óbitos'];
   if (cenario.danos.flat().some(k => typeof dados[k] !== 'boolean')) return null;
   const nivel = 1 + cenario.danos.findLastIndex(grupo => grupo.some(k => dados[k]));
-  return {nota:nivel+1, texto:tipos[nivel].charAt(0).toUpperCase()+tipos[nivel].slice(1)+' em '+dados[cenario.ano]+'.'};
+  return {nota:nivel+1, texto:'A pesquisa MUNIC registrou '+tipos[nivel]+' em '+dados[cenario.ano]+' no município.'};
 }
 
-/** Dimensiona o alcance potencial no entorno rural, sem atribuir moradores à ADA. */
-function extensao(camadas, codigo) {
-  const moradores = valor(camadas,codigo,'situacao_domicilio_rural_pessoas');
-  if (moradores === null) return null;
-  return {nota:faixa(moradores,[1000,5000,10000,25000]), texto:fmt(moradores)+' moradores na zona rural do município.'};
+/* A unidade de comparação é o setor rural inteiro, inclusive nos recortes parciais. */
+/** Compara a população típica com os quintis rurais da região. */
+function extensao(recorte) {
+  const m = medidaLocal(recorte, s => s.V0001, () => recorte.municipio?.V0001);
+  if (m.valor === null) return null;
+  return {nota:faixa(m.valor,recorte.referencia?.cortes),
+    texto:m.origem+' · '+fmt(m.valor)+' moradores por setor rural (Censo 2022). A população descreve o entorno do projeto.', valor:m.valor, setorial:m.n > 0};
 }
 
 /** Mede a variedade de eventos hídricos relatados na janela de quatro anos da MUNIC. */
@@ -138,27 +176,29 @@ function eventosHidricos(dados) {
   const tipos = {'06':'alagamentos','08':'enchentes graduais','11':'enxurradas'};
   if (Object.keys(tipos).some(k => typeof dados[k] !== 'boolean')) return null;
   const eventos = Object.keys(tipos).filter(k => dados[k]).map(k => tipos[k]);
-  return {nota:padronizarNota(eventos.length,0,3),texto:eventos.length+' de 3 tipos registrados ('+(eventos.join(', ') || 'nenhum')+').'};
+  return {nota:padronizarNota(eventos.length,0,3),texto:'A MUNIC registrou '+eventos.length+' de 3 tipos de evento no município ('+(eventos.join(', ') || 'nenhum')+').'};
 }
 
 /** Conta os meses que representam ao menos 1% dos pixels queimados do ano. */
-function mesesComFogo(camadas, codigo) {
-  const mapa = camadas.get('mb_mes_fogo');
-  if (!mapa || statusCamada(mapa,codigo) !== 'disponivel') return null;
-  const {classes,n_pixels} = mapa.territorios[codigo].estatisticas;
-  const meses = classes.filter(item => item.n_pixels * 100 >= n_pixels).length;
-  return {nota:padronizarNota(meses,0,12),texto:meses+' meses com pelo menos 1% da área queimada anual cada.'};
+function mesesComFogo(camadas, codigo, recorte) {
+  const m = medidaLocal(recorte, s => s.mesesFogo, () => {
+    const mapa = camadas.get('mb_mes_fogo');
+    if (!mapa || statusCamada(mapa,codigo) !== 'disponivel') return null;
+    const {classes,n_pixels} = mapa.territorios[codigo].estatisticas;
+    return classes.filter(item => item.n_pixels * 100 >= n_pixels).length;
+  });
+  if (m.valor === null) return null;
+  return {nota:padronizarNota(m.valor,0,12),texto:m.origem+' de '+fmt(m.valor)+' meses com pelo menos 1% da área queimada em 2025, segundo o MapBiomas.'};
 }
 
 /** Pondera igualmente as lacunas de prevenção municipal e de comunicação rodoviária. */
 function vulnerabilidade(dados, cenario, semSinal) {
   const chaves = Object.keys(cenario.controles);
   if (!Number.isFinite(semSinal) || chaves.some(k => typeof dados[k] !== 'boolean')) return null;
-  const ausentes = chaves.filter(k => !dados[k]).map(k => cenario.controles[k]);
-  const percentual = (100 * ausentes.length / chaves.length + semSinal) / 2;
-  const lista = ausentes.length ? ' ('+ausentes.join(', ')+')' : '';
-  return {nota:padronizarNota(percentual,0,100),texto:ausentes.length+' de '+chaves.length+' medidas ausentes'+lista+
-    ' e '+fmt(semSinal)+'% da malha sem 4G estimado. Média de '+fmt(percentual)+'%.'};
+  const presentes = chaves.filter(k => dados[k]);
+  const percentual = (100 * (chaves.length - presentes.length) / chaves.length + semSinal) / 2;
+  return {nota:padronizarNota(percentual,0,100),texto:'O município dispõe de '+presentes.length+' das '+chaves.length+
+    ' medidas avaliadas. A cobertura 4G estimada alcança '+fmt(100-semSinal)+'% da malha rodoviária. Com pesos iguais, a parcela de exposição é de '+fmt(percentual)+'%.'};
 }
 
 // Os cenários compartilham logística e alcance rural. Os demais critérios dependem do evento.
@@ -171,13 +211,16 @@ function encostas(dados) {
 }
 
 /** Estima a pressão sazonal pela chuva do trimestre mais seco em relação a um trimestre médio. */
-function estiagem(camadas,codigo,dados) {
-  const chuva = ['bio_12','bio_17'].map(id => camadas.get(id));
-  if (dados['01'] !== true || chuva.some(c => !c || statusCamada(c,codigo) !== 'disponivel')) return null;
-  const [ano,seco] = chuva.map(c => c.territorios[codigo].estatisticas.media);
-  if (!(ano > 0 && seco >= 0 && seco <= ano/4)) return null;
+function estiagem(recorte, dados) {
+  if (dados['01'] !== true) return null;
+  const [anual, trimestre] = ['bio_12','bio_17'].map(id =>
+    medidaLocal(recorte, s => s[id], () => recorte.municipio?.[id]));
+  const ano = anual.valor, seco = trimestre.valor;
+  if (!(ano > 0 && Number.isFinite(seco) && seco >= 0 && seco <= ano/4)) return null;
   const deficit = 100 * (1 - 4*seco/ano);
-  return {nota:padronizarNota(deficit,0,100),texto:'Seca registrada na MUNIC. No WorldClim, '+fmt(seco)+' mm no trimestre mais seco, '+fmt(deficit)+'% abaixo da média trimestral de '+fmt(ano/4)+' mm.'};
+  return {nota:padronizarNota(deficit,0,100),texto:'Segundo o WorldClim, a precipitação anual é de '+
+    fmt(ano)+' mm ('+anual.origem.toLowerCase()+') e a do trimestre mais seco, de '+fmt(seco)+
+    ' mm ('+trimestre.origem.toLowerCase()+'). Nesse trimestre chove '+fmt(deficit)+'% menos que em um trimestre médio.'};
 }
 
 /** Compara taxas municipais com quintis nacionais, sem atribuir os casos à empresa. */
@@ -189,26 +232,29 @@ function taxaMunicipal(camadas,codigo,cenario,populacao,ref) {
 }
 
 /** Escolhe os indicadores técnicos do evento. Uma lacuna impede o cálculo daquele índice. */
-function especificos(id,cenario,camadas,codigo,dados,semSinal,referencias) {
+function especificos(id,cenario,camadas,codigo,dados,semSinal,referencias,recorte) {
   if (cenario.campo) {
     const P = {nota:5,texto:'O cenário pressupõe uma vítima fatal. A gravidade máxima decorre dessa hipótese.'};
     const A = taxaMunicipal(camadas,codigo,cenario,dados.populacao,referencias?.[id]);
-    const V = Number.isFinite(semSinal) ? {nota:padronizarNota(semSinal,0,100),texto:fmt(semSinal)+'% da malha sem 4G estimado, referência para dificuldade de acionar socorro.'} : null;
+    const V = Number.isFinite(semSinal) ? {nota:padronizarNota(semSinal,0,100),texto:'A cobertura 4G estimada alcança '+fmt(100-semSinal)+'% da malha rodoviária do município. A nota considera a facilidade de acionar socorro.'} : null;
     return {P,A,V};
   }
   const V = vulnerabilidade(dados,cenario,semSinal);
   if (id === 'seca') {
-    const percentual = valor(camadas,codigo,'domicilios_abastecidos_pela_rede_geral_de_agua_nao_possui_pct');
-    const P = percentual === null ? null : {nota:padronizarNota(percentual,0,100),texto:fmt(percentual)+'% dos domicílios fora da rede geral (Censo 2022). A medida indica dependência de outras fontes.'};
-    return {P,A:estiagem(camadas,codigo,dados),V};
+    const agua = medidaLocal(recorte, outrasFontes, () =>
+      recorte.municipio?.outrasFontes ?? valor(camadas,codigo,'domicilios_abastecidos_pela_rede_geral_de_agua_nao_possui_pct'));
+    const P = agua.valor === null ? null : {nota:padronizarNota(agua.valor,0,100),
+      valor:agua.valor, texto:agua.origem+' · '+fmt(agua.valor)+'% dos domicílios utilizam outras fontes de água (Censo 2022).'};
+    return {P,A:estiagem(recorte,dados),V};
   }
   const P = profundidade(dados,cenario);
-  const A = id === 'cheias' ? eventosHidricos(dados) : id === 'fogo' ? mesesComFogo(camadas,codigo) : encostas(dados);
+  const A = id === 'cheias' ? eventosHidricos(dados) : id === 'fogo' ? mesesComFogo(camadas,codigo,recorte) : encostas(dados);
   return {P,A,V};
 }
 
 /** Calcula cada cenário e município de forma independente para o painel e a API. */
-export function avaliarTerritorio(camadas, config, selecao = 'todos') {
+export function avaliarTerritorio(camadas, config, selecao = 'todos', area = AREA_PADRAO) {
+  if (!Object.hasOwn(PERIMETROS,area)) return [];
   const codigos = ['1505536','1504208'].filter(c => selecao === 'todos' || c === selecao);
   const referencias = config?.referencias;
   const resultados = [];
@@ -216,12 +262,13 @@ export function avaliarTerritorio(camadas, config, selecao = 'todos') {
     const dados = config?.municipios?.[codigo] || {};
     const F = funcao(camadas,codigo,referencias?.F);
     const {substituicao:S, semSinal} = redeViaria(camadas,codigo,dados.areaHa,referencias?.S);
-    const E = extensao(camadas,codigo);
+    const recorte = recorteMosler(config,codigo,area);
+    const E = extensao(recorte);
     for (const [id,cenario] of Object.entries(CENARIOS)) {
-      const {P,A,V} = especificos(id,cenario,camadas,codigo,dados,semSinal,referencias);
+      const {P,A,V} = especificos(id,cenario,camadas,codigo,dados,semSinal,referencias,recorte);
       const evidencias = {F,S,P,E,A,V};
       const notas = Object.fromEntries(Object.keys(CRITERIOS).map(k => [k,evidencias[k]?.nota ?? null]));
-      resultados.push({codigo, cidade:CIDADES[codigo], id, nome:cenario.nome, notas, evidencias, risco:calcularMosler(notas)});
+      resultados.push({codigo, area, setores:recorte.ids, cidade:CIDADES[codigo], id, nome:cenario.nome, notas, evidencias, risco:calcularMosler(notas)});
     }
   }
   return resultados;
@@ -250,11 +297,14 @@ function cartao(item) {
 }
 
 /** Mantém o recorte sincronizado com o mapa e destaca um resultado completo, sem misturar municípios. */
-export function iniciarMosler(painel, catalogo, config) {
+export function iniciarMosler(painel, catalogo, config, selecionarArea) {
   if (!painel) return;
   painel.querySelector('[data-escala]').innerHTML = ESCALA.map((f,i) =>
     '<li data-nivel="'+(i+1)+'"><b>'+(i+1)+' · '+f.nome+'</b><span>'+fmt(f.min)+' a '+fmt(f.max)+'</span></li>').join('');
-  const resultados = avaliarTerritorio(new Map(catalogo.camadas.map(c => [c.id,c])),config);
+  const camadas = new Map(catalogo.camadas.map(c => [c.id,c]));
+  const perimetro = painel.querySelector('[name="area-mosler"]');
+  const referencia = config.territorio.referencia;
+  painel.querySelector('[data-cortes="E"]').textContent = referencia.cortes.map(fmt).join(' · ')+' ('+referencia.n+' setores rurais)';
   const destaque = document.querySelector('[data-mosler-resumo]');
   const seletor = painel.querySelector('[name="municipio"]');
   const lista = painel.querySelector('[data-resultados]');
@@ -269,16 +319,29 @@ export function iniciarMosler(painel, catalogo, config) {
     mapa.dispatchEvent(new Event('change'));
   });
 
-  /** Conserva os detalhes abertos quando o usuário troca apenas a camada do mapa. */
-  return function atualizar(selecao) {
-    if (lista.dataset.recorte === selecao) return;
-    lista.dataset.recorte = selecao;
+  perimetro.addEventListener('change', () => selecionarArea(perimetro.value));
+
+  /** Conserva os detalhes abertos ao trocar apenas a camada do mapa. */
+  return function atualizar(selecao, idArea) {
+    const area = Object.hasOwn(PERIMETROS,idArea) ? idArea : AREA_PADRAO;
+    const chave = selecao + '/' + area;
+    if (lista.dataset.recorte === chave) return;
+    lista.dataset.recorte = chave;
     seletor.value = selecao;
-    const visiveis = resultados.filter(r => selecao === 'todos' || selecao === r.codigo);
+    perimetro.value = area;
+    const visiveis = avaliarTerritorio(camadas, config, selecao, area);
+    const grupos = [...new Map(visiveis.map(r => [r.codigo,r])).values()];
+    const rotulos = grupos.map(r => {
+      const rotulo = document.createElement('span');
+      const tipo = r.setores.length > 1 ? 'setores ' : 'setor ';
+      rotulo.textContent = r.cidade+' · '+(r.setores.length ? tipo+r.setores.join(', ') : 'referência municipal');
+      return rotulo;
+    });
+    painel.querySelector('[data-setores-mosler]').replaceChildren(...rotulos);
     const maior = visiveis.filter(r => r.risco).sort((a,b) => b.risco.indice-a.risco.indice)[0];
     destaque.textContent = maior ? fmt(maior.risco.indice)+' · '+maior.risco.classe+' ('+nivelER(maior.risco.indice)+'/5)' : 'Sem dados';
     destaque.parentElement.title = maior ? maior.cidade+' · '+maior.nome : 'Sem dados';
-    painel.querySelector('[data-prioridade]').textContent = maior ? 'Maior índice no recorte: '+maior.nome+' em '+maior.cidade+' · '+fmt(maior.risco.indice)+' pontos.' : 'Sem dados completos.';
+    painel.querySelector('[data-prioridade]').textContent = maior ? 'Maior índice do recorte · '+maior.nome+' em '+maior.cidade+' · '+fmt(maior.risco.indice)+' pontos.' : 'Sem dados completos.';
     lista.innerHTML = Object.entries(CENARIOS).map(([id,cenario]) =>
       '<section><h3>'+cenario.nome+'</h3><div class="er-grade">'+visiveis.filter(r => r.id===id).map(cartao).join('')+'</div></section>').join('');
   };

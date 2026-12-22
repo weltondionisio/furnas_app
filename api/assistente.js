@@ -1,11 +1,11 @@
-import {EXPLICACAO_MOSLER,avaliarTerritorio,CENARIOS,ESCALA,nivelER} from '../site/assets/mosler.js';
+import {AREA_PADRAO,EXPLICACAO_MOSLER,avaliarTerritorio,CENARIOS,ESCALA,nivelER} from '../site/assets/mosler.js';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {scopeFor,createCatalog,coveragePlan,overviewPlan,modelRequest,validatePlan,buildFacts,writerEvidence,writerRequest,validateNarrative,recoverOverviewNarrative,fallbackNarrative} from '../server/assistente-core.js';
 import {integrarCatalogo} from '../site/assets/dimensoes.js';
-import {PERIMETROS,perimeterPlan} from '../site/assets/perimetros.js';
+import {PERIMETROS,perimeterPlan,perimeterScopeFor} from '../site/assets/perimetros.js';
 import {validarAreas} from '../site/assets/areas-furnas.js';
 import {dimensionOf,compararCoberturaMovel,REDACAO_VERSION} from '../server/redacao-furnas.js';
 
@@ -50,31 +50,53 @@ async function readBody(req){
  if(context.perimetro&&!Object.hasOwn(PERIMETROS,context.perimetro))throw new RequestError(400,'Perímetro inválido.');
  return {question:body.pergunta.trim(),history,version:body.versao,context};
 }
-/** Consulta a mesma triagem municipal exibida no painel, inclusive sem o redator externo. */
+/** Consulta a mesma triagem por perímetro exibida no painel, inclusive sem o redator externo. */
 function consultaMosler(question,history,context,catalog) {
  const q=question.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
  const escopo=scopeFor(question,history,context);
- const selecao=escopo==='ambos'?'todos':escopo;
+ const comparacao=/\b(ambos|dois municipios|municipios|cidades|territorio|regiao)\b/.test(q)
+   || (/maraba|1504208/.test(q) && /parauapebas|1505536/.test(q));
+ const selecao=escopo==='ambos' ? (comparacao?'todos':context.municipio||'todos') : escopo;
+ const pedido=perimeterScopeFor(question,history,context);
+ const atual=Object.hasOwn(PERIMETROS,pedido) ? pedido : context.perimetro || AREA_PADRAO;
+ const areas=pedido==='ambas_adas' && /adas|perimetros|poligonos|pesquisa.*lp|lp.*pesquisa/.test(q)
+   ? Object.keys(PERIMETROS) : [atual];
  const ids=Object.keys(CENARIOS).filter(id=>CENARIOS[id].busca.test(q));
- const itens=avaliarTerritorio(catalog.byId,catalog.configuracao.mosler,selecao)
+ const itens=areas.flatMap(area=>avaliarTerritorio(catalog.byId,catalog.configuracao.mosler,selecao,area))
    .filter(r=>!ids.length||ids.includes(r.id));
- const metodo=/como|metodo|formula|criterios|calculad/.test(q);
- const texto=[metodo?EXPLICACAO_MOSLER:'A triagem municipal de Furnas considera possíveis interrupções de acesso e das atividades de campo durante a implantação.'];
+ const metodo=/como|metodo|formula|criterios|calculad|mediana/.test(q);
+ const texto=['A análise considera a '+areas.map(id=>PERIMETROS[id]).join(' e a ')+'.'];
+ if(metodo)texto.push(EXPLICACAO_MOSLER);
+ const municipios=new Map(itens.map(r=>[r.codigo,r]));
+ for(const r of municipios.values()){
+  const moradores=r.evidencias.E?.valor;
+  if(r.setores.length && r.evidencias.E?.setorial && Number.isFinite(moradores)){
+   const n=moradores.toLocaleString('pt-BR');
+   if(r.setores.length===1)texto.push('Em '+r.cidade+', a área do projeto ocupa parte do setor rural '+r.setores[0]+
+     ', onde o Censo de 2022 registrou '+n+' moradores no conjunto do setor.');
+   else texto.push('Em '+r.cidade+', a mediana é de '+n+' moradores por setor rural, segundo o Censo 2022.');
+  }
+ }
  if(metodo||/escala|faixa|classifica|nivel|pequeno/.test(q)){
   texto.push('Do menor para o maior risco, '+ESCALA.map((f,i)=>(i+1)+' de 5, '+f.nome.toLowerCase()+' ('+f.min+' a '+f.max+')').join(' · ')+'.');
  }
  for (const id of Object.keys(CENARIOS)) {
-  const grupo=itens.filter(r=>r.id===id);
+  const grupo=itens.filter(r=>r.id===id && r.risco);
   if(!grupo.length)continue;
-  const valores=grupo.map(r=>r.risco? r.risco.indice+' pontos ('+r.risco.classe.toLowerCase()+', nível '+nivelER(r.risco.indice)+' de 5) em '+r.cidade:'sem dados em '+r.cidade);
+  const valores=grupo.map(r=>r.risco.indice+' pontos ('+r.risco.classe.toLowerCase()+', nível '+nivelER(r.risco.indice)+' de 5) em '+r.cidade+(areas.length>1?' na '+PERIMETROS[r.area]:''));
+  if(ids.length===1 && id==='seca')for(const r of municipios.values()){
+   const percentual=r.evidencias.P?.valor;
+   if(Number.isFinite(percentual) && r.evidencias.A)texto.push('No recorte de '+r.cidade+', '+
+     percentual.toLocaleString('pt-BR',{maximumFractionDigits:2})+'% dos domicílios utilizam outras fontes de água. '+r.evidencias.A.texto);
+  }
   texto.push('Para '+CENARIOS[id].nome.toLowerCase()+', o resultado foi de '+valores.join(' e ')+'.');
  }
  if(itens.some(r=>CENARIOS[r.id].campo))texto.push('As taxas municipais representam o contexto dos deslocamentos. A gravidade 5 pressupõe uma ocorrência fatal no cenário analisado.');
- if(!metodo)texto.push('As notas usam indicadores municipais e aguardam validação operacional pela equipe de Furnas.');
- const fatos=itens.map(r=>({id:'mosler.'+r.codigo+'.'+r.id,
+
+ const fatos=itens.map(r=>({id:'mosler.'+r.codigo+'.'+r.id+'.'+r.area,
    texto:r.cidade+' · '+r.nome+' · '+Object.entries(r.notas).map(([k,v])=>k+' = '+(v??'sem dados')).join(', '),
    fonte:'Mosler adaptado · IBGE, Novo Caged, Anatel'+(r.id==='fogo'?' e MapBiomas':r.id==='seca'?' e WorldClim':CENARIOS[r.id].campo?' e Sinesp':''),
-   links:[{rotulo:'Ver dados e cálculo',href:'/index.html?municipio='+selecao+'#mosler'}]}));
+   links:[{rotulo:'Ver dados e cálculo',href:'/index.html?municipio='+selecao+'&perimetro='+r.area+'#mosler'}]}));
  return {resposta:texto.join('\n\n'),fatos,redacao:REDACAO_VERSION};
 }
 /** Configura o atendimento HTTP, a recuperação de fatos e a geração de respostas. */

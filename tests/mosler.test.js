@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {nivelER, calcularMosler, padronizarNota, avaliarTerritorio} from '../site/assets/mosler.js';
+import {nivelER, calcularMosler, padronizarNota, avaliarTerritorio, mediana, medidaLocal, outrasFontes, recorteMosler} from '../site/assets/mosler.js';
 import {createHandler,loadCatalog} from '../api/assistente.js';
 import {buildFacts,fallbackNarrative} from '../server/assistente-core.js';
 
@@ -78,11 +78,11 @@ test('Zero constatado permanece disponível e preenchimento marcado como ausente
   assert.equal(camadaVisivel(area,catalogo.codes,catalogo.censo),false);
 });
 
-test('A triagem municipal preserva os seis cenários e o recorte individual',async()=>{
+test('A triagem por setor preserva os seis cenários e o recorte individual',async()=>{
   const {byId,configuracao}=await loadCatalog();
   const resultados=avaliarTerritorio(byId,configuracao.mosler);
-  assert.deepEqual(resultados.map(r=>r.risco.indice),[555,222,370,496,320,240,320,180,480,320,540,675]);
-  assert.deepEqual(resultados[0].notas,{F:5,S:5,P:4,E:3,A:5,V:3});
+  assert.deepEqual(resultados.map(r=>r.risco.indice),[675,270,450,800,400,300,320,180,480,360,540,675]);
+  assert.deepEqual(resultados[0].notas,{F:5,S:5,P:4,E:5,A:5,V:3});
   for(const codigo of ['1504208','1505536']){
     assert.deepEqual(avaliarTerritorio(byId,configuracao.mosler,codigo),resultados.filter(r=>r.codigo===codigo));
   }
@@ -94,7 +94,7 @@ test('Cada ausência invalida apenas os cenários que dependem dela',async()=>{
   const config=configuracao.mosler;
   config.municipios['1504208']['184']=null;
   byId.get('mb_mes_fogo').territorios['1505536'].status='sem_pixels_validos';
-  assert.deepEqual(avaliarTerritorio(byId,config).map(r=>r.risco?.indice??null),[555,null,370,496,320,240,null,180,480,320,540,675]);
+  assert.deepEqual(avaliarTerritorio(byId,config).map(r=>r.risco?.indice??null),[675,null,450,800,400,300,null,180,480,360,540,675]);
   byId.delete('anatel_rod_est__malha_referencia_km');
   assert.ok(avaliarTerritorio(byId,config).every(r=>r.risco===null));
   assert.ok(avaliarTerritorio(byId,undefined).every(r=>r.risco===null));
@@ -106,7 +106,7 @@ test('As notas reagem à cobertura, preservam zero e rejeitam denominadores inv�
   for(const rede of ['fed','est'])byId.get('anatel_rod_'+rede+'_lote_202609__4g_km_sinal').valores[municipio]=0;
   const [cheia]=avaliarTerritorio(byId,configuracao.mosler,municipio);
   assert.equal(cheia.notas.V,4);
-  assert.equal(cheia.risco.indice,740);
+  assert.equal(cheia.risco.indice,900);
   byId.get('caged_2025__total__admissoes').valores[municipio]=0;
   assert.ok(avaliarTerritorio(byId,configuracao.mosler,municipio).every(r=>r.risco===null));
 });
@@ -136,4 +136,76 @@ test('Ausências nos novos cenários não afetam cheias, queimadas ou o outro mu
   municipio.populacao=null;
   const dados=avaliarTerritorio(byId,configuracao.mosler);
   assert.deepEqual(dados.filter(r=>!r.risco).map(r=>r.id),['encostas','seca','transito','violencia']);
+});
+
+test('A mediana aceita zero, ignora sigilo e só usa a referência da variável quando necessário', () => {
+  assert.equal(mediana([null,'X',0,1,8,100]),4.5);
+  assert.equal(mediana([null,0,'X']),0);
+  assert.equal(mediana(['X',null]),null);
+  assert.equal(outrasFontes({V00001:0,V00111:0}),null);
+  assert.equal(outrasFontes({V00001:3,V00111:4}),null);
+  assert.equal(outrasFontes({V00001:20,V00111:'X'}),null);
+  const setores=[{V00001:20,V00111:0},{V00001:100,V00111:100}];
+  const m=medidaLocal({setores},outrasFontes,()=>90);
+  assert.equal(m.valor,50);
+  assert.equal(m.n,2);
+  assert.equal(medidaLocal({setores:[]},outrasFontes,()=>[15,20,95]).valor,20);
+});
+
+test('As duas ADAs identificam os setores corretos e cada município conserva sua população', async () => {
+  const {byId,configuracao:{mosler}}=await loadCatalog();
+  assert.deepEqual(mosler.territorio.referencia,{n:136,cortes:[69,130,254,470]});
+  for(const area of ['ada_lp_eia_rima','ada_pesquisa_mineral']){
+    for(const [municipio,setor,populacao] of [['1504208','150420805000640',567],['1505536','150553605000475',1013]]){
+      const itens=avaliarTerritorio(byId,mosler,municipio,area);
+      assert.equal(itens.length,6);
+      for(const r of itens){
+        assert.deepEqual(r.setores,[setor]);
+        assert.equal(r.evidencias.E.valor,populacao);
+      }
+      assert.equal(itens.find(r=>r.id==='seca').evidencias.P.valor,100);
+    }
+  }
+  assert.deepEqual(avaliarTerritorio(byId,mosler,'todos','inválido'),[]);
+});
+
+test('O recorte, a mediana e a pontuação precedem o cálculo de cada cenário', async () => {
+  const {byId,configuracao:{mosler}}=await loadCatalog();
+  const setores=mosler.territorio.setores;
+  setores['150420805000641']={areas:['ada_lp_eia_rima'],V0001:0,V00001:50,V00111:50,bio_12:1500,bio_17:250};
+  const [cheias,,,seca]=avaliarTerritorio(byId,mosler,'1504208');
+  assert.equal(cheias.evidencias.E.valor,283.5);
+  assert.equal(cheias.notas.E,4);
+  assert.equal(seca.evidencias.P.valor,50);
+  assert.equal(seca.notas.P,3);
+  assert.equal(seca.notas.A,3);
+  assert.equal(recorteMosler(mosler,'1504208','ada_pesquisa_mineral').setores.length,1);
+  assert.equal(avaliarTerritorio(byId,mosler,'1505536')[3].risco.indice,800);
+});
+
+test('O cálculo substitui apenas as medidas protegidas pelas medianas municipais correspondentes', async () => {
+  const {byId,configuracao:{mosler}}=await loadCatalog();
+  const setor=mosler.territorio.setores['150420805000640'];
+  Object.assign(setor,{V0001:null,V00111:'X',bio_12:null,mesesFogo:1});
+  mosler.territorio.municipios['1504208'].outrasFontes=30;
+  const [cheias,fogo,,seca]=avaliarTerritorio(byId,mosler,'1504208');
+  assert.equal(cheias.evidencias.E.valor,196);
+  assert.equal(fogo.notas.A,1);
+  assert.equal(seca.evidencias.P.valor,30);
+  assert.match(seca.evidencias.A.texto,/1.835 mm .referência municipal.*108 mm .mediana setorial/);
+});
+
+test('O assistente segue a seleção de município e ADA e reconhece o pedido de comparação',async()=>{
+  const c=await loadCatalog();
+  const handler=createHandler({getCatalog:async()=>c,env:{}});
+  const resposta={setHeader(){},end(v){this.payload=JSON.parse(v);}};
+  for(const [pergunta,n] of [['Mosler de seca na ADA',1],['Compare o Mosler de seca nos municípios',2]]){
+    await handler({method:'POST',headers:{host:'localhost','content-type':'application/json'},
+      body:{pergunta,versao:c.versao,contexto:{municipio:'1505536',perimetro:'ada_pesquisa_mineral'}}},resposta);
+    assert.equal(resposta.payload.fatos.length,n);
+    assert.match(resposta.payload.resposta,/800 pontos/);
+    assert.match(resposta.payload.fatos[0].links[0].href,/perimetro=ada_pesquisa_mineral/);
+    if(n===1)assert.doesNotMatch(resposta.payload.resposta,/Marabá/);
+    else assert.match(resposta.payload.resposta,/360 pontos/);
+  }
 });

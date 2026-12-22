@@ -60,7 +60,15 @@ O painel e o assistente compartilham a [rotina de cálculo](site/assets/mosler.j
 | 4 | 751–1.000 | Alto |
 | 5 | 1.001–1.250 | Muito alto |
 
-As classes têm nomes simplificados e preservam os cortes anteriores. O painel mostra separadamente os temas que exigem evidências locais, como bloqueios, conflitos, licenciamento e falhas de infraestrutura.
+### Recorte censitário do empreendimento
+
+O filtro inicia na ADA proposta para a Licença Prévia. A ADA da pesquisa mineral também está disponível. Os dois polígonos atravessam os setores rurais 150420805000640 (Marabá) e 150553605000475 (Parauapebas). Cada setor entra uma vez por município e perímetro, sempre que a interseção tiver área positiva. A população é a do setor inteiro. As duas ADAs compartilham os setores e, por isso, produzem os mesmos resultados com esta malha.
+
+A rotina calcula a mediana de cada variável antes de atribuir as notas. Cada setor tem o mesmo peso. Para chuva, usa a mediana dos pixels cujo centro cai no setor, em cada banda do [WorldClim 2.1](https://worldclim.org/data/worldclim21.html). Para abastecimento, calcula 100 × (V00001 − V00111) / V00001 por setor e toma a mediana dos percentuais válidos. Zeros publicados participam. Valores protegidos e denominadores nulos ficam fora do cálculo.
+
+Na ausência de uma medida local, usa-se a mediana das observações comparáveis no próprio município. Para a população e a água, são os setores rurais. Para chuva, são os pixels municipais. Totais e taxas publicados uma única vez conservam seu valor. A MUNIC mantém as categorias originais. Para o fogo, a base atual oferece a contagem de meses por município, calculada sobre a distribuição mensal da área queimada.
+
+A classificação de extensão usa os quintis dos 136 setores rurais dos dois municípios. As demais regras de pontuação continuam específicas de cada cenário. Os índices servem à triagem do entorno e à seleção de prioridades para verificação em campo.
 
 **Cenários e hipóteses de triagem**
 
@@ -79,7 +87,7 @@ A seleção é específica de Furnas. As referências temáticas incluem [gestã
 | Função | Participação das seções B, F e H nas admissões do Novo Caged 2025, em quintis nacionais com pelo menos 100 admissões totais e os três setores preenchidos. |
 | Substituição | Quilômetros das malhas federal e estadual por mil km² da malha municipal Anatel Mosaico, em quintis nacionais inversos com os dois registros presentes. |
 | Profundidade | Consequência mais grave na MUNIC 2025, campos MGRD08, 09 e 1011, 1013–1016 para cheias e MGRD16A, 16B, 16D1–3, 16D5–8 para queimadas naturais. |
-| Extensão | Moradores rurais do Censo 2022. As faixas propostas começam em 0, 1.000, 5.000, 10.000 e 25.000. |
+| Extensão | Mediana de moradores por setor rural do Censo 2022. As faixas começam em 0, 69, 130, 254 e 470 moradores. |
 | Agressão | Variedade de eventos hídricos na MUNIC (MGRD06, 08, 11) ou parcela dos meses com ao menos 1% dos pixels queimados no ano (MapBiomas 2025). |
 | Vulnerabilidade | Média entre o percentual de extensão rodoviária sem 4G estimado pela Anatel e o percentual de medidas ausentes na MUNIC (MGRD177 e 181, 184, 186 para cheias ou 177 e 16E1, 16E2, 16E6 para queimadas). |
 
@@ -121,6 +129,10 @@ Para reprocessar os dados, instale as dependências Python de [requirements.txt]
 python -m pip install -r requirements.txt
 python scripts/importar_base_nacional.py caminho/da/base.xlsx
 python scripts/calibrar_mosler.py caminho/da/base.xlsx
+
+# Após atualizar a malha, as ADAs ou o clima, recalcule os setores.
+# A opção --fogo mes_fogo_2025.tif também permite calcular os meses por setor.
+python scripts/medianas_mosler.py BRA_wc2.1_30s_bio.tif
 ```
 
 Os módulos `importar_censo.py` e `importar_finbra.py` tratam as planilhas demográficas e fiscais. Para atualizar mapas e perímetros, confira [configuracao_dados.json](configuracao_dados.json), importe as geometrias com `importar_adas.py` e regenere os produtos com `preparar_mapas.py`, `preparar_assistente.py` e `preparar_perimetros.py`. Confira a disponibilidade com `verificar_disponibilidade.py` antes da publicação.

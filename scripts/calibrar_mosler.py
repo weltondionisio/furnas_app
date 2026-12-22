@@ -69,7 +69,8 @@ def preparar(arquivo, destino):
             else:
                 municipio[item] = {'Sim': True, 'Não': False}.get(valor)
         dados[codigo] = municipio
-    config['mosler'] = {'arquivo': arquivo.name, 'referencias': referencias(arquivo), 'municipios': dados}
+    # A atualização das referências municipais preserva os recortes censitários.
+    config.setdefault('mosler', {}).update(arquivo=arquivo.name, referencias=referencias(arquivo), municipios=dados)
     destino.write_text(json.dumps(config, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')
 
 

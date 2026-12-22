@@ -1,9 +1,9 @@
 import {camadaVisivel, statusCamada} from './disponibilidade.js?v=mapa-tematico';
-import {assistenteFurnas} from './assistente.js?v=sete-dimensoes-cabecalho-mobile3';
+import {assistenteFurnas} from './assistente.js?v=sete-dimensoes-cabecalho-mobile3-med1';
 import {FAMILIAS,integrarCatalogo} from './dimensoes.js?v=mapa-tematico';
 import {exibirReferencias} from './referencias.js?v=censo22';
 import {criarSetores} from './setores.js?v=censo22';
-import {iniciarMosler} from './mosler.js?v=territorial-2';
+import {iniciarMosler} from './mosler.js?v=medianas1';
 import {PERIMETROS} from './perimetros.js?v=prosa-objetiva4';
 import {adicionarAreasFurnas} from './areas-furnas.js?v=cabecalho';
 import {MUNICIPAL_STYLES,limitesProjeto,opcoesEnquadramento,adicionarLocalizador} from './mapa-projeto.js?v=fundos1';
@@ -348,7 +348,7 @@ class TerritoryMap {
         render(ajustar);
       }
     });
-    adicionarAreasFurnas(this.map,legend,url('data/areas_furnas.geojson'),{signal,onSelect:id=>{state.perimetro=id;}}).then(areas=>{if(signal.aborted)return;this.areasFurnas=areas;if(state.perimetro)areas.focus(state.perimetro);else this.fit();}).catch(error=>{if(signal.aborted)return;console.warn('Áreas Furnas:',error);toast('As demarcações das ADAs não carregaram. Confira o arquivo de áreas Furnas.');});
+    adicionarAreasFurnas(this.map,legend,url('data/areas_furnas.geojson'),{signal,onSelect:id=>{state.perimetro=id; atualizarMosler?.(state.city,id);}}).then(areas=>{if(signal.aborted)return;this.areasFurnas=areas;if(state.perimetro)areas.focus(state.perimetro);else this.fit();}).catch(error=>{if(signal.aborted)return;console.warn('Áreas Furnas:',error);toast('As demarcações das ADAs não carregaram. Confira o arquivo de áreas Furnas.');});
     this.overlays=[];this.drawn=false;
 
     // A rotação do celular e a tela cheia alteram o espaço disponível.
@@ -452,7 +452,7 @@ function render(fit=false) {
   if(state.basemap==='calor')state.opacity=Math.max(35,state.opacity);
   current=catalog.camadas.find(l=>l.id===state.layer);if(!current)return;
   atualizarDimensoes();
-  atualizarMosler?.(state.city);
+  atualizarMosler?.(state.city, state.perimetro);
   persist();
   if($('#faixa-field'))$('#faixa-field').hidden=current.tipo!=='faixa_etaria';
   if($('#fonte-atual'))$('#fonte-atual').textContent=current.fonte;
@@ -653,7 +653,12 @@ function montarPagina({originalCatalog,extras,areas,estatisticas}) {
   const assistente=assistenteFurnas(originalCatalog,censo,configApp,extras,()=>({camada:current?.id||state.layer,municipio:state.city,faixa_etaria:state.age,pagina:page,perimetro:state.perimetro}),{areas,estatisticas},destino,cicloPagina.signal);
   if(!destino)$('[data-conteudo-pagina]').append(assistente);
   prepararDimensoes();
-  atualizarMosler = iniciarMosler($('#mosler'),catalog,configApp.mosler);
+  // O seletor de perímetro e a legenda do mapa compartilham a mesma ADA.
+  atualizarMosler = iniciarMosler($('#mosler'),catalog,configApp.mosler, id => {
+    state.perimetro = id;
+    atualizarMosler(state.city,id);
+    maps.forEach(m => m.areasFurnas?.focus(id));
+  });
   renderKPIs();
   if(page==='dados'){exibirReferencias($('[data-referencias]'));setupDataPage();return;}
   if(!window.L)throw new Error('A biblioteca de mapas não foi carregada. Verifique os arquivos em assets/vendor.');
